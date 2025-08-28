@@ -11,10 +11,7 @@ type prismaParmas = {
 };
 
 const checkModelHasDeletedAtOnFind = ({ args, query }: prismaParmas) => {
-  const modelHasDeletedAt = "deletedAt" in args.where;
-  if (modelHasDeletedAt) {
-    args.where = { ...args.where, deletedAt: null };
-  }
+  args.where = { ...args.where, deletedAt: null };
   return query(args);
 };
 

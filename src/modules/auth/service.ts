@@ -44,7 +44,7 @@ const generatePayload = (user: userData) => {
 
 export const registerUser = async (user: RegisterRequest["body"]) => {
   const { email, companyName, name } = user;
-  const existingUser = await prisma.user.findUnique({
+  const existingUser = await prisma.user.findFirst({
     where: { email: email },
   });
 
@@ -84,7 +84,7 @@ export const registerUser = async (user: RegisterRequest["body"]) => {
 };
 
 export const loginUser = async ({ email, password }: LoginRequest["body"]) => {
-  const user = await prisma.user.findUnique({
+  const user = await prisma.user.findFirst({
     where: { email },
     include: {
       CompanyUsers: {
@@ -195,7 +195,7 @@ export const me = async (userId?: string) => {
     return new AppError(ERROR_CODE.UNAUTHORIZED.code, "User belum Login");
   }
 
-  const user = await prisma.user.findUnique({
+  const user = await prisma.user.findFirst({
     where: { id: userId },
     include: {
       CompanyUsers: {
