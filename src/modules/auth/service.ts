@@ -127,7 +127,7 @@ export const loginUser = async ({ email, password }: LoginRequest["body"]) => {
   });
 
   return {
-    numberOfCompany: user.CompanyUsers.length,
+    multiCompany: user.CompanyUsers.length > 1,
     user: {
       ...user,
       password: undefined,
@@ -216,7 +216,7 @@ export const me = async (userId?: string) => {
   const payload = generatePayload(user);
 
   return {
-    numberOfCompany: user.CompanyUsers.length,
+    multiCompany: user.CompanyUsers.length > 1,
     user: {
       ...user,
       password: undefined,

@@ -120,7 +120,7 @@ model CompanyUser {
 }
 
 model Table {
-  id           String        @id @default(cuid())
+  id           String        @id @default(uuid())
   number       String
   token        String?       @unique @map("token")
   company      Company       @relation(fields: [companyId], references: [id])
@@ -176,7 +176,7 @@ model Product {
 }
 
 model ProductCategory {
-  id   String @id @default(cuid())
+  id   String @id @default(uuid())
   name String
 
   company   Company   @relation(fields: [companyId], references: [id])
@@ -191,7 +191,7 @@ model ProductCategory {
 }
 
 model RawMaterial {
-  id    String  @id @default(cuid())
+  id    String  @id @default(uuid())
   name  String
   stock Decimal
   unit  String
@@ -208,7 +208,7 @@ model RawMaterial {
 }
 
 model Recipe {
-  id       String  @id @default(cuid())
+  id       String  @id @default(uuid())
   quantity Decimal
 
   product   Product @relation(fields: [productId], references: [id])
@@ -243,7 +243,7 @@ model ProductKitchen {
 }
 
 model Transaction {
-  id                  String            @id @default(cuid())
+  id                  String            @id @default(uuid())
   totalAmount         Decimal           @db.Decimal(10, 2)
   paymentMethodType   PaymentMethodType
   paymentStatus       PaymentStatus     @default(PENDING)
@@ -266,7 +266,7 @@ model Transaction {
 }
 
 model TransactionItem {
-  id            String      @id @default(cuid())
+  id            String      @id @default(uuid())
   quantity      Int
   status        OrderStatus @default(IN_QUEUE)
   transaction   Transaction @relation(fields: [transactionId], references: [id])

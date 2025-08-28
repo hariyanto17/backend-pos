@@ -4771,6 +4771,7 @@ export namespace Prisma {
     expiresAt: Date | null
     createdAt: Date | null
     updatedAt: Date | null
+    deletedAt: Date | null
   }
 
   export type RefreshTokenMaxAggregateOutputType = {
@@ -4780,6 +4781,7 @@ export namespace Prisma {
     expiresAt: Date | null
     createdAt: Date | null
     updatedAt: Date | null
+    deletedAt: Date | null
   }
 
   export type RefreshTokenCountAggregateOutputType = {
@@ -4789,6 +4791,7 @@ export namespace Prisma {
     expiresAt: number
     createdAt: number
     updatedAt: number
+    deletedAt: number
     _all: number
   }
 
@@ -4800,6 +4803,7 @@ export namespace Prisma {
     expiresAt?: true
     createdAt?: true
     updatedAt?: true
+    deletedAt?: true
   }
 
   export type RefreshTokenMaxAggregateInputType = {
@@ -4809,6 +4813,7 @@ export namespace Prisma {
     expiresAt?: true
     createdAt?: true
     updatedAt?: true
+    deletedAt?: true
   }
 
   export type RefreshTokenCountAggregateInputType = {
@@ -4818,6 +4823,7 @@ export namespace Prisma {
     expiresAt?: true
     createdAt?: true
     updatedAt?: true
+    deletedAt?: true
     _all?: true
   }
 
@@ -4900,6 +4906,7 @@ export namespace Prisma {
     expiresAt: Date
     createdAt: Date
     updatedAt: Date
+    deletedAt: Date | null
     _count: RefreshTokenCountAggregateOutputType | null
     _min: RefreshTokenMinAggregateOutputType | null
     _max: RefreshTokenMaxAggregateOutputType | null
@@ -4926,6 +4933,7 @@ export namespace Prisma {
     expiresAt?: boolean
     createdAt?: boolean
     updatedAt?: boolean
+    deletedAt?: boolean
     user?: boolean | UserDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["refreshToken"]>
 
@@ -4936,6 +4944,7 @@ export namespace Prisma {
     expiresAt?: boolean
     createdAt?: boolean
     updatedAt?: boolean
+    deletedAt?: boolean
     user?: boolean | UserDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["refreshToken"]>
 
@@ -4946,6 +4955,7 @@ export namespace Prisma {
     expiresAt?: boolean
     createdAt?: boolean
     updatedAt?: boolean
+    deletedAt?: boolean
     user?: boolean | UserDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["refreshToken"]>
 
@@ -4956,9 +4966,10 @@ export namespace Prisma {
     expiresAt?: boolean
     createdAt?: boolean
     updatedAt?: boolean
+    deletedAt?: boolean
   }
 
-  export type RefreshTokenOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "token" | "userId" | "expiresAt" | "createdAt" | "updatedAt", ExtArgs["result"]["refreshToken"]>
+  export type RefreshTokenOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "token" | "userId" | "expiresAt" | "createdAt" | "updatedAt" | "deletedAt", ExtArgs["result"]["refreshToken"]>
   export type RefreshTokenInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     user?: boolean | UserDefaultArgs<ExtArgs>
   }
@@ -4981,6 +4992,7 @@ export namespace Prisma {
       expiresAt: Date
       createdAt: Date
       updatedAt: Date
+      deletedAt: Date | null
     }, ExtArgs["result"]["refreshToken"]>
     composites: {}
   }
@@ -5411,6 +5423,7 @@ export namespace Prisma {
     readonly expiresAt: FieldRef<"RefreshToken", 'DateTime'>
     readonly createdAt: FieldRef<"RefreshToken", 'DateTime'>
     readonly updatedAt: FieldRef<"RefreshToken", 'DateTime'>
+    readonly deletedAt: FieldRef<"RefreshToken", 'DateTime'>
   }
     
 
@@ -12721,6 +12734,7 @@ export namespace Prisma {
     rawMaterialId: string | null
     createdAt: Date | null
     updatedAt: Date | null
+    deletedAt: Date | null
   }
 
   export type RecipeMaxAggregateOutputType = {
@@ -12730,6 +12744,7 @@ export namespace Prisma {
     rawMaterialId: string | null
     createdAt: Date | null
     updatedAt: Date | null
+    deletedAt: Date | null
   }
 
   export type RecipeCountAggregateOutputType = {
@@ -12739,6 +12754,7 @@ export namespace Prisma {
     rawMaterialId: number
     createdAt: number
     updatedAt: number
+    deletedAt: number
     _all: number
   }
 
@@ -12758,6 +12774,7 @@ export namespace Prisma {
     rawMaterialId?: true
     createdAt?: true
     updatedAt?: true
+    deletedAt?: true
   }
 
   export type RecipeMaxAggregateInputType = {
@@ -12767,6 +12784,7 @@ export namespace Prisma {
     rawMaterialId?: true
     createdAt?: true
     updatedAt?: true
+    deletedAt?: true
   }
 
   export type RecipeCountAggregateInputType = {
@@ -12776,6 +12794,7 @@ export namespace Prisma {
     rawMaterialId?: true
     createdAt?: true
     updatedAt?: true
+    deletedAt?: true
     _all?: true
   }
 
@@ -12872,6 +12891,7 @@ export namespace Prisma {
     rawMaterialId: string
     createdAt: Date
     updatedAt: Date
+    deletedAt: Date | null
     _count: RecipeCountAggregateOutputType | null
     _avg: RecipeAvgAggregateOutputType | null
     _sum: RecipeSumAggregateOutputType | null
@@ -12900,6 +12920,7 @@ export namespace Prisma {
     rawMaterialId?: boolean
     createdAt?: boolean
     updatedAt?: boolean
+    deletedAt?: boolean
     product?: boolean | ProductDefaultArgs<ExtArgs>
     rawMaterial?: boolean | RawMaterialDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["recipe"]>
@@ -12911,6 +12932,7 @@ export namespace Prisma {
     rawMaterialId?: boolean
     createdAt?: boolean
     updatedAt?: boolean
+    deletedAt?: boolean
     product?: boolean | ProductDefaultArgs<ExtArgs>
     rawMaterial?: boolean | RawMaterialDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["recipe"]>
@@ -12922,6 +12944,7 @@ export namespace Prisma {
     rawMaterialId?: boolean
     createdAt?: boolean
     updatedAt?: boolean
+    deletedAt?: boolean
     product?: boolean | ProductDefaultArgs<ExtArgs>
     rawMaterial?: boolean | RawMaterialDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["recipe"]>
@@ -12933,9 +12956,10 @@ export namespace Prisma {
     rawMaterialId?: boolean
     createdAt?: boolean
     updatedAt?: boolean
+    deletedAt?: boolean
   }
 
-  export type RecipeOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "quantity" | "productId" | "rawMaterialId" | "createdAt" | "updatedAt", ExtArgs["result"]["recipe"]>
+  export type RecipeOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "quantity" | "productId" | "rawMaterialId" | "createdAt" | "updatedAt" | "deletedAt", ExtArgs["result"]["recipe"]>
   export type RecipeInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     product?: boolean | ProductDefaultArgs<ExtArgs>
     rawMaterial?: boolean | RawMaterialDefaultArgs<ExtArgs>
@@ -12962,6 +12986,7 @@ export namespace Prisma {
       rawMaterialId: string
       createdAt: Date
       updatedAt: Date
+      deletedAt: Date | null
     }, ExtArgs["result"]["recipe"]>
     composites: {}
   }
@@ -13393,6 +13418,7 @@ export namespace Prisma {
     readonly rawMaterialId: FieldRef<"Recipe", 'String'>
     readonly createdAt: FieldRef<"Recipe", 'DateTime'>
     readonly updatedAt: FieldRef<"Recipe", 'DateTime'>
+    readonly deletedAt: FieldRef<"Recipe", 'DateTime'>
   }
     
 
@@ -14918,6 +14944,7 @@ export namespace Prisma {
     tableId: string | null
     createdAt: Date | null
     updatedAt: Date | null
+    deletedAt: Date | null
   }
 
   export type TransactionMaxAggregateOutputType = {
@@ -14932,6 +14959,7 @@ export namespace Prisma {
     tableId: string | null
     createdAt: Date | null
     updatedAt: Date | null
+    deletedAt: Date | null
   }
 
   export type TransactionCountAggregateOutputType = {
@@ -14947,6 +14975,7 @@ export namespace Prisma {
     tableId: number
     createdAt: number
     updatedAt: number
+    deletedAt: number
     _all: number
   }
 
@@ -14971,6 +15000,7 @@ export namespace Prisma {
     tableId?: true
     createdAt?: true
     updatedAt?: true
+    deletedAt?: true
   }
 
   export type TransactionMaxAggregateInputType = {
@@ -14985,6 +15015,7 @@ export namespace Prisma {
     tableId?: true
     createdAt?: true
     updatedAt?: true
+    deletedAt?: true
   }
 
   export type TransactionCountAggregateInputType = {
@@ -15000,6 +15031,7 @@ export namespace Prisma {
     tableId?: true
     createdAt?: true
     updatedAt?: true
+    deletedAt?: true
     _all?: true
   }
 
@@ -15102,6 +15134,7 @@ export namespace Prisma {
     tableId: string | null
     createdAt: Date
     updatedAt: Date
+    deletedAt: Date | null
     _count: TransactionCountAggregateOutputType | null
     _avg: TransactionAvgAggregateOutputType | null
     _sum: TransactionSumAggregateOutputType | null
@@ -15136,6 +15169,7 @@ export namespace Prisma {
     tableId?: boolean
     createdAt?: boolean
     updatedAt?: boolean
+    deletedAt?: boolean
     orderBy?: boolean | Transaction$orderByArgs<ExtArgs>
     items?: boolean | Transaction$itemsArgs<ExtArgs>
     company?: boolean | CompanyDefaultArgs<ExtArgs>
@@ -15156,6 +15190,7 @@ export namespace Prisma {
     tableId?: boolean
     createdAt?: boolean
     updatedAt?: boolean
+    deletedAt?: boolean
     orderBy?: boolean | Transaction$orderByArgs<ExtArgs>
     company?: boolean | CompanyDefaultArgs<ExtArgs>
     table?: boolean | Transaction$tableArgs<ExtArgs>
@@ -15174,6 +15209,7 @@ export namespace Prisma {
     tableId?: boolean
     createdAt?: boolean
     updatedAt?: boolean
+    deletedAt?: boolean
     orderBy?: boolean | Transaction$orderByArgs<ExtArgs>
     company?: boolean | CompanyDefaultArgs<ExtArgs>
     table?: boolean | Transaction$tableArgs<ExtArgs>
@@ -15192,9 +15228,10 @@ export namespace Prisma {
     tableId?: boolean
     createdAt?: boolean
     updatedAt?: boolean
+    deletedAt?: boolean
   }
 
-  export type TransactionOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "totalAmount" | "paymentMethodType" | "paymentStatus" | "midtransOrderId" | "midtransPaymentData" | "customerName" | "userId" | "companyId" | "tableId" | "createdAt" | "updatedAt", ExtArgs["result"]["transaction"]>
+  export type TransactionOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "totalAmount" | "paymentMethodType" | "paymentStatus" | "midtransOrderId" | "midtransPaymentData" | "customerName" | "userId" | "companyId" | "tableId" | "createdAt" | "updatedAt" | "deletedAt", ExtArgs["result"]["transaction"]>
   export type TransactionInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     orderBy?: boolean | Transaction$orderByArgs<ExtArgs>
     items?: boolean | Transaction$itemsArgs<ExtArgs>
@@ -15234,6 +15271,7 @@ export namespace Prisma {
       tableId: string | null
       createdAt: Date
       updatedAt: Date
+      deletedAt: Date | null
     }, ExtArgs["result"]["transaction"]>
     composites: {}
   }
@@ -15673,6 +15711,7 @@ export namespace Prisma {
     readonly tableId: FieldRef<"Transaction", 'String'>
     readonly createdAt: FieldRef<"Transaction", 'DateTime'>
     readonly updatedAt: FieldRef<"Transaction", 'DateTime'>
+    readonly deletedAt: FieldRef<"Transaction", 'DateTime'>
   }
     
 
@@ -16177,6 +16216,7 @@ export namespace Prisma {
     productId: string | null
     createdAt: Date | null
     updatedAt: Date | null
+    deletedAt: Date | null
   }
 
   export type TransactionItemMaxAggregateOutputType = {
@@ -16187,6 +16227,7 @@ export namespace Prisma {
     productId: string | null
     createdAt: Date | null
     updatedAt: Date | null
+    deletedAt: Date | null
   }
 
   export type TransactionItemCountAggregateOutputType = {
@@ -16197,6 +16238,7 @@ export namespace Prisma {
     productId: number
     createdAt: number
     updatedAt: number
+    deletedAt: number
     _all: number
   }
 
@@ -16217,6 +16259,7 @@ export namespace Prisma {
     productId?: true
     createdAt?: true
     updatedAt?: true
+    deletedAt?: true
   }
 
   export type TransactionItemMaxAggregateInputType = {
@@ -16227,6 +16270,7 @@ export namespace Prisma {
     productId?: true
     createdAt?: true
     updatedAt?: true
+    deletedAt?: true
   }
 
   export type TransactionItemCountAggregateInputType = {
@@ -16237,6 +16281,7 @@ export namespace Prisma {
     productId?: true
     createdAt?: true
     updatedAt?: true
+    deletedAt?: true
     _all?: true
   }
 
@@ -16334,6 +16379,7 @@ export namespace Prisma {
     productId: string
     createdAt: Date
     updatedAt: Date
+    deletedAt: Date | null
     _count: TransactionItemCountAggregateOutputType | null
     _avg: TransactionItemAvgAggregateOutputType | null
     _sum: TransactionItemSumAggregateOutputType | null
@@ -16363,6 +16409,7 @@ export namespace Prisma {
     productId?: boolean
     createdAt?: boolean
     updatedAt?: boolean
+    deletedAt?: boolean
     transaction?: boolean | TransactionDefaultArgs<ExtArgs>
     product?: boolean | ProductDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["transactionItem"]>
@@ -16375,6 +16422,7 @@ export namespace Prisma {
     productId?: boolean
     createdAt?: boolean
     updatedAt?: boolean
+    deletedAt?: boolean
     transaction?: boolean | TransactionDefaultArgs<ExtArgs>
     product?: boolean | ProductDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["transactionItem"]>
@@ -16387,6 +16435,7 @@ export namespace Prisma {
     productId?: boolean
     createdAt?: boolean
     updatedAt?: boolean
+    deletedAt?: boolean
     transaction?: boolean | TransactionDefaultArgs<ExtArgs>
     product?: boolean | ProductDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["transactionItem"]>
@@ -16399,9 +16448,10 @@ export namespace Prisma {
     productId?: boolean
     createdAt?: boolean
     updatedAt?: boolean
+    deletedAt?: boolean
   }
 
-  export type TransactionItemOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "quantity" | "status" | "transactionId" | "productId" | "createdAt" | "updatedAt", ExtArgs["result"]["transactionItem"]>
+  export type TransactionItemOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "quantity" | "status" | "transactionId" | "productId" | "createdAt" | "updatedAt" | "deletedAt", ExtArgs["result"]["transactionItem"]>
   export type TransactionItemInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     transaction?: boolean | TransactionDefaultArgs<ExtArgs>
     product?: boolean | ProductDefaultArgs<ExtArgs>
@@ -16429,6 +16479,7 @@ export namespace Prisma {
       productId: string
       createdAt: Date
       updatedAt: Date
+      deletedAt: Date | null
     }, ExtArgs["result"]["transactionItem"]>
     composites: {}
   }
@@ -16861,6 +16912,7 @@ export namespace Prisma {
     readonly productId: FieldRef<"TransactionItem", 'String'>
     readonly createdAt: FieldRef<"TransactionItem", 'DateTime'>
     readonly updatedAt: FieldRef<"TransactionItem", 'DateTime'>
+    readonly deletedAt: FieldRef<"TransactionItem", 'DateTime'>
   }
     
 
@@ -17320,7 +17372,8 @@ export namespace Prisma {
     userId: 'userId',
     expiresAt: 'expiresAt',
     createdAt: 'createdAt',
-    updatedAt: 'updatedAt'
+    updatedAt: 'updatedAt',
+    deletedAt: 'deletedAt'
   };
 
   export type RefreshTokenScalarFieldEnum = (typeof RefreshTokenScalarFieldEnum)[keyof typeof RefreshTokenScalarFieldEnum]
@@ -17414,7 +17467,8 @@ export namespace Prisma {
     productId: 'productId',
     rawMaterialId: 'rawMaterialId',
     createdAt: 'createdAt',
-    updatedAt: 'updatedAt'
+    updatedAt: 'updatedAt',
+    deletedAt: 'deletedAt'
   };
 
   export type RecipeScalarFieldEnum = (typeof RecipeScalarFieldEnum)[keyof typeof RecipeScalarFieldEnum]
@@ -17444,7 +17498,8 @@ export namespace Prisma {
     companyId: 'companyId',
     tableId: 'tableId',
     createdAt: 'createdAt',
-    updatedAt: 'updatedAt'
+    updatedAt: 'updatedAt',
+    deletedAt: 'deletedAt'
   };
 
   export type TransactionScalarFieldEnum = (typeof TransactionScalarFieldEnum)[keyof typeof TransactionScalarFieldEnum]
@@ -17457,7 +17512,8 @@ export namespace Prisma {
     transactionId: 'transactionId',
     productId: 'productId',
     createdAt: 'createdAt',
-    updatedAt: 'updatedAt'
+    updatedAt: 'updatedAt',
+    deletedAt: 'deletedAt'
   };
 
   export type TransactionItemScalarFieldEnum = (typeof TransactionItemScalarFieldEnum)[keyof typeof TransactionItemScalarFieldEnum]
@@ -17818,6 +17874,7 @@ export namespace Prisma {
     expiresAt?: DateTimeFilter<"RefreshToken"> | Date | string
     createdAt?: DateTimeFilter<"RefreshToken"> | Date | string
     updatedAt?: DateTimeFilter<"RefreshToken"> | Date | string
+    deletedAt?: DateTimeNullableFilter<"RefreshToken"> | Date | string | null
     user?: XOR<UserScalarRelationFilter, UserWhereInput>
   }
 
@@ -17828,6 +17885,7 @@ export namespace Prisma {
     expiresAt?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+    deletedAt?: SortOrderInput | SortOrder
     user?: UserOrderByWithRelationInput
   }
 
@@ -17841,6 +17899,7 @@ export namespace Prisma {
     expiresAt?: DateTimeFilter<"RefreshToken"> | Date | string
     createdAt?: DateTimeFilter<"RefreshToken"> | Date | string
     updatedAt?: DateTimeFilter<"RefreshToken"> | Date | string
+    deletedAt?: DateTimeNullableFilter<"RefreshToken"> | Date | string | null
     user?: XOR<UserScalarRelationFilter, UserWhereInput>
   }, "id" | "token">
 
@@ -17851,6 +17910,7 @@ export namespace Prisma {
     expiresAt?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+    deletedAt?: SortOrderInput | SortOrder
     _count?: RefreshTokenCountOrderByAggregateInput
     _max?: RefreshTokenMaxOrderByAggregateInput
     _min?: RefreshTokenMinOrderByAggregateInput
@@ -17866,6 +17926,7 @@ export namespace Prisma {
     expiresAt?: DateTimeWithAggregatesFilter<"RefreshToken"> | Date | string
     createdAt?: DateTimeWithAggregatesFilter<"RefreshToken"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"RefreshToken"> | Date | string
+    deletedAt?: DateTimeNullableWithAggregatesFilter<"RefreshToken"> | Date | string | null
   }
 
   export type CompanyUserWhereInput = {
@@ -17966,18 +18027,19 @@ export namespace Prisma {
 
   export type TableWhereUniqueInput = Prisma.AtLeast<{
     id?: string
-    number?: string
     token?: string
+    companyId_number?: TableCompanyIdNumberCompoundUniqueInput
     AND?: TableWhereInput | TableWhereInput[]
     OR?: TableWhereInput[]
     NOT?: TableWhereInput | TableWhereInput[]
+    number?: StringFilter<"Table"> | string
     companyId?: StringFilter<"Table"> | string
     createdAt?: DateTimeFilter<"Table"> | Date | string
     updatedAt?: DateTimeFilter<"Table"> | Date | string
     deletedAt?: DateTimeNullableFilter<"Table"> | Date | string | null
     company?: XOR<CompanyScalarRelationFilter, CompanyWhereInput>
     transactions?: TransactionListRelationFilter
-  }, "id" | "number" | "token">
+  }, "id" | "token" | "companyId_number">
 
   export type TableOrderByWithAggregationInput = {
     id?: SortOrder
@@ -18320,6 +18382,7 @@ export namespace Prisma {
     rawMaterialId?: StringFilter<"Recipe"> | string
     createdAt?: DateTimeFilter<"Recipe"> | Date | string
     updatedAt?: DateTimeFilter<"Recipe"> | Date | string
+    deletedAt?: DateTimeNullableFilter<"Recipe"> | Date | string | null
     product?: XOR<ProductScalarRelationFilter, ProductWhereInput>
     rawMaterial?: XOR<RawMaterialScalarRelationFilter, RawMaterialWhereInput>
   }
@@ -18331,6 +18394,7 @@ export namespace Prisma {
     rawMaterialId?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+    deletedAt?: SortOrderInput | SortOrder
     product?: ProductOrderByWithRelationInput
     rawMaterial?: RawMaterialOrderByWithRelationInput
   }
@@ -18346,6 +18410,7 @@ export namespace Prisma {
     rawMaterialId?: StringFilter<"Recipe"> | string
     createdAt?: DateTimeFilter<"Recipe"> | Date | string
     updatedAt?: DateTimeFilter<"Recipe"> | Date | string
+    deletedAt?: DateTimeNullableFilter<"Recipe"> | Date | string | null
     product?: XOR<ProductScalarRelationFilter, ProductWhereInput>
     rawMaterial?: XOR<RawMaterialScalarRelationFilter, RawMaterialWhereInput>
   }, "id" | "productId_rawMaterialId">
@@ -18357,6 +18422,7 @@ export namespace Prisma {
     rawMaterialId?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+    deletedAt?: SortOrderInput | SortOrder
     _count?: RecipeCountOrderByAggregateInput
     _avg?: RecipeAvgOrderByAggregateInput
     _max?: RecipeMaxOrderByAggregateInput
@@ -18374,6 +18440,7 @@ export namespace Prisma {
     rawMaterialId?: StringWithAggregatesFilter<"Recipe"> | string
     createdAt?: DateTimeWithAggregatesFilter<"Recipe"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"Recipe"> | Date | string
+    deletedAt?: DateTimeNullableWithAggregatesFilter<"Recipe"> | Date | string | null
   }
 
   export type ProductKitchenWhereInput = {
@@ -18456,6 +18523,7 @@ export namespace Prisma {
     tableId?: StringNullableFilter<"Transaction"> | string | null
     createdAt?: DateTimeFilter<"Transaction"> | Date | string
     updatedAt?: DateTimeFilter<"Transaction"> | Date | string
+    deletedAt?: DateTimeNullableFilter<"Transaction"> | Date | string | null
     orderBy?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
     items?: TransactionItemListRelationFilter
     company?: XOR<CompanyScalarRelationFilter, CompanyWhereInput>
@@ -18475,6 +18543,7 @@ export namespace Prisma {
     tableId?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+    deletedAt?: SortOrderInput | SortOrder
     orderBy?: UserOrderByWithRelationInput
     items?: TransactionItemOrderByRelationAggregateInput
     company?: CompanyOrderByWithRelationInput
@@ -18497,6 +18566,7 @@ export namespace Prisma {
     tableId?: StringNullableFilter<"Transaction"> | string | null
     createdAt?: DateTimeFilter<"Transaction"> | Date | string
     updatedAt?: DateTimeFilter<"Transaction"> | Date | string
+    deletedAt?: DateTimeNullableFilter<"Transaction"> | Date | string | null
     orderBy?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
     items?: TransactionItemListRelationFilter
     company?: XOR<CompanyScalarRelationFilter, CompanyWhereInput>
@@ -18516,6 +18586,7 @@ export namespace Prisma {
     tableId?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+    deletedAt?: SortOrderInput | SortOrder
     _count?: TransactionCountOrderByAggregateInput
     _avg?: TransactionAvgOrderByAggregateInput
     _max?: TransactionMaxOrderByAggregateInput
@@ -18539,6 +18610,7 @@ export namespace Prisma {
     tableId?: StringNullableWithAggregatesFilter<"Transaction"> | string | null
     createdAt?: DateTimeWithAggregatesFilter<"Transaction"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"Transaction"> | Date | string
+    deletedAt?: DateTimeNullableWithAggregatesFilter<"Transaction"> | Date | string | null
   }
 
   export type TransactionItemWhereInput = {
@@ -18552,6 +18624,7 @@ export namespace Prisma {
     productId?: StringFilter<"TransactionItem"> | string
     createdAt?: DateTimeFilter<"TransactionItem"> | Date | string
     updatedAt?: DateTimeFilter<"TransactionItem"> | Date | string
+    deletedAt?: DateTimeNullableFilter<"TransactionItem"> | Date | string | null
     transaction?: XOR<TransactionScalarRelationFilter, TransactionWhereInput>
     product?: XOR<ProductScalarRelationFilter, ProductWhereInput>
   }
@@ -18564,6 +18637,7 @@ export namespace Prisma {
     productId?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+    deletedAt?: SortOrderInput | SortOrder
     transaction?: TransactionOrderByWithRelationInput
     product?: ProductOrderByWithRelationInput
   }
@@ -18579,6 +18653,7 @@ export namespace Prisma {
     productId?: StringFilter<"TransactionItem"> | string
     createdAt?: DateTimeFilter<"TransactionItem"> | Date | string
     updatedAt?: DateTimeFilter<"TransactionItem"> | Date | string
+    deletedAt?: DateTimeNullableFilter<"TransactionItem"> | Date | string | null
     transaction?: XOR<TransactionScalarRelationFilter, TransactionWhereInput>
     product?: XOR<ProductScalarRelationFilter, ProductWhereInput>
   }, "id">
@@ -18591,6 +18666,7 @@ export namespace Prisma {
     productId?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+    deletedAt?: SortOrderInput | SortOrder
     _count?: TransactionItemCountOrderByAggregateInput
     _avg?: TransactionItemAvgOrderByAggregateInput
     _max?: TransactionItemMaxOrderByAggregateInput
@@ -18609,6 +18685,7 @@ export namespace Prisma {
     productId?: StringWithAggregatesFilter<"TransactionItem"> | string
     createdAt?: DateTimeWithAggregatesFilter<"TransactionItem"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"TransactionItem"> | Date | string
+    deletedAt?: DateTimeNullableWithAggregatesFilter<"TransactionItem"> | Date | string | null
   }
 
   export type CompanyCreateInput = {
@@ -18790,6 +18867,7 @@ export namespace Prisma {
     expiresAt: Date | string
     createdAt?: Date | string
     updatedAt?: Date | string
+    deletedAt?: Date | string | null
     user: UserCreateNestedOneWithoutRefreshTokensInput
   }
 
@@ -18800,6 +18878,7 @@ export namespace Prisma {
     expiresAt: Date | string
     createdAt?: Date | string
     updatedAt?: Date | string
+    deletedAt?: Date | string | null
   }
 
   export type RefreshTokenUpdateInput = {
@@ -18808,6 +18887,7 @@ export namespace Prisma {
     expiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     user?: UserUpdateOneRequiredWithoutRefreshTokensNestedInput
   }
 
@@ -18818,6 +18898,7 @@ export namespace Prisma {
     expiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type RefreshTokenCreateManyInput = {
@@ -18827,6 +18908,7 @@ export namespace Prisma {
     expiresAt: Date | string
     createdAt?: Date | string
     updatedAt?: Date | string
+    deletedAt?: Date | string | null
   }
 
   export type RefreshTokenUpdateManyMutationInput = {
@@ -18835,6 +18917,7 @@ export namespace Prisma {
     expiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type RefreshTokenUncheckedUpdateManyInput = {
@@ -18844,6 +18927,7 @@ export namespace Prisma {
     expiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type CompanyUserCreateInput = {
@@ -19319,6 +19403,7 @@ export namespace Prisma {
     quantity: Decimal | DecimalJsLike | number | string
     createdAt?: Date | string
     updatedAt?: Date | string
+    deletedAt?: Date | string | null
     product: ProductCreateNestedOneWithoutRecipesInput
     rawMaterial: RawMaterialCreateNestedOneWithoutRecipesInput
   }
@@ -19330,6 +19415,7 @@ export namespace Prisma {
     rawMaterialId: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    deletedAt?: Date | string | null
   }
 
   export type RecipeUpdateInput = {
@@ -19337,6 +19423,7 @@ export namespace Prisma {
     quantity?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     product?: ProductUpdateOneRequiredWithoutRecipesNestedInput
     rawMaterial?: RawMaterialUpdateOneRequiredWithoutRecipesNestedInput
   }
@@ -19348,6 +19435,7 @@ export namespace Prisma {
     rawMaterialId?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type RecipeCreateManyInput = {
@@ -19357,6 +19445,7 @@ export namespace Prisma {
     rawMaterialId: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    deletedAt?: Date | string | null
   }
 
   export type RecipeUpdateManyMutationInput = {
@@ -19364,6 +19453,7 @@ export namespace Prisma {
     quantity?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type RecipeUncheckedUpdateManyInput = {
@@ -19373,6 +19463,7 @@ export namespace Prisma {
     rawMaterialId?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type ProductKitchenCreateInput = {
@@ -19446,6 +19537,7 @@ export namespace Prisma {
     customerName?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    deletedAt?: Date | string | null
     orderBy?: UserCreateNestedOneWithoutTransactionsInput
     items?: TransactionItemCreateNestedManyWithoutTransactionInput
     company: CompanyCreateNestedOneWithoutTransactionsInput
@@ -19465,6 +19557,7 @@ export namespace Prisma {
     tableId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    deletedAt?: Date | string | null
     items?: TransactionItemUncheckedCreateNestedManyWithoutTransactionInput
   }
 
@@ -19478,6 +19571,7 @@ export namespace Prisma {
     customerName?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     orderBy?: UserUpdateOneWithoutTransactionsNestedInput
     items?: TransactionItemUpdateManyWithoutTransactionNestedInput
     company?: CompanyUpdateOneRequiredWithoutTransactionsNestedInput
@@ -19497,6 +19591,7 @@ export namespace Prisma {
     tableId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     items?: TransactionItemUncheckedUpdateManyWithoutTransactionNestedInput
   }
 
@@ -19513,6 +19608,7 @@ export namespace Prisma {
     tableId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    deletedAt?: Date | string | null
   }
 
   export type TransactionUpdateManyMutationInput = {
@@ -19525,6 +19621,7 @@ export namespace Prisma {
     customerName?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type TransactionUncheckedUpdateManyInput = {
@@ -19540,6 +19637,7 @@ export namespace Prisma {
     tableId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type TransactionItemCreateInput = {
@@ -19548,6 +19646,7 @@ export namespace Prisma {
     status?: $Enums.OrderStatus
     createdAt?: Date | string
     updatedAt?: Date | string
+    deletedAt?: Date | string | null
     transaction: TransactionCreateNestedOneWithoutItemsInput
     product: ProductCreateNestedOneWithoutTransactionItemsInput
   }
@@ -19560,6 +19659,7 @@ export namespace Prisma {
     productId: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    deletedAt?: Date | string | null
   }
 
   export type TransactionItemUpdateInput = {
@@ -19568,6 +19668,7 @@ export namespace Prisma {
     status?: EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     transaction?: TransactionUpdateOneRequiredWithoutItemsNestedInput
     product?: ProductUpdateOneRequiredWithoutTransactionItemsNestedInput
   }
@@ -19580,6 +19681,7 @@ export namespace Prisma {
     productId?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type TransactionItemCreateManyInput = {
@@ -19590,6 +19692,7 @@ export namespace Prisma {
     productId: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    deletedAt?: Date | string | null
   }
 
   export type TransactionItemUpdateManyMutationInput = {
@@ -19598,6 +19701,7 @@ export namespace Prisma {
     status?: EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type TransactionItemUncheckedUpdateManyInput = {
@@ -19608,6 +19712,7 @@ export namespace Prisma {
     productId?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type StringFilter<$PrismaModel = never> = {
@@ -19860,6 +19965,7 @@ export namespace Prisma {
     expiresAt?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+    deletedAt?: SortOrder
   }
 
   export type RefreshTokenMaxOrderByAggregateInput = {
@@ -19869,6 +19975,7 @@ export namespace Prisma {
     expiresAt?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+    deletedAt?: SortOrder
   }
 
   export type RefreshTokenMinOrderByAggregateInput = {
@@ -19878,6 +19985,7 @@ export namespace Prisma {
     expiresAt?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+    deletedAt?: SortOrder
   }
 
   export type EnumUserRoleFilter<$PrismaModel = never> = {
@@ -19950,6 +20058,11 @@ export namespace Prisma {
     endsWith?: string | StringFieldRefInput<$PrismaModel>
     mode?: QueryMode
     not?: NestedStringNullableFilter<$PrismaModel> | string | null
+  }
+
+  export type TableCompanyIdNumberCompoundUniqueInput = {
+    companyId: string
+    number: string
   }
 
   export type TableCountOrderByAggregateInput = {
@@ -20261,6 +20374,7 @@ export namespace Prisma {
     rawMaterialId?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+    deletedAt?: SortOrder
   }
 
   export type RecipeAvgOrderByAggregateInput = {
@@ -20274,6 +20388,7 @@ export namespace Prisma {
     rawMaterialId?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+    deletedAt?: SortOrder
   }
 
   export type RecipeMinOrderByAggregateInput = {
@@ -20283,6 +20398,7 @@ export namespace Prisma {
     rawMaterialId?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+    deletedAt?: SortOrder
   }
 
   export type RecipeSumOrderByAggregateInput = {
@@ -20386,6 +20502,7 @@ export namespace Prisma {
     tableId?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+    deletedAt?: SortOrder
   }
 
   export type TransactionAvgOrderByAggregateInput = {
@@ -20404,6 +20521,7 @@ export namespace Prisma {
     tableId?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+    deletedAt?: SortOrder
   }
 
   export type TransactionMinOrderByAggregateInput = {
@@ -20418,6 +20536,7 @@ export namespace Prisma {
     tableId?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+    deletedAt?: SortOrder
   }
 
   export type TransactionSumOrderByAggregateInput = {
@@ -20501,6 +20620,7 @@ export namespace Prisma {
     productId?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+    deletedAt?: SortOrder
   }
 
   export type TransactionItemAvgOrderByAggregateInput = {
@@ -20515,6 +20635,7 @@ export namespace Prisma {
     productId?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+    deletedAt?: SortOrder
   }
 
   export type TransactionItemMinOrderByAggregateInput = {
@@ -20525,6 +20646,7 @@ export namespace Prisma {
     productId?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+    deletedAt?: SortOrder
   }
 
   export type TransactionItemSumOrderByAggregateInput = {
@@ -22032,6 +22154,7 @@ export namespace Prisma {
     customerName?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    deletedAt?: Date | string | null
     orderBy?: UserCreateNestedOneWithoutTransactionsInput
     items?: TransactionItemCreateNestedManyWithoutTransactionInput
     table?: TableCreateNestedOneWithoutTransactionsInput
@@ -22049,6 +22172,7 @@ export namespace Prisma {
     tableId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    deletedAt?: Date | string | null
     items?: TransactionItemUncheckedCreateNestedManyWithoutTransactionInput
   }
 
@@ -22275,6 +22399,7 @@ export namespace Prisma {
     tableId?: StringNullableFilter<"Transaction"> | string | null
     createdAt?: DateTimeFilter<"Transaction"> | Date | string
     updatedAt?: DateTimeFilter<"Transaction"> | Date | string
+    deletedAt?: DateTimeNullableFilter<"Transaction"> | Date | string | null
   }
 
   export type TableUpsertWithWhereUniqueWithoutCompanyInput = {
@@ -22426,6 +22551,7 @@ export namespace Prisma {
     expiresAt: Date | string
     createdAt?: Date | string
     updatedAt?: Date | string
+    deletedAt?: Date | string | null
   }
 
   export type RefreshTokenUncheckedCreateWithoutUserInput = {
@@ -22434,6 +22560,7 @@ export namespace Prisma {
     expiresAt: Date | string
     createdAt?: Date | string
     updatedAt?: Date | string
+    deletedAt?: Date | string | null
   }
 
   export type RefreshTokenCreateOrConnectWithoutUserInput = {
@@ -22456,6 +22583,7 @@ export namespace Prisma {
     customerName?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    deletedAt?: Date | string | null
     items?: TransactionItemCreateNestedManyWithoutTransactionInput
     company: CompanyCreateNestedOneWithoutTransactionsInput
     table?: TableCreateNestedOneWithoutTransactionsInput
@@ -22473,6 +22601,7 @@ export namespace Prisma {
     tableId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    deletedAt?: Date | string | null
     items?: TransactionItemUncheckedCreateNestedManyWithoutTransactionInput
   }
 
@@ -22528,6 +22657,7 @@ export namespace Prisma {
     expiresAt?: DateTimeFilter<"RefreshToken"> | Date | string
     createdAt?: DateTimeFilter<"RefreshToken"> | Date | string
     updatedAt?: DateTimeFilter<"RefreshToken"> | Date | string
+    deletedAt?: DateTimeNullableFilter<"RefreshToken"> | Date | string | null
   }
 
   export type TransactionUpsertWithWhereUniqueWithoutOrderByInput = {
@@ -22795,6 +22925,7 @@ export namespace Prisma {
     customerName?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    deletedAt?: Date | string | null
     orderBy?: UserCreateNestedOneWithoutTransactionsInput
     items?: TransactionItemCreateNestedManyWithoutTransactionInput
     company: CompanyCreateNestedOneWithoutTransactionsInput
@@ -22812,6 +22943,7 @@ export namespace Prisma {
     companyId: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    deletedAt?: Date | string | null
     items?: TransactionItemUncheckedCreateNestedManyWithoutTransactionInput
   }
 
@@ -23053,6 +23185,7 @@ export namespace Prisma {
     status?: $Enums.OrderStatus
     createdAt?: Date | string
     updatedAt?: Date | string
+    deletedAt?: Date | string | null
     transaction: TransactionCreateNestedOneWithoutItemsInput
   }
 
@@ -23063,6 +23196,7 @@ export namespace Prisma {
     transactionId: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    deletedAt?: Date | string | null
   }
 
   export type TransactionItemCreateOrConnectWithoutProductInput = {
@@ -23106,6 +23240,7 @@ export namespace Prisma {
     quantity: Decimal | DecimalJsLike | number | string
     createdAt?: Date | string
     updatedAt?: Date | string
+    deletedAt?: Date | string | null
     rawMaterial: RawMaterialCreateNestedOneWithoutRecipesInput
   }
 
@@ -23115,6 +23250,7 @@ export namespace Prisma {
     rawMaterialId: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    deletedAt?: Date | string | null
   }
 
   export type RecipeCreateOrConnectWithoutProductInput = {
@@ -23218,6 +23354,7 @@ export namespace Prisma {
     productId?: StringFilter<"TransactionItem"> | string
     createdAt?: DateTimeFilter<"TransactionItem"> | Date | string
     updatedAt?: DateTimeFilter<"TransactionItem"> | Date | string
+    deletedAt?: DateTimeNullableFilter<"TransactionItem"> | Date | string | null
   }
 
   export type ProductKitchenUpsertWithWhereUniqueWithoutProductInput = {
@@ -23262,6 +23399,7 @@ export namespace Prisma {
     rawMaterialId?: StringFilter<"Recipe"> | string
     createdAt?: DateTimeFilter<"Recipe"> | Date | string
     updatedAt?: DateTimeFilter<"Recipe"> | Date | string
+    deletedAt?: DateTimeNullableFilter<"Recipe"> | Date | string | null
   }
 
   export type ProductCategoryUpsertWithoutProductsInput = {
@@ -23469,6 +23607,7 @@ export namespace Prisma {
     quantity: Decimal | DecimalJsLike | number | string
     createdAt?: Date | string
     updatedAt?: Date | string
+    deletedAt?: Date | string | null
     product: ProductCreateNestedOneWithoutRecipesInput
   }
 
@@ -23478,6 +23617,7 @@ export namespace Prisma {
     productId: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    deletedAt?: Date | string | null
   }
 
   export type RecipeCreateOrConnectWithoutRawMaterialInput = {
@@ -23862,6 +24002,7 @@ export namespace Prisma {
     status?: $Enums.OrderStatus
     createdAt?: Date | string
     updatedAt?: Date | string
+    deletedAt?: Date | string | null
     product: ProductCreateNestedOneWithoutTransactionItemsInput
   }
 
@@ -23872,6 +24013,7 @@ export namespace Prisma {
     productId: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    deletedAt?: Date | string | null
   }
 
   export type TransactionItemCreateOrConnectWithoutTransactionInput = {
@@ -24077,6 +24219,7 @@ export namespace Prisma {
     customerName?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    deletedAt?: Date | string | null
     orderBy?: UserCreateNestedOneWithoutTransactionsInput
     company: CompanyCreateNestedOneWithoutTransactionsInput
     table?: TableCreateNestedOneWithoutTransactionsInput
@@ -24095,6 +24238,7 @@ export namespace Prisma {
     tableId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    deletedAt?: Date | string | null
   }
 
   export type TransactionCreateOrConnectWithoutItemsInput = {
@@ -24162,6 +24306,7 @@ export namespace Prisma {
     customerName?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     orderBy?: UserUpdateOneWithoutTransactionsNestedInput
     company?: CompanyUpdateOneRequiredWithoutTransactionsNestedInput
     table?: TableUpdateOneWithoutTransactionsNestedInput
@@ -24180,6 +24325,7 @@ export namespace Prisma {
     tableId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type ProductUpsertWithoutTransactionItemsInput = {
@@ -24262,6 +24408,7 @@ export namespace Prisma {
     tableId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    deletedAt?: Date | string | null
   }
 
   export type TableCreateManyCompanyInput = {
@@ -24384,6 +24531,7 @@ export namespace Prisma {
     customerName?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     orderBy?: UserUpdateOneWithoutTransactionsNestedInput
     items?: TransactionItemUpdateManyWithoutTransactionNestedInput
     table?: TableUpdateOneWithoutTransactionsNestedInput
@@ -24401,6 +24549,7 @@ export namespace Prisma {
     tableId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     items?: TransactionItemUncheckedUpdateManyWithoutTransactionNestedInput
   }
 
@@ -24416,6 +24565,7 @@ export namespace Prisma {
     tableId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type TableUpdateWithoutCompanyInput = {
@@ -24546,6 +24696,7 @@ export namespace Prisma {
     expiresAt: Date | string
     createdAt?: Date | string
     updatedAt?: Date | string
+    deletedAt?: Date | string | null
   }
 
   export type TransactionCreateManyOrderByInput = {
@@ -24560,6 +24711,7 @@ export namespace Prisma {
     tableId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    deletedAt?: Date | string | null
   }
 
   export type CompanyUserUpdateWithoutUserInput = {
@@ -24595,6 +24747,7 @@ export namespace Prisma {
     expiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type RefreshTokenUncheckedUpdateWithoutUserInput = {
@@ -24603,6 +24756,7 @@ export namespace Prisma {
     expiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type RefreshTokenUncheckedUpdateManyWithoutUserInput = {
@@ -24611,6 +24765,7 @@ export namespace Prisma {
     expiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type TransactionUpdateWithoutOrderByInput = {
@@ -24623,6 +24778,7 @@ export namespace Prisma {
     customerName?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     items?: TransactionItemUpdateManyWithoutTransactionNestedInput
     company?: CompanyUpdateOneRequiredWithoutTransactionsNestedInput
     table?: TableUpdateOneWithoutTransactionsNestedInput
@@ -24640,6 +24796,7 @@ export namespace Prisma {
     tableId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     items?: TransactionItemUncheckedUpdateManyWithoutTransactionNestedInput
   }
 
@@ -24655,6 +24812,7 @@ export namespace Prisma {
     tableId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type TransactionCreateManyTableInput = {
@@ -24669,6 +24827,7 @@ export namespace Prisma {
     companyId: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    deletedAt?: Date | string | null
   }
 
   export type TransactionUpdateWithoutTableInput = {
@@ -24681,6 +24840,7 @@ export namespace Prisma {
     customerName?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     orderBy?: UserUpdateOneWithoutTransactionsNestedInput
     items?: TransactionItemUpdateManyWithoutTransactionNestedInput
     company?: CompanyUpdateOneRequiredWithoutTransactionsNestedInput
@@ -24698,6 +24858,7 @@ export namespace Prisma {
     companyId?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     items?: TransactionItemUncheckedUpdateManyWithoutTransactionNestedInput
   }
 
@@ -24713,6 +24874,7 @@ export namespace Prisma {
     companyId?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type ProductKitchenCreateManyKitchenInput = {
@@ -24754,6 +24916,7 @@ export namespace Prisma {
     transactionId: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    deletedAt?: Date | string | null
   }
 
   export type ProductKitchenCreateManyProductInput = {
@@ -24770,6 +24933,7 @@ export namespace Prisma {
     rawMaterialId: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    deletedAt?: Date | string | null
   }
 
   export type TransactionItemUpdateWithoutProductInput = {
@@ -24778,6 +24942,7 @@ export namespace Prisma {
     status?: EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     transaction?: TransactionUpdateOneRequiredWithoutItemsNestedInput
   }
 
@@ -24788,6 +24953,7 @@ export namespace Prisma {
     transactionId?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type TransactionItemUncheckedUpdateManyWithoutProductInput = {
@@ -24797,6 +24963,7 @@ export namespace Prisma {
     transactionId?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type ProductKitchenUpdateWithoutProductInput = {
@@ -24828,6 +24995,7 @@ export namespace Prisma {
     quantity?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     rawMaterial?: RawMaterialUpdateOneRequiredWithoutRecipesNestedInput
   }
 
@@ -24837,6 +25005,7 @@ export namespace Prisma {
     rawMaterialId?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type RecipeUncheckedUpdateManyWithoutProductInput = {
@@ -24845,6 +25014,7 @@ export namespace Prisma {
     rawMaterialId?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type ProductCreateManyCategoryInput = {
@@ -24915,6 +25085,7 @@ export namespace Prisma {
     productId: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    deletedAt?: Date | string | null
   }
 
   export type RecipeUpdateWithoutRawMaterialInput = {
@@ -24922,6 +25093,7 @@ export namespace Prisma {
     quantity?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     product?: ProductUpdateOneRequiredWithoutRecipesNestedInput
   }
 
@@ -24931,6 +25103,7 @@ export namespace Prisma {
     productId?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type RecipeUncheckedUpdateManyWithoutRawMaterialInput = {
@@ -24939,6 +25112,7 @@ export namespace Prisma {
     productId?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type TransactionItemCreateManyTransactionInput = {
@@ -24948,6 +25122,7 @@ export namespace Prisma {
     productId: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    deletedAt?: Date | string | null
   }
 
   export type TransactionItemUpdateWithoutTransactionInput = {
@@ -24956,6 +25131,7 @@ export namespace Prisma {
     status?: EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     product?: ProductUpdateOneRequiredWithoutTransactionItemsNestedInput
   }
 
@@ -24966,6 +25142,7 @@ export namespace Prisma {
     productId?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type TransactionItemUncheckedUpdateManyWithoutTransactionInput = {
@@ -24975,6 +25152,7 @@ export namespace Prisma {
     productId?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
 

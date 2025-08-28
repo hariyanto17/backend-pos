@@ -145,7 +145,8 @@ exports.Prisma.RefreshTokenScalarFieldEnum = {
   userId: 'userId',
   expiresAt: 'expiresAt',
   createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
 };
 
 exports.Prisma.CompanyUserScalarFieldEnum = {
@@ -218,7 +219,8 @@ exports.Prisma.RecipeScalarFieldEnum = {
   productId: 'productId',
   rawMaterialId: 'rawMaterialId',
   createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
 };
 
 exports.Prisma.ProductKitchenScalarFieldEnum = {
@@ -242,7 +244,8 @@ exports.Prisma.TransactionScalarFieldEnum = {
   companyId: 'companyId',
   tableId: 'tableId',
   createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
 };
 
 exports.Prisma.TransactionItemScalarFieldEnum = {
@@ -252,7 +255,8 @@ exports.Prisma.TransactionItemScalarFieldEnum = {
   transactionId: 'transactionId',
   productId: 'productId',
   createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
 };
 
 exports.Prisma.SortOrder = {

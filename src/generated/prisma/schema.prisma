@@ -94,8 +94,9 @@ model RefreshToken {
   user      User     @relation(fields: [userId], references: [id])
   expiresAt DateTime @map("expires_at")
 
-  createdAt DateTime @default(now()) @map("created_at")
-  updatedAt DateTime @updatedAt @map("updated_at")
+  createdAt DateTime  @default(now()) @map("created_at")
+  updatedAt DateTime  @updatedAt @map("updated_at")
+  deletedAt DateTime? @map("deleted_at")
 
   @@map("refresh_tokens")
 }
@@ -120,7 +121,7 @@ model CompanyUser {
 
 model Table {
   id           String        @id @default(cuid())
-  number       String        @unique
+  number       String
   token        String?       @unique @map("token")
   company      Company       @relation(fields: [companyId], references: [id])
   companyId    String        @map("company_id")
@@ -130,6 +131,7 @@ model Table {
   updatedAt DateTime  @updatedAt @map("updated_at")
   deletedAt DateTime? @map("deleted_at")
 
+  @@unique([companyId, number])
   @@map("tables")
 }
 
@@ -215,8 +217,9 @@ model Recipe {
   rawMaterial   RawMaterial @relation(fields: [rawMaterialId], references: [id])
   rawMaterialId String      @map("raw_material_id")
 
-  createdAt DateTime @default(now()) @map("created_at")
-  updatedAt DateTime @updatedAt @map("updated_at")
+  createdAt DateTime  @default(now()) @map("created_at")
+  updatedAt DateTime  @updatedAt @map("updated_at")
+  deletedAt DateTime? @map("deleted_at")
 
   @@unique([productId, rawMaterialId])
   @@map("recipes")
@@ -255,8 +258,9 @@ model Transaction {
   table               Table?            @relation(fields: [tableId], references: [id])
   tableId             String?           @map("table_id")
 
-  createdAt DateTime @default(now()) @map("created_at")
-  updatedAt DateTime @updatedAt @map("updated_at")
+  createdAt DateTime  @default(now()) @map("created_at")
+  updatedAt DateTime  @updatedAt @map("updated_at")
+  deletedAt DateTime? @map("deleted_at")
 
   @@map("transactions")
 }
@@ -270,8 +274,9 @@ model TransactionItem {
   product       Product     @relation(fields: [productId], references: [id])
   productId     String      @map("product_id")
 
-  createdAt DateTime @default(now()) @map("created_at")
-  updatedAt DateTime @updatedAt @map("updated_at")
+  createdAt DateTime  @default(now()) @map("created_at")
+  updatedAt DateTime  @updatedAt @map("updated_at")
+  deletedAt DateTime? @map("deleted_at")
 
   @@map("transaction_items")
 }
