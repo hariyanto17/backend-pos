@@ -1,0 +1,17 @@
+{"code":"CONFLICT","level":"error","message":"Email sudah di gunakan","status":"error"}
+{"code":"BAD_REQUEST","level":"error","message":"username harus di isi","status":"error"}
+{"code":"INTERNAL_SERVER_ERROR","level":"error","message":"\"expiresIn\" should be a number of seconds or string representing a timespan eg: \"1d\", \"20h\", 60","status":"error"}
+{"code":"INTERNAL_SERVER_ERROR","level":"error","message":"\"expiresIn\" should be a number of seconds or string representing a timespan eg: \"1d\", \"20h\", 60","status":"error"}
+{"code":"INTERNAL_SERVER_ERROR","level":"error","message":"\"expiresIn\" should be a number of seconds or string representing a timespan eg: \"1d\", \"20h\", 60","status":"error"}
+{"code":"INTERNAL_SERVER_ERROR","level":"error","message":"secret or public key must be provided","status":"error"}
+{"code":"INTERNAL_SERVER_ERROR","level":"error","message":"jwt expired","status":"error"}
+{"code":"INTERNAL_SERVER_ERROR","level":"error","message":"jwt expired","status":"error"}
+{"code":"INTERNAL_SERVER_ERROR","level":"error","message":"jwt expired","status":"error"}
+{"code":"INTERNAL_SERVER_ERROR","level":"error","message":"jwt expired","status":"error"}
+{"code":"INTERNAL_SERVER_ERROR","level":"error","message":"jwt expired","status":"error"}
+{"code":"INTERNAL_SERVER_ERROR","level":"error","message":"jwt expired","status":"error"}
+{"code":"INTERNAL_SERVER_ERROR","level":"error","message":"jwt expired","status":"error"}
+{"code":"INTERNAL_SERVER_ERROR","level":"error","message":"Cannot destructure property 'companyId' of 'request.user.company' as it is undefined.","status":"error"}
+{"code":"INTERNAL_SERVER_ERROR","level":"error","message":"Cannot destructure property 'companyId' of 'request.user.company' as it is undefined.","status":"error"}
+{"code":"INTERNAL_SERVER_ERROR","level":"error","message":"Cannot destructure property 'companyId' of 'request.user.company' as it is undefined.","status":"error"}
+{"code":"INTERNAL_SERVER_ERROR","level":"error","message":"Cannot destructure property 'companyId' of 'request.user.company' as it is undefined.","status":"error"}

@@ -1,0 +1,277 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// -----------------------------------------------------
+// ENUMS
+// -----------------------------------------------------
+
+enum UserRole {
+  DEVELOPER
+  OWNER
+  MANAGER
+  CASHIER
+  EMPLOYEE
+  WAITER
+  KITCHEN
+}
+
+enum PaymentMethodType {
+  CASH
+  E_WALLET
+  QRIS
+  BANK_TRANSFER
+  ON_HOLD
+}
+
+enum PaymentStatus {
+  PENDING
+  SUCCESS
+  FAILED
+  EXPIRED
+}
+
+enum OrderStatus {
+  IN_QUEUE
+  IN_PROGRESS
+  READY_FOR_DELIVERY
+  DELIVERED
+  CANCELLED
+}
+
+// -----------------------------------------------------
+// MODELS
+// -----------------------------------------------------
+
+// Model Company
+model Company {
+  id    String  @id @default(uuid())
+  name  String
+  isPro Boolean @default(false) @map("is_pro")
+
+  users        CompanyUser[]
+  products     Product[]
+  transactions Transaction[]
+  tables       Table[]
+  kitchens     Kitchen[]
+
+  createdAt        DateTime          @default(now()) @map("created_at")
+  updatedAt        DateTime          @updatedAt @map("updated_at")
+  deletedAt        DateTime?         @map("deleted_at")
+  RawMaterials     RawMaterial[]
+  ProductCategorys ProductCategory[]
+
+  @@map("companies")
+}
+
+model User {
+  id       String @id @default(uuid())
+  email    String @unique
+  password String
+  name     String
+
+  CompanyUsers  CompanyUser[]
+  refreshTokens RefreshToken[]
+
+  createdAt    DateTime      @default(now()) @map("created_at")
+  updatedAt    DateTime      @updatedAt @map("updated_at")
+  deletedAt    DateTime?     @map("deleted_at")
+  Transactions Transaction[]
+
+  @@map("users")
+}
+
+model RefreshToken {
+  id        String   @id @default(uuid())
+  token     String   @unique
+  userId    String   @map("user_id")
+  user      User     @relation(fields: [userId], references: [id])
+  expiresAt DateTime @map("expires_at")
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("refresh_tokens")
+}
+
+model CompanyUser {
+  id   String   @id @default(uuid())
+  role UserRole @default(EMPLOYEE)
+
+  userId String @map("user_id")
+  user   User   @relation(fields: [userId], references: [id])
+
+  companyId String  @map("company_id")
+  company   Company @relation(fields: [companyId], references: [id])
+
+  createdAt DateTime  @default(now()) @map("created_at")
+  updatedAt DateTime  @updatedAt @map("updated_at")
+  deletedAt DateTime? @map("deleted_at")
+
+  @@unique([userId, companyId])
+  @@map("company_users")
+}
+
+model Table {
+  id           String        @id @default(cuid())
+  number       String        @unique
+  token        String?       @unique @map("token")
+  company      Company       @relation(fields: [companyId], references: [id])
+  companyId    String        @map("company_id")
+  transactions Transaction[]
+
+  createdAt DateTime  @default(now()) @map("created_at")
+  updatedAt DateTime  @updatedAt @map("updated_at")
+  deletedAt DateTime? @map("deleted_at")
+
+  @@map("tables")
+}
+
+model Kitchen {
+  id   String @id @default(uuid())
+  name String @unique
+
+  companyId String           @map("company_id")
+  company   Company          @relation(fields: [companyId], references: [id])
+  products  ProductKitchen[]
+
+  createdAt DateTime  @default(now()) @map("created_at")
+  updatedAt DateTime  @updatedAt @map("updated_at")
+  deletedAt DateTime? @map("deleted_at")
+
+  @@map("kitchens")
+}
+
+model Product {
+  id          String  @id @default(uuid())
+  name        String
+  price       Decimal
+  image       String? @map("product_image")
+  description String? @map("product_description")
+  closeOrder  Boolean @default(false) @map("close_order")
+  stock       Int?
+  categoryId  String
+
+  companyId String  @map("company_id")
+  company   Company @relation(fields: [companyId], references: [id])
+
+  transactionItems TransactionItem[]
+  kitchens         ProductKitchen[]
+
+  createdAt DateTime         @default(now()) @map("created_at")
+  updatedAt DateTime         @updatedAt @map("updated_at")
+  deletedAt DateTime?        @map("deleted_at")
+  recipes   Recipe[]
+  category  ProductCategory? @relation(fields: [categoryId], references: [id])
+
+  @@map("products")
+}
+
+model ProductCategory {
+  id   String @id @default(cuid())
+  name String
+
+  company   Company   @relation(fields: [companyId], references: [id])
+  companyId String    @map("company_id")
+  products  Product[]
+
+  createdAt DateTime  @default(now()) @map("created_at")
+  updatedAt DateTime  @updatedAt @map("updated_at")
+  deletedAt DateTime? @map("deleted_at")
+
+  @@map("product_categories")
+}
+
+model RawMaterial {
+  id    String  @id @default(cuid())
+  name  String
+  stock Decimal
+  unit  String
+
+  company   Company  @relation(fields: [companyId], references: [id])
+  companyId String   @map("company_id")
+  recipes   Recipe[]
+
+  createdAt DateTime  @default(now()) @map("created_at")
+  updatedAt DateTime  @updatedAt @map("updated_at")
+  deletedAt DateTime? @map("deleted_at")
+
+  @@map("raw_materials")
+}
+
+model Recipe {
+  id       String  @id @default(cuid())
+  quantity Decimal
+
+  product   Product @relation(fields: [productId], references: [id])
+  productId String  @map("product_id")
+
+  rawMaterial   RawMaterial @relation(fields: [rawMaterialId], references: [id])
+  rawMaterialId String      @map("raw_material_id")
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@unique([productId, rawMaterialId])
+  @@map("recipes")
+}
+
+model ProductKitchen {
+  id String @id @default(uuid())
+
+  productId String  @map("product_id")
+  product   Product @relation(fields: [productId], references: [id])
+
+  kitchenId String  @map("kitchen_id")
+  kitchen   Kitchen @relation(fields: [kitchenId], references: [id])
+
+  createdAt DateTime  @default(now()) @map("created_at")
+  updatedAt DateTime  @updatedAt @map("updated_at")
+  deletedAt DateTime? @map("deleted_at")
+
+  @@unique([productId, kitchenId])
+  @@map("product_kitchens")
+}
+
+model Transaction {
+  id                  String            @id @default(cuid())
+  totalAmount         Decimal           @db.Decimal(10, 2)
+  paymentMethodType   PaymentMethodType
+  paymentStatus       PaymentStatus     @default(PENDING)
+  midtransOrderId     String?           @unique @map("midtrans_order_id")
+  midtransPaymentData Json?             @map("midtrans_payment_data")
+  customerName        String?           @map("customer_name")
+  orderBy             User?             @relation(fields: [userId], references: [id])
+  userId              String?           @map("waiter_id")
+  items               TransactionItem[]
+  company             Company           @relation(fields: [companyId], references: [id])
+  companyId           String            @map("company_id")
+  table               Table?            @relation(fields: [tableId], references: [id])
+  tableId             String?           @map("table_id")
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("transactions")
+}
+
+model TransactionItem {
+  id            String      @id @default(cuid())
+  quantity      Int
+  status        OrderStatus @default(IN_QUEUE)
+  transaction   Transaction @relation(fields: [transactionId], references: [id])
+  transactionId String      @map("transaction_id")
+  product       Product     @relation(fields: [productId], references: [id])
+  productId     String      @map("product_id")
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("transaction_items")
+}
