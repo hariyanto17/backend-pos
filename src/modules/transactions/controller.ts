@@ -6,13 +6,15 @@ import {
   getAllTransactions,
   getTransactionById,
 } from "./service";
+import { TransactionType } from "../../generated/prisma";
 
 export const handleCreateTransaction = async (
   request: Request,
   response: Response,
   next: NextFunction
 ) => {
-  const { products, paymentMethodType, customerName, tableId } = request.body;
+  const { products, paymentMethodType, type, customerName, tableId } =
+    request.body;
   const user = request.user;
 
   if (!user || !user.company.role) {
@@ -32,6 +34,7 @@ export const handleCreateTransaction = async (
     userId,
     products,
     paymentMethodType,
+    type,
     customerName,
     tableId
   );
@@ -71,11 +74,12 @@ export const handleGetAllTransactions = async (
   next: NextFunction
 ) => {
   const { companyId } = request.user.company;
-  const { paymentMethodType, customerName } = request.query;
+  const { paymentMethodType, customerName, type } = request.query;
   const resault = await getAllTransactions(
     companyId,
     paymentMethodType as string,
-    customerName as string
+    customerName as string,
+    type as TransactionType
   );
 
   if (resault instanceof AppError) {

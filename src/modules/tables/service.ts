@@ -58,3 +58,59 @@ export const getTableById = async (companyId: string, tableId: string) => {
 
   return table;
 };
+
+export const updateTable = async (
+  companyId: string,
+  tableId: string,
+  number?: string
+) => {
+  const existingTable = await prisma.table.findUnique({
+    where: {
+      id: tableId,
+      companyId: companyId,
+      deletedAt: null,
+    },
+  });
+
+  console.log("existingTable", existingTable);
+
+  if (!existingTable) {
+    throw new Error("Meja tidak ditemukan atau sudah dihapus.");
+  }
+
+  if (number && number !== existingTable.number) {
+    const tableWithNewNumber = await prisma.table.findUnique({
+      where: {
+        companyId_number: {
+          companyId,
+          number: number,
+        },
+        deletedAt: null,
+      },
+    });
+
+    if (tableWithNewNumber) {
+      throw new Error(
+        `Nomor meja '${number}' sudah digunakan di perusahaan ini.`
+      );
+    }
+  }
+  console.log("existingTable", existingTable);
+  const updatedTable = await prisma.table.update({
+    where: { id: tableId },
+    data: {
+      number: number,
+    },
+  });
+
+  return updatedTable;
+};
+
+export const deleteTable = (companyId: string, tableId: string) => {
+  return prisma.table.update({
+    where: { id: tableId, companyId },
+    data: {
+      deletedAt: new Date(),
+    },
+  });
+};

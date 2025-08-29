@@ -1,6 +1,12 @@
 import { NextFunction, Request, Response } from "express";
 import { AppError, responseHandler } from "../../utils";
-import { createNewTable, getAllTables, getTableById } from "./service";
+import {
+  createNewTable,
+  getAllTables,
+  getTableById,
+  updateTable,
+  deleteTable,
+} from "./service";
 
 export const handleCreateTable = async (
   request: Request,
@@ -49,4 +55,41 @@ export const handleGetTableById = async (
   }
 
   responseHandler.ok(response, resault, "berhasil mendapatkan meja");
+};
+
+export const handleUpdateTable = async (
+  request: Request,
+  response: Response,
+  next: NextFunction
+) => {
+  const { companyId } = request.user.company;
+  const { tableId } = request.params;
+  const { number } = request.body;
+
+  const resault = await updateTable(companyId, tableId, number);
+
+  if (resault instanceof AppError) {
+    next(resault);
+    return;
+  }
+
+  responseHandler.ok(response, resault, "berhasil memperbarui meja");
+};
+
+export const handleDeleteTable = async (
+  request: Request,
+  response: Response,
+  next: NextFunction
+) => {
+  const { companyId } = request.user.company;
+  const { tableId } = request.params;
+
+  const resault = await deleteTable(companyId, tableId);
+
+  if (resault instanceof AppError) {
+    next(resault);
+    return;
+  }
+
+  responseHandler.ok(response, resault, "berhasil menghapus meja");
 };

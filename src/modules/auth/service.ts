@@ -1,46 +1,12 @@
-import { envConfig } from "../../config";
-import { CompanyUser, User, UserRole } from "../../generated/prisma";
-import { prisma } from "../../shared";
-import { AppError, ERROR_CODE, hashPassword } from "../../utils";
-import { JWTPayload, LoginRequest, RegisterRequest } from "./interface";
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
+import { envConfig } from "../../config";
+import { UserRole } from "../../generated/prisma";
+import { prisma } from "../../shared";
+import { AppError, ERROR_CODE, hashPassword } from "../../utils";
+import { userDataDto } from "./dto";
+import { LoginRequest, RegisterRequest } from "./interface";
 import { generateAccessToken, generateRefreshToken } from "./token";
-
-type userData = {
-  CompanyUsers: {
-    role: UserRole;
-    company: {
-      name: string;
-      id: string;
-      isPro: boolean;
-    };
-  }[];
-} & User;
-
-const generatePayload = (user: userData) => {
-  let payload: JWTPayload = {
-    userId: user.id,
-    email: user.email,
-    company: user.CompanyUsers.map((cu) => ({
-      companyId: cu.company.id,
-      role: cu.role,
-      isPro: cu.company.isPro,
-    })),
-  };
-
-  if (user.CompanyUsers.length === 1) {
-    payload = {
-      ...payload,
-      company: {
-        companyId: user.CompanyUsers[0].company.id,
-        role: user.CompanyUsers[0].role,
-        isPro: user.CompanyUsers[0].company.isPro,
-      },
-    };
-  }
-  return payload;
-};
 
 export const registerUser = async (user: RegisterRequest["body"]) => {
   const { email, companyName, name } = user;
@@ -108,7 +74,7 @@ export const loginUser = async ({ email, password }: LoginRequest["body"]) => {
     return new AppError(ERROR_CODE.UNAUTHORIZED.code, "password salah");
   }
 
-  const payload = generatePayload(user);
+  const payload = userDataDto(user);
 
   const accessToken = generateAccessToken(payload);
 
@@ -127,12 +93,7 @@ export const loginUser = async ({ email, password }: LoginRequest["body"]) => {
   });
 
   return {
-    multiCompany: user.CompanyUsers.length > 1,
-    user: {
-      ...user,
-      password: undefined,
-      CompanyUser: payload.company,
-    },
+    user: payload,
     accessToken,
     refreshToken,
   };
@@ -212,15 +173,7 @@ export const me = async (userId?: string) => {
   if (!user) {
     return new AppError(ERROR_CODE.NOT_FOUND.code, "User tidak di temukan");
   }
+  const payload = userDataDto(user);
 
-  const payload = generatePayload(user);
-
-  return {
-    multiCompany: user.CompanyUsers.length > 1,
-    user: {
-      ...user,
-      password: undefined,
-      CompanyUser: payload.company,
-    },
-  };
+  return payload;
 };

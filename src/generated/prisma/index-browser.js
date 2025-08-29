@@ -193,6 +193,33 @@ exports.Prisma.ProductScalarFieldEnum = {
   deletedAt: 'deletedAt'
 };
 
+exports.Prisma.ProductExtraGroupScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  companyId: 'companyId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+};
+
+exports.Prisma.ProductExtraOptionScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  priceAdjustment: 'priceAdjustment',
+  extraGroupId: 'extraGroupId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+};
+
+exports.Prisma.ProductOnExtraGroupScalarFieldEnum = {
+  productId: 'productId',
+  extraGroupId: 'extraGroupId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+};
+
 exports.Prisma.ProductCategoryScalarFieldEnum = {
   id: 'id',
   name: 'name',
@@ -243,6 +270,7 @@ exports.Prisma.TransactionScalarFieldEnum = {
   userId: 'userId',
   companyId: 'companyId',
   tableId: 'tableId',
+  type: 'type',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
   deletedAt: 'deletedAt'
@@ -254,6 +282,16 @@ exports.Prisma.TransactionItemScalarFieldEnum = {
   status: 'status',
   transactionId: 'transactionId',
   productId: 'productId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+};
+
+exports.Prisma.TransactionItemExtraScalarFieldEnum = {
+  id: 'id',
+  transactionItemId: 'transactionItemId',
+  productExtraOptionId: 'productExtraOptionId',
+  priceAdjustmentAtTime: 'priceAdjustmentAtTime',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
   deletedAt: 'deletedAt'
@@ -309,6 +347,11 @@ exports.PaymentStatus = exports.$Enums.PaymentStatus = {
   EXPIRED: 'EXPIRED'
 };
 
+exports.TransactionType = exports.$Enums.TransactionType = {
+  DINE_IN: 'DINE_IN',
+  TAKE_AWAY: 'TAKE_AWAY'
+};
+
 exports.OrderStatus = exports.$Enums.OrderStatus = {
   IN_QUEUE: 'IN_QUEUE',
   IN_PROGRESS: 'IN_PROGRESS',
@@ -325,12 +368,16 @@ exports.Prisma.ModelName = {
   Table: 'Table',
   Kitchen: 'Kitchen',
   Product: 'Product',
+  ProductExtraGroup: 'ProductExtraGroup',
+  ProductExtraOption: 'ProductExtraOption',
+  ProductOnExtraGroup: 'ProductOnExtraGroup',
   ProductCategory: 'ProductCategory',
   RawMaterial: 'RawMaterial',
   Recipe: 'Recipe',
   ProductKitchen: 'ProductKitchen',
   Transaction: 'Transaction',
-  TransactionItem: 'TransactionItem'
+  TransactionItem: 'TransactionItem',
+  TransactionItemExtra: 'TransactionItemExtra'
 };
 
 /**

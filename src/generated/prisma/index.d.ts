@@ -49,6 +49,21 @@ export type Kitchen = $Result.DefaultSelection<Prisma.$KitchenPayload>
  */
 export type Product = $Result.DefaultSelection<Prisma.$ProductPayload>
 /**
+ * Model ProductExtraGroup
+ * 
+ */
+export type ProductExtraGroup = $Result.DefaultSelection<Prisma.$ProductExtraGroupPayload>
+/**
+ * Model ProductExtraOption
+ * 
+ */
+export type ProductExtraOption = $Result.DefaultSelection<Prisma.$ProductExtraOptionPayload>
+/**
+ * Model ProductOnExtraGroup
+ * 
+ */
+export type ProductOnExtraGroup = $Result.DefaultSelection<Prisma.$ProductOnExtraGroupPayload>
+/**
  * Model ProductCategory
  * 
  */
@@ -78,6 +93,11 @@ export type Transaction = $Result.DefaultSelection<Prisma.$TransactionPayload>
  * 
  */
 export type TransactionItem = $Result.DefaultSelection<Prisma.$TransactionItemPayload>
+/**
+ * Model TransactionItemExtra
+ * 
+ */
+export type TransactionItemExtra = $Result.DefaultSelection<Prisma.$TransactionItemExtraPayload>
 
 /**
  * Enums
@@ -94,6 +114,14 @@ export namespace $Enums {
 };
 
 export type UserRole = (typeof UserRole)[keyof typeof UserRole]
+
+
+export const TransactionType: {
+  DINE_IN: 'DINE_IN',
+  TAKE_AWAY: 'TAKE_AWAY'
+};
+
+export type TransactionType = (typeof TransactionType)[keyof typeof TransactionType]
 
 
 export const PaymentMethodType: {
@@ -132,6 +160,10 @@ export type OrderStatus = (typeof OrderStatus)[keyof typeof OrderStatus]
 export type UserRole = $Enums.UserRole
 
 export const UserRole: typeof $Enums.UserRole
+
+export type TransactionType = $Enums.TransactionType
+
+export const TransactionType: typeof $Enums.TransactionType
 
 export type PaymentMethodType = $Enums.PaymentMethodType
 
@@ -334,6 +366,36 @@ export class PrismaClient<
   get product(): Prisma.ProductDelegate<ExtArgs, ClientOptions>;
 
   /**
+   * `prisma.productExtraGroup`: Exposes CRUD operations for the **ProductExtraGroup** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more ProductExtraGroups
+    * const productExtraGroups = await prisma.productExtraGroup.findMany()
+    * ```
+    */
+  get productExtraGroup(): Prisma.ProductExtraGroupDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.productExtraOption`: Exposes CRUD operations for the **ProductExtraOption** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more ProductExtraOptions
+    * const productExtraOptions = await prisma.productExtraOption.findMany()
+    * ```
+    */
+  get productExtraOption(): Prisma.ProductExtraOptionDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.productOnExtraGroup`: Exposes CRUD operations for the **ProductOnExtraGroup** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more ProductOnExtraGroups
+    * const productOnExtraGroups = await prisma.productOnExtraGroup.findMany()
+    * ```
+    */
+  get productOnExtraGroup(): Prisma.ProductOnExtraGroupDelegate<ExtArgs, ClientOptions>;
+
+  /**
    * `prisma.productCategory`: Exposes CRUD operations for the **ProductCategory** model.
     * Example usage:
     * ```ts
@@ -392,6 +454,16 @@ export class PrismaClient<
     * ```
     */
   get transactionItem(): Prisma.TransactionItemDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.transactionItemExtra`: Exposes CRUD operations for the **TransactionItemExtra** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more TransactionItemExtras
+    * const transactionItemExtras = await prisma.transactionItemExtra.findMany()
+    * ```
+    */
+  get transactionItemExtra(): Prisma.TransactionItemExtraDelegate<ExtArgs, ClientOptions>;
 }
 
 export namespace Prisma {
@@ -839,12 +911,16 @@ export namespace Prisma {
     Table: 'Table',
     Kitchen: 'Kitchen',
     Product: 'Product',
+    ProductExtraGroup: 'ProductExtraGroup',
+    ProductExtraOption: 'ProductExtraOption',
+    ProductOnExtraGroup: 'ProductOnExtraGroup',
     ProductCategory: 'ProductCategory',
     RawMaterial: 'RawMaterial',
     Recipe: 'Recipe',
     ProductKitchen: 'ProductKitchen',
     Transaction: 'Transaction',
-    TransactionItem: 'TransactionItem'
+    TransactionItem: 'TransactionItem',
+    TransactionItemExtra: 'TransactionItemExtra'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -863,7 +939,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "company" | "user" | "refreshToken" | "companyUser" | "table" | "kitchen" | "product" | "productCategory" | "rawMaterial" | "recipe" | "productKitchen" | "transaction" | "transactionItem"
+      modelProps: "company" | "user" | "refreshToken" | "companyUser" | "table" | "kitchen" | "product" | "productExtraGroup" | "productExtraOption" | "productOnExtraGroup" | "productCategory" | "rawMaterial" | "recipe" | "productKitchen" | "transaction" | "transactionItem" | "transactionItemExtra"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -1385,6 +1461,228 @@ export namespace Prisma {
           }
         }
       }
+      ProductExtraGroup: {
+        payload: Prisma.$ProductExtraGroupPayload<ExtArgs>
+        fields: Prisma.ProductExtraGroupFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.ProductExtraGroupFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductExtraGroupPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.ProductExtraGroupFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductExtraGroupPayload>
+          }
+          findFirst: {
+            args: Prisma.ProductExtraGroupFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductExtraGroupPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.ProductExtraGroupFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductExtraGroupPayload>
+          }
+          findMany: {
+            args: Prisma.ProductExtraGroupFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductExtraGroupPayload>[]
+          }
+          create: {
+            args: Prisma.ProductExtraGroupCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductExtraGroupPayload>
+          }
+          createMany: {
+            args: Prisma.ProductExtraGroupCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.ProductExtraGroupCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductExtraGroupPayload>[]
+          }
+          delete: {
+            args: Prisma.ProductExtraGroupDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductExtraGroupPayload>
+          }
+          update: {
+            args: Prisma.ProductExtraGroupUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductExtraGroupPayload>
+          }
+          deleteMany: {
+            args: Prisma.ProductExtraGroupDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.ProductExtraGroupUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.ProductExtraGroupUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductExtraGroupPayload>[]
+          }
+          upsert: {
+            args: Prisma.ProductExtraGroupUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductExtraGroupPayload>
+          }
+          aggregate: {
+            args: Prisma.ProductExtraGroupAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateProductExtraGroup>
+          }
+          groupBy: {
+            args: Prisma.ProductExtraGroupGroupByArgs<ExtArgs>
+            result: $Utils.Optional<ProductExtraGroupGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.ProductExtraGroupCountArgs<ExtArgs>
+            result: $Utils.Optional<ProductExtraGroupCountAggregateOutputType> | number
+          }
+        }
+      }
+      ProductExtraOption: {
+        payload: Prisma.$ProductExtraOptionPayload<ExtArgs>
+        fields: Prisma.ProductExtraOptionFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.ProductExtraOptionFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductExtraOptionPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.ProductExtraOptionFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductExtraOptionPayload>
+          }
+          findFirst: {
+            args: Prisma.ProductExtraOptionFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductExtraOptionPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.ProductExtraOptionFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductExtraOptionPayload>
+          }
+          findMany: {
+            args: Prisma.ProductExtraOptionFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductExtraOptionPayload>[]
+          }
+          create: {
+            args: Prisma.ProductExtraOptionCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductExtraOptionPayload>
+          }
+          createMany: {
+            args: Prisma.ProductExtraOptionCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.ProductExtraOptionCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductExtraOptionPayload>[]
+          }
+          delete: {
+            args: Prisma.ProductExtraOptionDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductExtraOptionPayload>
+          }
+          update: {
+            args: Prisma.ProductExtraOptionUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductExtraOptionPayload>
+          }
+          deleteMany: {
+            args: Prisma.ProductExtraOptionDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.ProductExtraOptionUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.ProductExtraOptionUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductExtraOptionPayload>[]
+          }
+          upsert: {
+            args: Prisma.ProductExtraOptionUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductExtraOptionPayload>
+          }
+          aggregate: {
+            args: Prisma.ProductExtraOptionAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateProductExtraOption>
+          }
+          groupBy: {
+            args: Prisma.ProductExtraOptionGroupByArgs<ExtArgs>
+            result: $Utils.Optional<ProductExtraOptionGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.ProductExtraOptionCountArgs<ExtArgs>
+            result: $Utils.Optional<ProductExtraOptionCountAggregateOutputType> | number
+          }
+        }
+      }
+      ProductOnExtraGroup: {
+        payload: Prisma.$ProductOnExtraGroupPayload<ExtArgs>
+        fields: Prisma.ProductOnExtraGroupFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.ProductOnExtraGroupFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductOnExtraGroupPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.ProductOnExtraGroupFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductOnExtraGroupPayload>
+          }
+          findFirst: {
+            args: Prisma.ProductOnExtraGroupFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductOnExtraGroupPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.ProductOnExtraGroupFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductOnExtraGroupPayload>
+          }
+          findMany: {
+            args: Prisma.ProductOnExtraGroupFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductOnExtraGroupPayload>[]
+          }
+          create: {
+            args: Prisma.ProductOnExtraGroupCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductOnExtraGroupPayload>
+          }
+          createMany: {
+            args: Prisma.ProductOnExtraGroupCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.ProductOnExtraGroupCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductOnExtraGroupPayload>[]
+          }
+          delete: {
+            args: Prisma.ProductOnExtraGroupDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductOnExtraGroupPayload>
+          }
+          update: {
+            args: Prisma.ProductOnExtraGroupUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductOnExtraGroupPayload>
+          }
+          deleteMany: {
+            args: Prisma.ProductOnExtraGroupDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.ProductOnExtraGroupUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.ProductOnExtraGroupUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductOnExtraGroupPayload>[]
+          }
+          upsert: {
+            args: Prisma.ProductOnExtraGroupUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductOnExtraGroupPayload>
+          }
+          aggregate: {
+            args: Prisma.ProductOnExtraGroupAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateProductOnExtraGroup>
+          }
+          groupBy: {
+            args: Prisma.ProductOnExtraGroupGroupByArgs<ExtArgs>
+            result: $Utils.Optional<ProductOnExtraGroupGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.ProductOnExtraGroupCountArgs<ExtArgs>
+            result: $Utils.Optional<ProductOnExtraGroupCountAggregateOutputType> | number
+          }
+        }
+      }
       ProductCategory: {
         payload: Prisma.$ProductCategoryPayload<ExtArgs>
         fields: Prisma.ProductCategoryFieldRefs
@@ -1829,6 +2127,80 @@ export namespace Prisma {
           }
         }
       }
+      TransactionItemExtra: {
+        payload: Prisma.$TransactionItemExtraPayload<ExtArgs>
+        fields: Prisma.TransactionItemExtraFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.TransactionItemExtraFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TransactionItemExtraPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.TransactionItemExtraFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TransactionItemExtraPayload>
+          }
+          findFirst: {
+            args: Prisma.TransactionItemExtraFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TransactionItemExtraPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.TransactionItemExtraFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TransactionItemExtraPayload>
+          }
+          findMany: {
+            args: Prisma.TransactionItemExtraFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TransactionItemExtraPayload>[]
+          }
+          create: {
+            args: Prisma.TransactionItemExtraCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TransactionItemExtraPayload>
+          }
+          createMany: {
+            args: Prisma.TransactionItemExtraCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.TransactionItemExtraCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TransactionItemExtraPayload>[]
+          }
+          delete: {
+            args: Prisma.TransactionItemExtraDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TransactionItemExtraPayload>
+          }
+          update: {
+            args: Prisma.TransactionItemExtraUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TransactionItemExtraPayload>
+          }
+          deleteMany: {
+            args: Prisma.TransactionItemExtraDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.TransactionItemExtraUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.TransactionItemExtraUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TransactionItemExtraPayload>[]
+          }
+          upsert: {
+            args: Prisma.TransactionItemExtraUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TransactionItemExtraPayload>
+          }
+          aggregate: {
+            args: Prisma.TransactionItemExtraAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateTransactionItemExtra>
+          }
+          groupBy: {
+            args: Prisma.TransactionItemExtraGroupByArgs<ExtArgs>
+            result: $Utils.Optional<TransactionItemExtraGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.TransactionItemExtraCountArgs<ExtArgs>
+            result: $Utils.Optional<TransactionItemExtraCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -1928,12 +2300,16 @@ export namespace Prisma {
     table?: TableOmit
     kitchen?: KitchenOmit
     product?: ProductOmit
+    productExtraGroup?: ProductExtraGroupOmit
+    productExtraOption?: ProductExtraOptionOmit
+    productOnExtraGroup?: ProductOnExtraGroupOmit
     productCategory?: ProductCategoryOmit
     rawMaterial?: RawMaterialOmit
     recipe?: RecipeOmit
     productKitchen?: ProductKitchenOmit
     transaction?: TransactionOmit
     transactionItem?: TransactionItemOmit
+    transactionItemExtra?: TransactionItemExtraOmit
   }
 
   /* Types for Logging */
@@ -2212,13 +2588,17 @@ export namespace Prisma {
   export type ProductCountOutputType = {
     transactionItems: number
     kitchens: number
+    productExtraGroups: number
     recipes: number
+    ProductExtraGroup: number
   }
 
   export type ProductCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     transactionItems?: boolean | ProductCountOutputTypeCountTransactionItemsArgs
     kitchens?: boolean | ProductCountOutputTypeCountKitchensArgs
+    productExtraGroups?: boolean | ProductCountOutputTypeCountProductExtraGroupsArgs
     recipes?: boolean | ProductCountOutputTypeCountRecipesArgs
+    ProductExtraGroup?: boolean | ProductCountOutputTypeCountProductExtraGroupArgs
   }
 
   // Custom InputTypes
@@ -2249,8 +2629,93 @@ export namespace Prisma {
   /**
    * ProductCountOutputType without action
    */
+  export type ProductCountOutputTypeCountProductExtraGroupsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ProductOnExtraGroupWhereInput
+  }
+
+  /**
+   * ProductCountOutputType without action
+   */
   export type ProductCountOutputTypeCountRecipesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: RecipeWhereInput
+  }
+
+  /**
+   * ProductCountOutputType without action
+   */
+  export type ProductCountOutputTypeCountProductExtraGroupArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ProductExtraGroupWhereInput
+  }
+
+
+  /**
+   * Count Type ProductExtraGroupCountOutputType
+   */
+
+  export type ProductExtraGroupCountOutputType = {
+    options: number
+    productExtraGroups: number
+  }
+
+  export type ProductExtraGroupCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    options?: boolean | ProductExtraGroupCountOutputTypeCountOptionsArgs
+    productExtraGroups?: boolean | ProductExtraGroupCountOutputTypeCountProductExtraGroupsArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * ProductExtraGroupCountOutputType without action
+   */
+  export type ProductExtraGroupCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductExtraGroupCountOutputType
+     */
+    select?: ProductExtraGroupCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * ProductExtraGroupCountOutputType without action
+   */
+  export type ProductExtraGroupCountOutputTypeCountOptionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ProductExtraOptionWhereInput
+  }
+
+  /**
+   * ProductExtraGroupCountOutputType without action
+   */
+  export type ProductExtraGroupCountOutputTypeCountProductExtraGroupsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ProductOnExtraGroupWhereInput
+  }
+
+
+  /**
+   * Count Type ProductExtraOptionCountOutputType
+   */
+
+  export type ProductExtraOptionCountOutputType = {
+    transactionItemExtras: number
+  }
+
+  export type ProductExtraOptionCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    transactionItemExtras?: boolean | ProductExtraOptionCountOutputTypeCountTransactionItemExtrasArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * ProductExtraOptionCountOutputType without action
+   */
+  export type ProductExtraOptionCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductExtraOptionCountOutputType
+     */
+    select?: ProductExtraOptionCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * ProductExtraOptionCountOutputType without action
+   */
+  export type ProductExtraOptionCountOutputTypeCountTransactionItemExtrasArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: TransactionItemExtraWhereInput
   }
 
 
@@ -2344,6 +2809,37 @@ export namespace Prisma {
    */
   export type TransactionCountOutputTypeCountItemsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: TransactionItemWhereInput
+  }
+
+
+  /**
+   * Count Type TransactionItemCountOutputType
+   */
+
+  export type TransactionItemCountOutputType = {
+    selectedExtras: number
+  }
+
+  export type TransactionItemCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    selectedExtras?: boolean | TransactionItemCountOutputTypeCountSelectedExtrasArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * TransactionItemCountOutputType without action
+   */
+  export type TransactionItemCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TransactionItemCountOutputType
+     */
+    select?: TransactionItemCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * TransactionItemCountOutputType without action
+   */
+  export type TransactionItemCountOutputTypeCountSelectedExtrasArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: TransactionItemExtraWhereInput
   }
 
 
@@ -9406,8 +9902,10 @@ export namespace Prisma {
     company?: boolean | CompanyDefaultArgs<ExtArgs>
     transactionItems?: boolean | Product$transactionItemsArgs<ExtArgs>
     kitchens?: boolean | Product$kitchensArgs<ExtArgs>
+    productExtraGroups?: boolean | Product$productExtraGroupsArgs<ExtArgs>
     recipes?: boolean | Product$recipesArgs<ExtArgs>
     category?: boolean | Product$categoryArgs<ExtArgs>
+    ProductExtraGroup?: boolean | Product$ProductExtraGroupArgs<ExtArgs>
     _count?: boolean | ProductCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["product"]>
 
@@ -9465,8 +9963,10 @@ export namespace Prisma {
     company?: boolean | CompanyDefaultArgs<ExtArgs>
     transactionItems?: boolean | Product$transactionItemsArgs<ExtArgs>
     kitchens?: boolean | Product$kitchensArgs<ExtArgs>
+    productExtraGroups?: boolean | Product$productExtraGroupsArgs<ExtArgs>
     recipes?: boolean | Product$recipesArgs<ExtArgs>
     category?: boolean | Product$categoryArgs<ExtArgs>
+    ProductExtraGroup?: boolean | Product$ProductExtraGroupArgs<ExtArgs>
     _count?: boolean | ProductCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type ProductIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -9484,8 +9984,10 @@ export namespace Prisma {
       company: Prisma.$CompanyPayload<ExtArgs>
       transactionItems: Prisma.$TransactionItemPayload<ExtArgs>[]
       kitchens: Prisma.$ProductKitchenPayload<ExtArgs>[]
+      productExtraGroups: Prisma.$ProductOnExtraGroupPayload<ExtArgs>[]
       recipes: Prisma.$RecipePayload<ExtArgs>[]
       category: Prisma.$ProductCategoryPayload<ExtArgs> | null
+      ProductExtraGroup: Prisma.$ProductExtraGroupPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -9897,8 +10399,10 @@ export namespace Prisma {
     company<T extends CompanyDefaultArgs<ExtArgs> = {}>(args?: Subset<T, CompanyDefaultArgs<ExtArgs>>): Prisma__CompanyClient<$Result.GetResult<Prisma.$CompanyPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     transactionItems<T extends Product$transactionItemsArgs<ExtArgs> = {}>(args?: Subset<T, Product$transactionItemsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TransactionItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     kitchens<T extends Product$kitchensArgs<ExtArgs> = {}>(args?: Subset<T, Product$kitchensArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProductKitchenPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    productExtraGroups<T extends Product$productExtraGroupsArgs<ExtArgs> = {}>(args?: Subset<T, Product$productExtraGroupsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProductOnExtraGroupPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     recipes<T extends Product$recipesArgs<ExtArgs> = {}>(args?: Subset<T, Product$recipesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RecipePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     category<T extends Product$categoryArgs<ExtArgs> = {}>(args?: Subset<T, Product$categoryArgs<ExtArgs>>): Prisma__ProductCategoryClient<$Result.GetResult<Prisma.$ProductCategoryPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    ProductExtraGroup<T extends Product$ProductExtraGroupArgs<ExtArgs> = {}>(args?: Subset<T, Product$ProductExtraGroupArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProductExtraGroupPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -10384,6 +10888,30 @@ export namespace Prisma {
   }
 
   /**
+   * Product.productExtraGroups
+   */
+  export type Product$productExtraGroupsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductOnExtraGroup
+     */
+    select?: ProductOnExtraGroupSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductOnExtraGroup
+     */
+    omit?: ProductOnExtraGroupOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductOnExtraGroupInclude<ExtArgs> | null
+    where?: ProductOnExtraGroupWhereInput
+    orderBy?: ProductOnExtraGroupOrderByWithRelationInput | ProductOnExtraGroupOrderByWithRelationInput[]
+    cursor?: ProductOnExtraGroupWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ProductOnExtraGroupScalarFieldEnum | ProductOnExtraGroupScalarFieldEnum[]
+  }
+
+  /**
    * Product.recipes
    */
   export type Product$recipesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -10427,6 +10955,30 @@ export namespace Prisma {
   }
 
   /**
+   * Product.ProductExtraGroup
+   */
+  export type Product$ProductExtraGroupArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductExtraGroup
+     */
+    select?: ProductExtraGroupSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductExtraGroup
+     */
+    omit?: ProductExtraGroupOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductExtraGroupInclude<ExtArgs> | null
+    where?: ProductExtraGroupWhereInput
+    orderBy?: ProductExtraGroupOrderByWithRelationInput | ProductExtraGroupOrderByWithRelationInput[]
+    cursor?: ProductExtraGroupWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ProductExtraGroupScalarFieldEnum | ProductExtraGroupScalarFieldEnum[]
+  }
+
+  /**
    * Product without action
    */
   export type ProductDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -10442,6 +10994,3349 @@ export namespace Prisma {
      * Choose, which related nodes to fetch as well
      */
     include?: ProductInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model ProductExtraGroup
+   */
+
+  export type AggregateProductExtraGroup = {
+    _count: ProductExtraGroupCountAggregateOutputType | null
+    _min: ProductExtraGroupMinAggregateOutputType | null
+    _max: ProductExtraGroupMaxAggregateOutputType | null
+  }
+
+  export type ProductExtraGroupMinAggregateOutputType = {
+    id: string | null
+    name: string | null
+    companyId: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+    deletedAt: Date | null
+  }
+
+  export type ProductExtraGroupMaxAggregateOutputType = {
+    id: string | null
+    name: string | null
+    companyId: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+    deletedAt: Date | null
+  }
+
+  export type ProductExtraGroupCountAggregateOutputType = {
+    id: number
+    name: number
+    companyId: number
+    createdAt: number
+    updatedAt: number
+    deletedAt: number
+    _all: number
+  }
+
+
+  export type ProductExtraGroupMinAggregateInputType = {
+    id?: true
+    name?: true
+    companyId?: true
+    createdAt?: true
+    updatedAt?: true
+    deletedAt?: true
+  }
+
+  export type ProductExtraGroupMaxAggregateInputType = {
+    id?: true
+    name?: true
+    companyId?: true
+    createdAt?: true
+    updatedAt?: true
+    deletedAt?: true
+  }
+
+  export type ProductExtraGroupCountAggregateInputType = {
+    id?: true
+    name?: true
+    companyId?: true
+    createdAt?: true
+    updatedAt?: true
+    deletedAt?: true
+    _all?: true
+  }
+
+  export type ProductExtraGroupAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ProductExtraGroup to aggregate.
+     */
+    where?: ProductExtraGroupWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ProductExtraGroups to fetch.
+     */
+    orderBy?: ProductExtraGroupOrderByWithRelationInput | ProductExtraGroupOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: ProductExtraGroupWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ProductExtraGroups from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ProductExtraGroups.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned ProductExtraGroups
+    **/
+    _count?: true | ProductExtraGroupCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: ProductExtraGroupMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: ProductExtraGroupMaxAggregateInputType
+  }
+
+  export type GetProductExtraGroupAggregateType<T extends ProductExtraGroupAggregateArgs> = {
+        [P in keyof T & keyof AggregateProductExtraGroup]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateProductExtraGroup[P]>
+      : GetScalarType<T[P], AggregateProductExtraGroup[P]>
+  }
+
+
+
+
+  export type ProductExtraGroupGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ProductExtraGroupWhereInput
+    orderBy?: ProductExtraGroupOrderByWithAggregationInput | ProductExtraGroupOrderByWithAggregationInput[]
+    by: ProductExtraGroupScalarFieldEnum[] | ProductExtraGroupScalarFieldEnum
+    having?: ProductExtraGroupScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: ProductExtraGroupCountAggregateInputType | true
+    _min?: ProductExtraGroupMinAggregateInputType
+    _max?: ProductExtraGroupMaxAggregateInputType
+  }
+
+  export type ProductExtraGroupGroupByOutputType = {
+    id: string
+    name: string
+    companyId: string
+    createdAt: Date
+    updatedAt: Date
+    deletedAt: Date | null
+    _count: ProductExtraGroupCountAggregateOutputType | null
+    _min: ProductExtraGroupMinAggregateOutputType | null
+    _max: ProductExtraGroupMaxAggregateOutputType | null
+  }
+
+  type GetProductExtraGroupGroupByPayload<T extends ProductExtraGroupGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<ProductExtraGroupGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof ProductExtraGroupGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], ProductExtraGroupGroupByOutputType[P]>
+            : GetScalarType<T[P], ProductExtraGroupGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type ProductExtraGroupSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    name?: boolean
+    companyId?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    deletedAt?: boolean
+    product?: boolean | ProductDefaultArgs<ExtArgs>
+    options?: boolean | ProductExtraGroup$optionsArgs<ExtArgs>
+    productExtraGroups?: boolean | ProductExtraGroup$productExtraGroupsArgs<ExtArgs>
+    _count?: boolean | ProductExtraGroupCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["productExtraGroup"]>
+
+  export type ProductExtraGroupSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    name?: boolean
+    companyId?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    deletedAt?: boolean
+    product?: boolean | ProductDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["productExtraGroup"]>
+
+  export type ProductExtraGroupSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    name?: boolean
+    companyId?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    deletedAt?: boolean
+    product?: boolean | ProductDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["productExtraGroup"]>
+
+  export type ProductExtraGroupSelectScalar = {
+    id?: boolean
+    name?: boolean
+    companyId?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    deletedAt?: boolean
+  }
+
+  export type ProductExtraGroupOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "companyId" | "createdAt" | "updatedAt" | "deletedAt", ExtArgs["result"]["productExtraGroup"]>
+  export type ProductExtraGroupInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    product?: boolean | ProductDefaultArgs<ExtArgs>
+    options?: boolean | ProductExtraGroup$optionsArgs<ExtArgs>
+    productExtraGroups?: boolean | ProductExtraGroup$productExtraGroupsArgs<ExtArgs>
+    _count?: boolean | ProductExtraGroupCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type ProductExtraGroupIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    product?: boolean | ProductDefaultArgs<ExtArgs>
+  }
+  export type ProductExtraGroupIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    product?: boolean | ProductDefaultArgs<ExtArgs>
+  }
+
+  export type $ProductExtraGroupPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "ProductExtraGroup"
+    objects: {
+      product: Prisma.$ProductPayload<ExtArgs>
+      options: Prisma.$ProductExtraOptionPayload<ExtArgs>[]
+      productExtraGroups: Prisma.$ProductOnExtraGroupPayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      name: string
+      companyId: string
+      createdAt: Date
+      updatedAt: Date
+      deletedAt: Date | null
+    }, ExtArgs["result"]["productExtraGroup"]>
+    composites: {}
+  }
+
+  type ProductExtraGroupGetPayload<S extends boolean | null | undefined | ProductExtraGroupDefaultArgs> = $Result.GetResult<Prisma.$ProductExtraGroupPayload, S>
+
+  type ProductExtraGroupCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<ProductExtraGroupFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: ProductExtraGroupCountAggregateInputType | true
+    }
+
+  export interface ProductExtraGroupDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['ProductExtraGroup'], meta: { name: 'ProductExtraGroup' } }
+    /**
+     * Find zero or one ProductExtraGroup that matches the filter.
+     * @param {ProductExtraGroupFindUniqueArgs} args - Arguments to find a ProductExtraGroup
+     * @example
+     * // Get one ProductExtraGroup
+     * const productExtraGroup = await prisma.productExtraGroup.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends ProductExtraGroupFindUniqueArgs>(args: SelectSubset<T, ProductExtraGroupFindUniqueArgs<ExtArgs>>): Prisma__ProductExtraGroupClient<$Result.GetResult<Prisma.$ProductExtraGroupPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one ProductExtraGroup that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {ProductExtraGroupFindUniqueOrThrowArgs} args - Arguments to find a ProductExtraGroup
+     * @example
+     * // Get one ProductExtraGroup
+     * const productExtraGroup = await prisma.productExtraGroup.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends ProductExtraGroupFindUniqueOrThrowArgs>(args: SelectSubset<T, ProductExtraGroupFindUniqueOrThrowArgs<ExtArgs>>): Prisma__ProductExtraGroupClient<$Result.GetResult<Prisma.$ProductExtraGroupPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ProductExtraGroup that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProductExtraGroupFindFirstArgs} args - Arguments to find a ProductExtraGroup
+     * @example
+     * // Get one ProductExtraGroup
+     * const productExtraGroup = await prisma.productExtraGroup.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends ProductExtraGroupFindFirstArgs>(args?: SelectSubset<T, ProductExtraGroupFindFirstArgs<ExtArgs>>): Prisma__ProductExtraGroupClient<$Result.GetResult<Prisma.$ProductExtraGroupPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ProductExtraGroup that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProductExtraGroupFindFirstOrThrowArgs} args - Arguments to find a ProductExtraGroup
+     * @example
+     * // Get one ProductExtraGroup
+     * const productExtraGroup = await prisma.productExtraGroup.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends ProductExtraGroupFindFirstOrThrowArgs>(args?: SelectSubset<T, ProductExtraGroupFindFirstOrThrowArgs<ExtArgs>>): Prisma__ProductExtraGroupClient<$Result.GetResult<Prisma.$ProductExtraGroupPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more ProductExtraGroups that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProductExtraGroupFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all ProductExtraGroups
+     * const productExtraGroups = await prisma.productExtraGroup.findMany()
+     * 
+     * // Get first 10 ProductExtraGroups
+     * const productExtraGroups = await prisma.productExtraGroup.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const productExtraGroupWithIdOnly = await prisma.productExtraGroup.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends ProductExtraGroupFindManyArgs>(args?: SelectSubset<T, ProductExtraGroupFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProductExtraGroupPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a ProductExtraGroup.
+     * @param {ProductExtraGroupCreateArgs} args - Arguments to create a ProductExtraGroup.
+     * @example
+     * // Create one ProductExtraGroup
+     * const ProductExtraGroup = await prisma.productExtraGroup.create({
+     *   data: {
+     *     // ... data to create a ProductExtraGroup
+     *   }
+     * })
+     * 
+     */
+    create<T extends ProductExtraGroupCreateArgs>(args: SelectSubset<T, ProductExtraGroupCreateArgs<ExtArgs>>): Prisma__ProductExtraGroupClient<$Result.GetResult<Prisma.$ProductExtraGroupPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many ProductExtraGroups.
+     * @param {ProductExtraGroupCreateManyArgs} args - Arguments to create many ProductExtraGroups.
+     * @example
+     * // Create many ProductExtraGroups
+     * const productExtraGroup = await prisma.productExtraGroup.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends ProductExtraGroupCreateManyArgs>(args?: SelectSubset<T, ProductExtraGroupCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many ProductExtraGroups and returns the data saved in the database.
+     * @param {ProductExtraGroupCreateManyAndReturnArgs} args - Arguments to create many ProductExtraGroups.
+     * @example
+     * // Create many ProductExtraGroups
+     * const productExtraGroup = await prisma.productExtraGroup.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many ProductExtraGroups and only return the `id`
+     * const productExtraGroupWithIdOnly = await prisma.productExtraGroup.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends ProductExtraGroupCreateManyAndReturnArgs>(args?: SelectSubset<T, ProductExtraGroupCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProductExtraGroupPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a ProductExtraGroup.
+     * @param {ProductExtraGroupDeleteArgs} args - Arguments to delete one ProductExtraGroup.
+     * @example
+     * // Delete one ProductExtraGroup
+     * const ProductExtraGroup = await prisma.productExtraGroup.delete({
+     *   where: {
+     *     // ... filter to delete one ProductExtraGroup
+     *   }
+     * })
+     * 
+     */
+    delete<T extends ProductExtraGroupDeleteArgs>(args: SelectSubset<T, ProductExtraGroupDeleteArgs<ExtArgs>>): Prisma__ProductExtraGroupClient<$Result.GetResult<Prisma.$ProductExtraGroupPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one ProductExtraGroup.
+     * @param {ProductExtraGroupUpdateArgs} args - Arguments to update one ProductExtraGroup.
+     * @example
+     * // Update one ProductExtraGroup
+     * const productExtraGroup = await prisma.productExtraGroup.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends ProductExtraGroupUpdateArgs>(args: SelectSubset<T, ProductExtraGroupUpdateArgs<ExtArgs>>): Prisma__ProductExtraGroupClient<$Result.GetResult<Prisma.$ProductExtraGroupPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more ProductExtraGroups.
+     * @param {ProductExtraGroupDeleteManyArgs} args - Arguments to filter ProductExtraGroups to delete.
+     * @example
+     * // Delete a few ProductExtraGroups
+     * const { count } = await prisma.productExtraGroup.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends ProductExtraGroupDeleteManyArgs>(args?: SelectSubset<T, ProductExtraGroupDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ProductExtraGroups.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProductExtraGroupUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many ProductExtraGroups
+     * const productExtraGroup = await prisma.productExtraGroup.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends ProductExtraGroupUpdateManyArgs>(args: SelectSubset<T, ProductExtraGroupUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ProductExtraGroups and returns the data updated in the database.
+     * @param {ProductExtraGroupUpdateManyAndReturnArgs} args - Arguments to update many ProductExtraGroups.
+     * @example
+     * // Update many ProductExtraGroups
+     * const productExtraGroup = await prisma.productExtraGroup.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more ProductExtraGroups and only return the `id`
+     * const productExtraGroupWithIdOnly = await prisma.productExtraGroup.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends ProductExtraGroupUpdateManyAndReturnArgs>(args: SelectSubset<T, ProductExtraGroupUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProductExtraGroupPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one ProductExtraGroup.
+     * @param {ProductExtraGroupUpsertArgs} args - Arguments to update or create a ProductExtraGroup.
+     * @example
+     * // Update or create a ProductExtraGroup
+     * const productExtraGroup = await prisma.productExtraGroup.upsert({
+     *   create: {
+     *     // ... data to create a ProductExtraGroup
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the ProductExtraGroup we want to update
+     *   }
+     * })
+     */
+    upsert<T extends ProductExtraGroupUpsertArgs>(args: SelectSubset<T, ProductExtraGroupUpsertArgs<ExtArgs>>): Prisma__ProductExtraGroupClient<$Result.GetResult<Prisma.$ProductExtraGroupPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of ProductExtraGroups.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProductExtraGroupCountArgs} args - Arguments to filter ProductExtraGroups to count.
+     * @example
+     * // Count the number of ProductExtraGroups
+     * const count = await prisma.productExtraGroup.count({
+     *   where: {
+     *     // ... the filter for the ProductExtraGroups we want to count
+     *   }
+     * })
+    **/
+    count<T extends ProductExtraGroupCountArgs>(
+      args?: Subset<T, ProductExtraGroupCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], ProductExtraGroupCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a ProductExtraGroup.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProductExtraGroupAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends ProductExtraGroupAggregateArgs>(args: Subset<T, ProductExtraGroupAggregateArgs>): Prisma.PrismaPromise<GetProductExtraGroupAggregateType<T>>
+
+    /**
+     * Group by ProductExtraGroup.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProductExtraGroupGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends ProductExtraGroupGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: ProductExtraGroupGroupByArgs['orderBy'] }
+        : { orderBy?: ProductExtraGroupGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, ProductExtraGroupGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetProductExtraGroupGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the ProductExtraGroup model
+   */
+  readonly fields: ProductExtraGroupFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for ProductExtraGroup.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__ProductExtraGroupClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    product<T extends ProductDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ProductDefaultArgs<ExtArgs>>): Prisma__ProductClient<$Result.GetResult<Prisma.$ProductPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    options<T extends ProductExtraGroup$optionsArgs<ExtArgs> = {}>(args?: Subset<T, ProductExtraGroup$optionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProductExtraOptionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    productExtraGroups<T extends ProductExtraGroup$productExtraGroupsArgs<ExtArgs> = {}>(args?: Subset<T, ProductExtraGroup$productExtraGroupsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProductOnExtraGroupPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the ProductExtraGroup model
+   */
+  interface ProductExtraGroupFieldRefs {
+    readonly id: FieldRef<"ProductExtraGroup", 'String'>
+    readonly name: FieldRef<"ProductExtraGroup", 'String'>
+    readonly companyId: FieldRef<"ProductExtraGroup", 'String'>
+    readonly createdAt: FieldRef<"ProductExtraGroup", 'DateTime'>
+    readonly updatedAt: FieldRef<"ProductExtraGroup", 'DateTime'>
+    readonly deletedAt: FieldRef<"ProductExtraGroup", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * ProductExtraGroup findUnique
+   */
+  export type ProductExtraGroupFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductExtraGroup
+     */
+    select?: ProductExtraGroupSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductExtraGroup
+     */
+    omit?: ProductExtraGroupOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductExtraGroupInclude<ExtArgs> | null
+    /**
+     * Filter, which ProductExtraGroup to fetch.
+     */
+    where: ProductExtraGroupWhereUniqueInput
+  }
+
+  /**
+   * ProductExtraGroup findUniqueOrThrow
+   */
+  export type ProductExtraGroupFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductExtraGroup
+     */
+    select?: ProductExtraGroupSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductExtraGroup
+     */
+    omit?: ProductExtraGroupOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductExtraGroupInclude<ExtArgs> | null
+    /**
+     * Filter, which ProductExtraGroup to fetch.
+     */
+    where: ProductExtraGroupWhereUniqueInput
+  }
+
+  /**
+   * ProductExtraGroup findFirst
+   */
+  export type ProductExtraGroupFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductExtraGroup
+     */
+    select?: ProductExtraGroupSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductExtraGroup
+     */
+    omit?: ProductExtraGroupOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductExtraGroupInclude<ExtArgs> | null
+    /**
+     * Filter, which ProductExtraGroup to fetch.
+     */
+    where?: ProductExtraGroupWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ProductExtraGroups to fetch.
+     */
+    orderBy?: ProductExtraGroupOrderByWithRelationInput | ProductExtraGroupOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ProductExtraGroups.
+     */
+    cursor?: ProductExtraGroupWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ProductExtraGroups from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ProductExtraGroups.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ProductExtraGroups.
+     */
+    distinct?: ProductExtraGroupScalarFieldEnum | ProductExtraGroupScalarFieldEnum[]
+  }
+
+  /**
+   * ProductExtraGroup findFirstOrThrow
+   */
+  export type ProductExtraGroupFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductExtraGroup
+     */
+    select?: ProductExtraGroupSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductExtraGroup
+     */
+    omit?: ProductExtraGroupOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductExtraGroupInclude<ExtArgs> | null
+    /**
+     * Filter, which ProductExtraGroup to fetch.
+     */
+    where?: ProductExtraGroupWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ProductExtraGroups to fetch.
+     */
+    orderBy?: ProductExtraGroupOrderByWithRelationInput | ProductExtraGroupOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ProductExtraGroups.
+     */
+    cursor?: ProductExtraGroupWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ProductExtraGroups from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ProductExtraGroups.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ProductExtraGroups.
+     */
+    distinct?: ProductExtraGroupScalarFieldEnum | ProductExtraGroupScalarFieldEnum[]
+  }
+
+  /**
+   * ProductExtraGroup findMany
+   */
+  export type ProductExtraGroupFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductExtraGroup
+     */
+    select?: ProductExtraGroupSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductExtraGroup
+     */
+    omit?: ProductExtraGroupOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductExtraGroupInclude<ExtArgs> | null
+    /**
+     * Filter, which ProductExtraGroups to fetch.
+     */
+    where?: ProductExtraGroupWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ProductExtraGroups to fetch.
+     */
+    orderBy?: ProductExtraGroupOrderByWithRelationInput | ProductExtraGroupOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing ProductExtraGroups.
+     */
+    cursor?: ProductExtraGroupWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ProductExtraGroups from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ProductExtraGroups.
+     */
+    skip?: number
+    distinct?: ProductExtraGroupScalarFieldEnum | ProductExtraGroupScalarFieldEnum[]
+  }
+
+  /**
+   * ProductExtraGroup create
+   */
+  export type ProductExtraGroupCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductExtraGroup
+     */
+    select?: ProductExtraGroupSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductExtraGroup
+     */
+    omit?: ProductExtraGroupOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductExtraGroupInclude<ExtArgs> | null
+    /**
+     * The data needed to create a ProductExtraGroup.
+     */
+    data: XOR<ProductExtraGroupCreateInput, ProductExtraGroupUncheckedCreateInput>
+  }
+
+  /**
+   * ProductExtraGroup createMany
+   */
+  export type ProductExtraGroupCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many ProductExtraGroups.
+     */
+    data: ProductExtraGroupCreateManyInput | ProductExtraGroupCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * ProductExtraGroup createManyAndReturn
+   */
+  export type ProductExtraGroupCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductExtraGroup
+     */
+    select?: ProductExtraGroupSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductExtraGroup
+     */
+    omit?: ProductExtraGroupOmit<ExtArgs> | null
+    /**
+     * The data used to create many ProductExtraGroups.
+     */
+    data: ProductExtraGroupCreateManyInput | ProductExtraGroupCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductExtraGroupIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * ProductExtraGroup update
+   */
+  export type ProductExtraGroupUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductExtraGroup
+     */
+    select?: ProductExtraGroupSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductExtraGroup
+     */
+    omit?: ProductExtraGroupOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductExtraGroupInclude<ExtArgs> | null
+    /**
+     * The data needed to update a ProductExtraGroup.
+     */
+    data: XOR<ProductExtraGroupUpdateInput, ProductExtraGroupUncheckedUpdateInput>
+    /**
+     * Choose, which ProductExtraGroup to update.
+     */
+    where: ProductExtraGroupWhereUniqueInput
+  }
+
+  /**
+   * ProductExtraGroup updateMany
+   */
+  export type ProductExtraGroupUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update ProductExtraGroups.
+     */
+    data: XOR<ProductExtraGroupUpdateManyMutationInput, ProductExtraGroupUncheckedUpdateManyInput>
+    /**
+     * Filter which ProductExtraGroups to update
+     */
+    where?: ProductExtraGroupWhereInput
+    /**
+     * Limit how many ProductExtraGroups to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * ProductExtraGroup updateManyAndReturn
+   */
+  export type ProductExtraGroupUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductExtraGroup
+     */
+    select?: ProductExtraGroupSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductExtraGroup
+     */
+    omit?: ProductExtraGroupOmit<ExtArgs> | null
+    /**
+     * The data used to update ProductExtraGroups.
+     */
+    data: XOR<ProductExtraGroupUpdateManyMutationInput, ProductExtraGroupUncheckedUpdateManyInput>
+    /**
+     * Filter which ProductExtraGroups to update
+     */
+    where?: ProductExtraGroupWhereInput
+    /**
+     * Limit how many ProductExtraGroups to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductExtraGroupIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * ProductExtraGroup upsert
+   */
+  export type ProductExtraGroupUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductExtraGroup
+     */
+    select?: ProductExtraGroupSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductExtraGroup
+     */
+    omit?: ProductExtraGroupOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductExtraGroupInclude<ExtArgs> | null
+    /**
+     * The filter to search for the ProductExtraGroup to update in case it exists.
+     */
+    where: ProductExtraGroupWhereUniqueInput
+    /**
+     * In case the ProductExtraGroup found by the `where` argument doesn't exist, create a new ProductExtraGroup with this data.
+     */
+    create: XOR<ProductExtraGroupCreateInput, ProductExtraGroupUncheckedCreateInput>
+    /**
+     * In case the ProductExtraGroup was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<ProductExtraGroupUpdateInput, ProductExtraGroupUncheckedUpdateInput>
+  }
+
+  /**
+   * ProductExtraGroup delete
+   */
+  export type ProductExtraGroupDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductExtraGroup
+     */
+    select?: ProductExtraGroupSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductExtraGroup
+     */
+    omit?: ProductExtraGroupOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductExtraGroupInclude<ExtArgs> | null
+    /**
+     * Filter which ProductExtraGroup to delete.
+     */
+    where: ProductExtraGroupWhereUniqueInput
+  }
+
+  /**
+   * ProductExtraGroup deleteMany
+   */
+  export type ProductExtraGroupDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ProductExtraGroups to delete
+     */
+    where?: ProductExtraGroupWhereInput
+    /**
+     * Limit how many ProductExtraGroups to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * ProductExtraGroup.options
+   */
+  export type ProductExtraGroup$optionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductExtraOption
+     */
+    select?: ProductExtraOptionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductExtraOption
+     */
+    omit?: ProductExtraOptionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductExtraOptionInclude<ExtArgs> | null
+    where?: ProductExtraOptionWhereInput
+    orderBy?: ProductExtraOptionOrderByWithRelationInput | ProductExtraOptionOrderByWithRelationInput[]
+    cursor?: ProductExtraOptionWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ProductExtraOptionScalarFieldEnum | ProductExtraOptionScalarFieldEnum[]
+  }
+
+  /**
+   * ProductExtraGroup.productExtraGroups
+   */
+  export type ProductExtraGroup$productExtraGroupsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductOnExtraGroup
+     */
+    select?: ProductOnExtraGroupSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductOnExtraGroup
+     */
+    omit?: ProductOnExtraGroupOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductOnExtraGroupInclude<ExtArgs> | null
+    where?: ProductOnExtraGroupWhereInput
+    orderBy?: ProductOnExtraGroupOrderByWithRelationInput | ProductOnExtraGroupOrderByWithRelationInput[]
+    cursor?: ProductOnExtraGroupWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ProductOnExtraGroupScalarFieldEnum | ProductOnExtraGroupScalarFieldEnum[]
+  }
+
+  /**
+   * ProductExtraGroup without action
+   */
+  export type ProductExtraGroupDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductExtraGroup
+     */
+    select?: ProductExtraGroupSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductExtraGroup
+     */
+    omit?: ProductExtraGroupOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductExtraGroupInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model ProductExtraOption
+   */
+
+  export type AggregateProductExtraOption = {
+    _count: ProductExtraOptionCountAggregateOutputType | null
+    _avg: ProductExtraOptionAvgAggregateOutputType | null
+    _sum: ProductExtraOptionSumAggregateOutputType | null
+    _min: ProductExtraOptionMinAggregateOutputType | null
+    _max: ProductExtraOptionMaxAggregateOutputType | null
+  }
+
+  export type ProductExtraOptionAvgAggregateOutputType = {
+    priceAdjustment: Decimal | null
+  }
+
+  export type ProductExtraOptionSumAggregateOutputType = {
+    priceAdjustment: Decimal | null
+  }
+
+  export type ProductExtraOptionMinAggregateOutputType = {
+    id: string | null
+    name: string | null
+    priceAdjustment: Decimal | null
+    extraGroupId: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+    deletedAt: Date | null
+  }
+
+  export type ProductExtraOptionMaxAggregateOutputType = {
+    id: string | null
+    name: string | null
+    priceAdjustment: Decimal | null
+    extraGroupId: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+    deletedAt: Date | null
+  }
+
+  export type ProductExtraOptionCountAggregateOutputType = {
+    id: number
+    name: number
+    priceAdjustment: number
+    extraGroupId: number
+    createdAt: number
+    updatedAt: number
+    deletedAt: number
+    _all: number
+  }
+
+
+  export type ProductExtraOptionAvgAggregateInputType = {
+    priceAdjustment?: true
+  }
+
+  export type ProductExtraOptionSumAggregateInputType = {
+    priceAdjustment?: true
+  }
+
+  export type ProductExtraOptionMinAggregateInputType = {
+    id?: true
+    name?: true
+    priceAdjustment?: true
+    extraGroupId?: true
+    createdAt?: true
+    updatedAt?: true
+    deletedAt?: true
+  }
+
+  export type ProductExtraOptionMaxAggregateInputType = {
+    id?: true
+    name?: true
+    priceAdjustment?: true
+    extraGroupId?: true
+    createdAt?: true
+    updatedAt?: true
+    deletedAt?: true
+  }
+
+  export type ProductExtraOptionCountAggregateInputType = {
+    id?: true
+    name?: true
+    priceAdjustment?: true
+    extraGroupId?: true
+    createdAt?: true
+    updatedAt?: true
+    deletedAt?: true
+    _all?: true
+  }
+
+  export type ProductExtraOptionAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ProductExtraOption to aggregate.
+     */
+    where?: ProductExtraOptionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ProductExtraOptions to fetch.
+     */
+    orderBy?: ProductExtraOptionOrderByWithRelationInput | ProductExtraOptionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: ProductExtraOptionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ProductExtraOptions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ProductExtraOptions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned ProductExtraOptions
+    **/
+    _count?: true | ProductExtraOptionCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: ProductExtraOptionAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: ProductExtraOptionSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: ProductExtraOptionMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: ProductExtraOptionMaxAggregateInputType
+  }
+
+  export type GetProductExtraOptionAggregateType<T extends ProductExtraOptionAggregateArgs> = {
+        [P in keyof T & keyof AggregateProductExtraOption]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateProductExtraOption[P]>
+      : GetScalarType<T[P], AggregateProductExtraOption[P]>
+  }
+
+
+
+
+  export type ProductExtraOptionGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ProductExtraOptionWhereInput
+    orderBy?: ProductExtraOptionOrderByWithAggregationInput | ProductExtraOptionOrderByWithAggregationInput[]
+    by: ProductExtraOptionScalarFieldEnum[] | ProductExtraOptionScalarFieldEnum
+    having?: ProductExtraOptionScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: ProductExtraOptionCountAggregateInputType | true
+    _avg?: ProductExtraOptionAvgAggregateInputType
+    _sum?: ProductExtraOptionSumAggregateInputType
+    _min?: ProductExtraOptionMinAggregateInputType
+    _max?: ProductExtraOptionMaxAggregateInputType
+  }
+
+  export type ProductExtraOptionGroupByOutputType = {
+    id: string
+    name: string
+    priceAdjustment: Decimal
+    extraGroupId: string
+    createdAt: Date
+    updatedAt: Date
+    deletedAt: Date | null
+    _count: ProductExtraOptionCountAggregateOutputType | null
+    _avg: ProductExtraOptionAvgAggregateOutputType | null
+    _sum: ProductExtraOptionSumAggregateOutputType | null
+    _min: ProductExtraOptionMinAggregateOutputType | null
+    _max: ProductExtraOptionMaxAggregateOutputType | null
+  }
+
+  type GetProductExtraOptionGroupByPayload<T extends ProductExtraOptionGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<ProductExtraOptionGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof ProductExtraOptionGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], ProductExtraOptionGroupByOutputType[P]>
+            : GetScalarType<T[P], ProductExtraOptionGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type ProductExtraOptionSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    name?: boolean
+    priceAdjustment?: boolean
+    extraGroupId?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    deletedAt?: boolean
+    extraGroup?: boolean | ProductExtraGroupDefaultArgs<ExtArgs>
+    transactionItemExtras?: boolean | ProductExtraOption$transactionItemExtrasArgs<ExtArgs>
+    _count?: boolean | ProductExtraOptionCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["productExtraOption"]>
+
+  export type ProductExtraOptionSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    name?: boolean
+    priceAdjustment?: boolean
+    extraGroupId?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    deletedAt?: boolean
+    extraGroup?: boolean | ProductExtraGroupDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["productExtraOption"]>
+
+  export type ProductExtraOptionSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    name?: boolean
+    priceAdjustment?: boolean
+    extraGroupId?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    deletedAt?: boolean
+    extraGroup?: boolean | ProductExtraGroupDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["productExtraOption"]>
+
+  export type ProductExtraOptionSelectScalar = {
+    id?: boolean
+    name?: boolean
+    priceAdjustment?: boolean
+    extraGroupId?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    deletedAt?: boolean
+  }
+
+  export type ProductExtraOptionOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "priceAdjustment" | "extraGroupId" | "createdAt" | "updatedAt" | "deletedAt", ExtArgs["result"]["productExtraOption"]>
+  export type ProductExtraOptionInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    extraGroup?: boolean | ProductExtraGroupDefaultArgs<ExtArgs>
+    transactionItemExtras?: boolean | ProductExtraOption$transactionItemExtrasArgs<ExtArgs>
+    _count?: boolean | ProductExtraOptionCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type ProductExtraOptionIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    extraGroup?: boolean | ProductExtraGroupDefaultArgs<ExtArgs>
+  }
+  export type ProductExtraOptionIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    extraGroup?: boolean | ProductExtraGroupDefaultArgs<ExtArgs>
+  }
+
+  export type $ProductExtraOptionPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "ProductExtraOption"
+    objects: {
+      extraGroup: Prisma.$ProductExtraGroupPayload<ExtArgs>
+      transactionItemExtras: Prisma.$TransactionItemExtraPayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      name: string
+      priceAdjustment: Prisma.Decimal
+      extraGroupId: string
+      createdAt: Date
+      updatedAt: Date
+      deletedAt: Date | null
+    }, ExtArgs["result"]["productExtraOption"]>
+    composites: {}
+  }
+
+  type ProductExtraOptionGetPayload<S extends boolean | null | undefined | ProductExtraOptionDefaultArgs> = $Result.GetResult<Prisma.$ProductExtraOptionPayload, S>
+
+  type ProductExtraOptionCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<ProductExtraOptionFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: ProductExtraOptionCountAggregateInputType | true
+    }
+
+  export interface ProductExtraOptionDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['ProductExtraOption'], meta: { name: 'ProductExtraOption' } }
+    /**
+     * Find zero or one ProductExtraOption that matches the filter.
+     * @param {ProductExtraOptionFindUniqueArgs} args - Arguments to find a ProductExtraOption
+     * @example
+     * // Get one ProductExtraOption
+     * const productExtraOption = await prisma.productExtraOption.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends ProductExtraOptionFindUniqueArgs>(args: SelectSubset<T, ProductExtraOptionFindUniqueArgs<ExtArgs>>): Prisma__ProductExtraOptionClient<$Result.GetResult<Prisma.$ProductExtraOptionPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one ProductExtraOption that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {ProductExtraOptionFindUniqueOrThrowArgs} args - Arguments to find a ProductExtraOption
+     * @example
+     * // Get one ProductExtraOption
+     * const productExtraOption = await prisma.productExtraOption.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends ProductExtraOptionFindUniqueOrThrowArgs>(args: SelectSubset<T, ProductExtraOptionFindUniqueOrThrowArgs<ExtArgs>>): Prisma__ProductExtraOptionClient<$Result.GetResult<Prisma.$ProductExtraOptionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ProductExtraOption that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProductExtraOptionFindFirstArgs} args - Arguments to find a ProductExtraOption
+     * @example
+     * // Get one ProductExtraOption
+     * const productExtraOption = await prisma.productExtraOption.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends ProductExtraOptionFindFirstArgs>(args?: SelectSubset<T, ProductExtraOptionFindFirstArgs<ExtArgs>>): Prisma__ProductExtraOptionClient<$Result.GetResult<Prisma.$ProductExtraOptionPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ProductExtraOption that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProductExtraOptionFindFirstOrThrowArgs} args - Arguments to find a ProductExtraOption
+     * @example
+     * // Get one ProductExtraOption
+     * const productExtraOption = await prisma.productExtraOption.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends ProductExtraOptionFindFirstOrThrowArgs>(args?: SelectSubset<T, ProductExtraOptionFindFirstOrThrowArgs<ExtArgs>>): Prisma__ProductExtraOptionClient<$Result.GetResult<Prisma.$ProductExtraOptionPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more ProductExtraOptions that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProductExtraOptionFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all ProductExtraOptions
+     * const productExtraOptions = await prisma.productExtraOption.findMany()
+     * 
+     * // Get first 10 ProductExtraOptions
+     * const productExtraOptions = await prisma.productExtraOption.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const productExtraOptionWithIdOnly = await prisma.productExtraOption.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends ProductExtraOptionFindManyArgs>(args?: SelectSubset<T, ProductExtraOptionFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProductExtraOptionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a ProductExtraOption.
+     * @param {ProductExtraOptionCreateArgs} args - Arguments to create a ProductExtraOption.
+     * @example
+     * // Create one ProductExtraOption
+     * const ProductExtraOption = await prisma.productExtraOption.create({
+     *   data: {
+     *     // ... data to create a ProductExtraOption
+     *   }
+     * })
+     * 
+     */
+    create<T extends ProductExtraOptionCreateArgs>(args: SelectSubset<T, ProductExtraOptionCreateArgs<ExtArgs>>): Prisma__ProductExtraOptionClient<$Result.GetResult<Prisma.$ProductExtraOptionPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many ProductExtraOptions.
+     * @param {ProductExtraOptionCreateManyArgs} args - Arguments to create many ProductExtraOptions.
+     * @example
+     * // Create many ProductExtraOptions
+     * const productExtraOption = await prisma.productExtraOption.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends ProductExtraOptionCreateManyArgs>(args?: SelectSubset<T, ProductExtraOptionCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many ProductExtraOptions and returns the data saved in the database.
+     * @param {ProductExtraOptionCreateManyAndReturnArgs} args - Arguments to create many ProductExtraOptions.
+     * @example
+     * // Create many ProductExtraOptions
+     * const productExtraOption = await prisma.productExtraOption.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many ProductExtraOptions and only return the `id`
+     * const productExtraOptionWithIdOnly = await prisma.productExtraOption.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends ProductExtraOptionCreateManyAndReturnArgs>(args?: SelectSubset<T, ProductExtraOptionCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProductExtraOptionPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a ProductExtraOption.
+     * @param {ProductExtraOptionDeleteArgs} args - Arguments to delete one ProductExtraOption.
+     * @example
+     * // Delete one ProductExtraOption
+     * const ProductExtraOption = await prisma.productExtraOption.delete({
+     *   where: {
+     *     // ... filter to delete one ProductExtraOption
+     *   }
+     * })
+     * 
+     */
+    delete<T extends ProductExtraOptionDeleteArgs>(args: SelectSubset<T, ProductExtraOptionDeleteArgs<ExtArgs>>): Prisma__ProductExtraOptionClient<$Result.GetResult<Prisma.$ProductExtraOptionPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one ProductExtraOption.
+     * @param {ProductExtraOptionUpdateArgs} args - Arguments to update one ProductExtraOption.
+     * @example
+     * // Update one ProductExtraOption
+     * const productExtraOption = await prisma.productExtraOption.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends ProductExtraOptionUpdateArgs>(args: SelectSubset<T, ProductExtraOptionUpdateArgs<ExtArgs>>): Prisma__ProductExtraOptionClient<$Result.GetResult<Prisma.$ProductExtraOptionPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more ProductExtraOptions.
+     * @param {ProductExtraOptionDeleteManyArgs} args - Arguments to filter ProductExtraOptions to delete.
+     * @example
+     * // Delete a few ProductExtraOptions
+     * const { count } = await prisma.productExtraOption.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends ProductExtraOptionDeleteManyArgs>(args?: SelectSubset<T, ProductExtraOptionDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ProductExtraOptions.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProductExtraOptionUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many ProductExtraOptions
+     * const productExtraOption = await prisma.productExtraOption.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends ProductExtraOptionUpdateManyArgs>(args: SelectSubset<T, ProductExtraOptionUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ProductExtraOptions and returns the data updated in the database.
+     * @param {ProductExtraOptionUpdateManyAndReturnArgs} args - Arguments to update many ProductExtraOptions.
+     * @example
+     * // Update many ProductExtraOptions
+     * const productExtraOption = await prisma.productExtraOption.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more ProductExtraOptions and only return the `id`
+     * const productExtraOptionWithIdOnly = await prisma.productExtraOption.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends ProductExtraOptionUpdateManyAndReturnArgs>(args: SelectSubset<T, ProductExtraOptionUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProductExtraOptionPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one ProductExtraOption.
+     * @param {ProductExtraOptionUpsertArgs} args - Arguments to update or create a ProductExtraOption.
+     * @example
+     * // Update or create a ProductExtraOption
+     * const productExtraOption = await prisma.productExtraOption.upsert({
+     *   create: {
+     *     // ... data to create a ProductExtraOption
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the ProductExtraOption we want to update
+     *   }
+     * })
+     */
+    upsert<T extends ProductExtraOptionUpsertArgs>(args: SelectSubset<T, ProductExtraOptionUpsertArgs<ExtArgs>>): Prisma__ProductExtraOptionClient<$Result.GetResult<Prisma.$ProductExtraOptionPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of ProductExtraOptions.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProductExtraOptionCountArgs} args - Arguments to filter ProductExtraOptions to count.
+     * @example
+     * // Count the number of ProductExtraOptions
+     * const count = await prisma.productExtraOption.count({
+     *   where: {
+     *     // ... the filter for the ProductExtraOptions we want to count
+     *   }
+     * })
+    **/
+    count<T extends ProductExtraOptionCountArgs>(
+      args?: Subset<T, ProductExtraOptionCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], ProductExtraOptionCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a ProductExtraOption.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProductExtraOptionAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends ProductExtraOptionAggregateArgs>(args: Subset<T, ProductExtraOptionAggregateArgs>): Prisma.PrismaPromise<GetProductExtraOptionAggregateType<T>>
+
+    /**
+     * Group by ProductExtraOption.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProductExtraOptionGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends ProductExtraOptionGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: ProductExtraOptionGroupByArgs['orderBy'] }
+        : { orderBy?: ProductExtraOptionGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, ProductExtraOptionGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetProductExtraOptionGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the ProductExtraOption model
+   */
+  readonly fields: ProductExtraOptionFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for ProductExtraOption.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__ProductExtraOptionClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    extraGroup<T extends ProductExtraGroupDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ProductExtraGroupDefaultArgs<ExtArgs>>): Prisma__ProductExtraGroupClient<$Result.GetResult<Prisma.$ProductExtraGroupPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    transactionItemExtras<T extends ProductExtraOption$transactionItemExtrasArgs<ExtArgs> = {}>(args?: Subset<T, ProductExtraOption$transactionItemExtrasArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TransactionItemExtraPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the ProductExtraOption model
+   */
+  interface ProductExtraOptionFieldRefs {
+    readonly id: FieldRef<"ProductExtraOption", 'String'>
+    readonly name: FieldRef<"ProductExtraOption", 'String'>
+    readonly priceAdjustment: FieldRef<"ProductExtraOption", 'Decimal'>
+    readonly extraGroupId: FieldRef<"ProductExtraOption", 'String'>
+    readonly createdAt: FieldRef<"ProductExtraOption", 'DateTime'>
+    readonly updatedAt: FieldRef<"ProductExtraOption", 'DateTime'>
+    readonly deletedAt: FieldRef<"ProductExtraOption", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * ProductExtraOption findUnique
+   */
+  export type ProductExtraOptionFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductExtraOption
+     */
+    select?: ProductExtraOptionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductExtraOption
+     */
+    omit?: ProductExtraOptionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductExtraOptionInclude<ExtArgs> | null
+    /**
+     * Filter, which ProductExtraOption to fetch.
+     */
+    where: ProductExtraOptionWhereUniqueInput
+  }
+
+  /**
+   * ProductExtraOption findUniqueOrThrow
+   */
+  export type ProductExtraOptionFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductExtraOption
+     */
+    select?: ProductExtraOptionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductExtraOption
+     */
+    omit?: ProductExtraOptionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductExtraOptionInclude<ExtArgs> | null
+    /**
+     * Filter, which ProductExtraOption to fetch.
+     */
+    where: ProductExtraOptionWhereUniqueInput
+  }
+
+  /**
+   * ProductExtraOption findFirst
+   */
+  export type ProductExtraOptionFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductExtraOption
+     */
+    select?: ProductExtraOptionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductExtraOption
+     */
+    omit?: ProductExtraOptionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductExtraOptionInclude<ExtArgs> | null
+    /**
+     * Filter, which ProductExtraOption to fetch.
+     */
+    where?: ProductExtraOptionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ProductExtraOptions to fetch.
+     */
+    orderBy?: ProductExtraOptionOrderByWithRelationInput | ProductExtraOptionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ProductExtraOptions.
+     */
+    cursor?: ProductExtraOptionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ProductExtraOptions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ProductExtraOptions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ProductExtraOptions.
+     */
+    distinct?: ProductExtraOptionScalarFieldEnum | ProductExtraOptionScalarFieldEnum[]
+  }
+
+  /**
+   * ProductExtraOption findFirstOrThrow
+   */
+  export type ProductExtraOptionFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductExtraOption
+     */
+    select?: ProductExtraOptionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductExtraOption
+     */
+    omit?: ProductExtraOptionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductExtraOptionInclude<ExtArgs> | null
+    /**
+     * Filter, which ProductExtraOption to fetch.
+     */
+    where?: ProductExtraOptionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ProductExtraOptions to fetch.
+     */
+    orderBy?: ProductExtraOptionOrderByWithRelationInput | ProductExtraOptionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ProductExtraOptions.
+     */
+    cursor?: ProductExtraOptionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ProductExtraOptions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ProductExtraOptions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ProductExtraOptions.
+     */
+    distinct?: ProductExtraOptionScalarFieldEnum | ProductExtraOptionScalarFieldEnum[]
+  }
+
+  /**
+   * ProductExtraOption findMany
+   */
+  export type ProductExtraOptionFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductExtraOption
+     */
+    select?: ProductExtraOptionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductExtraOption
+     */
+    omit?: ProductExtraOptionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductExtraOptionInclude<ExtArgs> | null
+    /**
+     * Filter, which ProductExtraOptions to fetch.
+     */
+    where?: ProductExtraOptionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ProductExtraOptions to fetch.
+     */
+    orderBy?: ProductExtraOptionOrderByWithRelationInput | ProductExtraOptionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing ProductExtraOptions.
+     */
+    cursor?: ProductExtraOptionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ProductExtraOptions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ProductExtraOptions.
+     */
+    skip?: number
+    distinct?: ProductExtraOptionScalarFieldEnum | ProductExtraOptionScalarFieldEnum[]
+  }
+
+  /**
+   * ProductExtraOption create
+   */
+  export type ProductExtraOptionCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductExtraOption
+     */
+    select?: ProductExtraOptionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductExtraOption
+     */
+    omit?: ProductExtraOptionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductExtraOptionInclude<ExtArgs> | null
+    /**
+     * The data needed to create a ProductExtraOption.
+     */
+    data: XOR<ProductExtraOptionCreateInput, ProductExtraOptionUncheckedCreateInput>
+  }
+
+  /**
+   * ProductExtraOption createMany
+   */
+  export type ProductExtraOptionCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many ProductExtraOptions.
+     */
+    data: ProductExtraOptionCreateManyInput | ProductExtraOptionCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * ProductExtraOption createManyAndReturn
+   */
+  export type ProductExtraOptionCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductExtraOption
+     */
+    select?: ProductExtraOptionSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductExtraOption
+     */
+    omit?: ProductExtraOptionOmit<ExtArgs> | null
+    /**
+     * The data used to create many ProductExtraOptions.
+     */
+    data: ProductExtraOptionCreateManyInput | ProductExtraOptionCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductExtraOptionIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * ProductExtraOption update
+   */
+  export type ProductExtraOptionUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductExtraOption
+     */
+    select?: ProductExtraOptionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductExtraOption
+     */
+    omit?: ProductExtraOptionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductExtraOptionInclude<ExtArgs> | null
+    /**
+     * The data needed to update a ProductExtraOption.
+     */
+    data: XOR<ProductExtraOptionUpdateInput, ProductExtraOptionUncheckedUpdateInput>
+    /**
+     * Choose, which ProductExtraOption to update.
+     */
+    where: ProductExtraOptionWhereUniqueInput
+  }
+
+  /**
+   * ProductExtraOption updateMany
+   */
+  export type ProductExtraOptionUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update ProductExtraOptions.
+     */
+    data: XOR<ProductExtraOptionUpdateManyMutationInput, ProductExtraOptionUncheckedUpdateManyInput>
+    /**
+     * Filter which ProductExtraOptions to update
+     */
+    where?: ProductExtraOptionWhereInput
+    /**
+     * Limit how many ProductExtraOptions to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * ProductExtraOption updateManyAndReturn
+   */
+  export type ProductExtraOptionUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductExtraOption
+     */
+    select?: ProductExtraOptionSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductExtraOption
+     */
+    omit?: ProductExtraOptionOmit<ExtArgs> | null
+    /**
+     * The data used to update ProductExtraOptions.
+     */
+    data: XOR<ProductExtraOptionUpdateManyMutationInput, ProductExtraOptionUncheckedUpdateManyInput>
+    /**
+     * Filter which ProductExtraOptions to update
+     */
+    where?: ProductExtraOptionWhereInput
+    /**
+     * Limit how many ProductExtraOptions to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductExtraOptionIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * ProductExtraOption upsert
+   */
+  export type ProductExtraOptionUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductExtraOption
+     */
+    select?: ProductExtraOptionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductExtraOption
+     */
+    omit?: ProductExtraOptionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductExtraOptionInclude<ExtArgs> | null
+    /**
+     * The filter to search for the ProductExtraOption to update in case it exists.
+     */
+    where: ProductExtraOptionWhereUniqueInput
+    /**
+     * In case the ProductExtraOption found by the `where` argument doesn't exist, create a new ProductExtraOption with this data.
+     */
+    create: XOR<ProductExtraOptionCreateInput, ProductExtraOptionUncheckedCreateInput>
+    /**
+     * In case the ProductExtraOption was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<ProductExtraOptionUpdateInput, ProductExtraOptionUncheckedUpdateInput>
+  }
+
+  /**
+   * ProductExtraOption delete
+   */
+  export type ProductExtraOptionDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductExtraOption
+     */
+    select?: ProductExtraOptionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductExtraOption
+     */
+    omit?: ProductExtraOptionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductExtraOptionInclude<ExtArgs> | null
+    /**
+     * Filter which ProductExtraOption to delete.
+     */
+    where: ProductExtraOptionWhereUniqueInput
+  }
+
+  /**
+   * ProductExtraOption deleteMany
+   */
+  export type ProductExtraOptionDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ProductExtraOptions to delete
+     */
+    where?: ProductExtraOptionWhereInput
+    /**
+     * Limit how many ProductExtraOptions to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * ProductExtraOption.transactionItemExtras
+   */
+  export type ProductExtraOption$transactionItemExtrasArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TransactionItemExtra
+     */
+    select?: TransactionItemExtraSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TransactionItemExtra
+     */
+    omit?: TransactionItemExtraOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TransactionItemExtraInclude<ExtArgs> | null
+    where?: TransactionItemExtraWhereInput
+    orderBy?: TransactionItemExtraOrderByWithRelationInput | TransactionItemExtraOrderByWithRelationInput[]
+    cursor?: TransactionItemExtraWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: TransactionItemExtraScalarFieldEnum | TransactionItemExtraScalarFieldEnum[]
+  }
+
+  /**
+   * ProductExtraOption without action
+   */
+  export type ProductExtraOptionDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductExtraOption
+     */
+    select?: ProductExtraOptionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductExtraOption
+     */
+    omit?: ProductExtraOptionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductExtraOptionInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model ProductOnExtraGroup
+   */
+
+  export type AggregateProductOnExtraGroup = {
+    _count: ProductOnExtraGroupCountAggregateOutputType | null
+    _min: ProductOnExtraGroupMinAggregateOutputType | null
+    _max: ProductOnExtraGroupMaxAggregateOutputType | null
+  }
+
+  export type ProductOnExtraGroupMinAggregateOutputType = {
+    productId: string | null
+    extraGroupId: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+    deletedAt: Date | null
+  }
+
+  export type ProductOnExtraGroupMaxAggregateOutputType = {
+    productId: string | null
+    extraGroupId: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+    deletedAt: Date | null
+  }
+
+  export type ProductOnExtraGroupCountAggregateOutputType = {
+    productId: number
+    extraGroupId: number
+    createdAt: number
+    updatedAt: number
+    deletedAt: number
+    _all: number
+  }
+
+
+  export type ProductOnExtraGroupMinAggregateInputType = {
+    productId?: true
+    extraGroupId?: true
+    createdAt?: true
+    updatedAt?: true
+    deletedAt?: true
+  }
+
+  export type ProductOnExtraGroupMaxAggregateInputType = {
+    productId?: true
+    extraGroupId?: true
+    createdAt?: true
+    updatedAt?: true
+    deletedAt?: true
+  }
+
+  export type ProductOnExtraGroupCountAggregateInputType = {
+    productId?: true
+    extraGroupId?: true
+    createdAt?: true
+    updatedAt?: true
+    deletedAt?: true
+    _all?: true
+  }
+
+  export type ProductOnExtraGroupAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ProductOnExtraGroup to aggregate.
+     */
+    where?: ProductOnExtraGroupWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ProductOnExtraGroups to fetch.
+     */
+    orderBy?: ProductOnExtraGroupOrderByWithRelationInput | ProductOnExtraGroupOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: ProductOnExtraGroupWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ProductOnExtraGroups from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ProductOnExtraGroups.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned ProductOnExtraGroups
+    **/
+    _count?: true | ProductOnExtraGroupCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: ProductOnExtraGroupMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: ProductOnExtraGroupMaxAggregateInputType
+  }
+
+  export type GetProductOnExtraGroupAggregateType<T extends ProductOnExtraGroupAggregateArgs> = {
+        [P in keyof T & keyof AggregateProductOnExtraGroup]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateProductOnExtraGroup[P]>
+      : GetScalarType<T[P], AggregateProductOnExtraGroup[P]>
+  }
+
+
+
+
+  export type ProductOnExtraGroupGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ProductOnExtraGroupWhereInput
+    orderBy?: ProductOnExtraGroupOrderByWithAggregationInput | ProductOnExtraGroupOrderByWithAggregationInput[]
+    by: ProductOnExtraGroupScalarFieldEnum[] | ProductOnExtraGroupScalarFieldEnum
+    having?: ProductOnExtraGroupScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: ProductOnExtraGroupCountAggregateInputType | true
+    _min?: ProductOnExtraGroupMinAggregateInputType
+    _max?: ProductOnExtraGroupMaxAggregateInputType
+  }
+
+  export type ProductOnExtraGroupGroupByOutputType = {
+    productId: string
+    extraGroupId: string
+    createdAt: Date
+    updatedAt: Date
+    deletedAt: Date | null
+    _count: ProductOnExtraGroupCountAggregateOutputType | null
+    _min: ProductOnExtraGroupMinAggregateOutputType | null
+    _max: ProductOnExtraGroupMaxAggregateOutputType | null
+  }
+
+  type GetProductOnExtraGroupGroupByPayload<T extends ProductOnExtraGroupGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<ProductOnExtraGroupGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof ProductOnExtraGroupGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], ProductOnExtraGroupGroupByOutputType[P]>
+            : GetScalarType<T[P], ProductOnExtraGroupGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type ProductOnExtraGroupSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    productId?: boolean
+    extraGroupId?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    deletedAt?: boolean
+    product?: boolean | ProductDefaultArgs<ExtArgs>
+    extraGroup?: boolean | ProductExtraGroupDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["productOnExtraGroup"]>
+
+  export type ProductOnExtraGroupSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    productId?: boolean
+    extraGroupId?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    deletedAt?: boolean
+    product?: boolean | ProductDefaultArgs<ExtArgs>
+    extraGroup?: boolean | ProductExtraGroupDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["productOnExtraGroup"]>
+
+  export type ProductOnExtraGroupSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    productId?: boolean
+    extraGroupId?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    deletedAt?: boolean
+    product?: boolean | ProductDefaultArgs<ExtArgs>
+    extraGroup?: boolean | ProductExtraGroupDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["productOnExtraGroup"]>
+
+  export type ProductOnExtraGroupSelectScalar = {
+    productId?: boolean
+    extraGroupId?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    deletedAt?: boolean
+  }
+
+  export type ProductOnExtraGroupOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"productId" | "extraGroupId" | "createdAt" | "updatedAt" | "deletedAt", ExtArgs["result"]["productOnExtraGroup"]>
+  export type ProductOnExtraGroupInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    product?: boolean | ProductDefaultArgs<ExtArgs>
+    extraGroup?: boolean | ProductExtraGroupDefaultArgs<ExtArgs>
+  }
+  export type ProductOnExtraGroupIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    product?: boolean | ProductDefaultArgs<ExtArgs>
+    extraGroup?: boolean | ProductExtraGroupDefaultArgs<ExtArgs>
+  }
+  export type ProductOnExtraGroupIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    product?: boolean | ProductDefaultArgs<ExtArgs>
+    extraGroup?: boolean | ProductExtraGroupDefaultArgs<ExtArgs>
+  }
+
+  export type $ProductOnExtraGroupPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "ProductOnExtraGroup"
+    objects: {
+      product: Prisma.$ProductPayload<ExtArgs>
+      extraGroup: Prisma.$ProductExtraGroupPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      productId: string
+      extraGroupId: string
+      createdAt: Date
+      updatedAt: Date
+      deletedAt: Date | null
+    }, ExtArgs["result"]["productOnExtraGroup"]>
+    composites: {}
+  }
+
+  type ProductOnExtraGroupGetPayload<S extends boolean | null | undefined | ProductOnExtraGroupDefaultArgs> = $Result.GetResult<Prisma.$ProductOnExtraGroupPayload, S>
+
+  type ProductOnExtraGroupCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<ProductOnExtraGroupFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: ProductOnExtraGroupCountAggregateInputType | true
+    }
+
+  export interface ProductOnExtraGroupDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['ProductOnExtraGroup'], meta: { name: 'ProductOnExtraGroup' } }
+    /**
+     * Find zero or one ProductOnExtraGroup that matches the filter.
+     * @param {ProductOnExtraGroupFindUniqueArgs} args - Arguments to find a ProductOnExtraGroup
+     * @example
+     * // Get one ProductOnExtraGroup
+     * const productOnExtraGroup = await prisma.productOnExtraGroup.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends ProductOnExtraGroupFindUniqueArgs>(args: SelectSubset<T, ProductOnExtraGroupFindUniqueArgs<ExtArgs>>): Prisma__ProductOnExtraGroupClient<$Result.GetResult<Prisma.$ProductOnExtraGroupPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one ProductOnExtraGroup that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {ProductOnExtraGroupFindUniqueOrThrowArgs} args - Arguments to find a ProductOnExtraGroup
+     * @example
+     * // Get one ProductOnExtraGroup
+     * const productOnExtraGroup = await prisma.productOnExtraGroup.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends ProductOnExtraGroupFindUniqueOrThrowArgs>(args: SelectSubset<T, ProductOnExtraGroupFindUniqueOrThrowArgs<ExtArgs>>): Prisma__ProductOnExtraGroupClient<$Result.GetResult<Prisma.$ProductOnExtraGroupPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ProductOnExtraGroup that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProductOnExtraGroupFindFirstArgs} args - Arguments to find a ProductOnExtraGroup
+     * @example
+     * // Get one ProductOnExtraGroup
+     * const productOnExtraGroup = await prisma.productOnExtraGroup.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends ProductOnExtraGroupFindFirstArgs>(args?: SelectSubset<T, ProductOnExtraGroupFindFirstArgs<ExtArgs>>): Prisma__ProductOnExtraGroupClient<$Result.GetResult<Prisma.$ProductOnExtraGroupPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ProductOnExtraGroup that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProductOnExtraGroupFindFirstOrThrowArgs} args - Arguments to find a ProductOnExtraGroup
+     * @example
+     * // Get one ProductOnExtraGroup
+     * const productOnExtraGroup = await prisma.productOnExtraGroup.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends ProductOnExtraGroupFindFirstOrThrowArgs>(args?: SelectSubset<T, ProductOnExtraGroupFindFirstOrThrowArgs<ExtArgs>>): Prisma__ProductOnExtraGroupClient<$Result.GetResult<Prisma.$ProductOnExtraGroupPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more ProductOnExtraGroups that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProductOnExtraGroupFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all ProductOnExtraGroups
+     * const productOnExtraGroups = await prisma.productOnExtraGroup.findMany()
+     * 
+     * // Get first 10 ProductOnExtraGroups
+     * const productOnExtraGroups = await prisma.productOnExtraGroup.findMany({ take: 10 })
+     * 
+     * // Only select the `productId`
+     * const productOnExtraGroupWithProductIdOnly = await prisma.productOnExtraGroup.findMany({ select: { productId: true } })
+     * 
+     */
+    findMany<T extends ProductOnExtraGroupFindManyArgs>(args?: SelectSubset<T, ProductOnExtraGroupFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProductOnExtraGroupPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a ProductOnExtraGroup.
+     * @param {ProductOnExtraGroupCreateArgs} args - Arguments to create a ProductOnExtraGroup.
+     * @example
+     * // Create one ProductOnExtraGroup
+     * const ProductOnExtraGroup = await prisma.productOnExtraGroup.create({
+     *   data: {
+     *     // ... data to create a ProductOnExtraGroup
+     *   }
+     * })
+     * 
+     */
+    create<T extends ProductOnExtraGroupCreateArgs>(args: SelectSubset<T, ProductOnExtraGroupCreateArgs<ExtArgs>>): Prisma__ProductOnExtraGroupClient<$Result.GetResult<Prisma.$ProductOnExtraGroupPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many ProductOnExtraGroups.
+     * @param {ProductOnExtraGroupCreateManyArgs} args - Arguments to create many ProductOnExtraGroups.
+     * @example
+     * // Create many ProductOnExtraGroups
+     * const productOnExtraGroup = await prisma.productOnExtraGroup.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends ProductOnExtraGroupCreateManyArgs>(args?: SelectSubset<T, ProductOnExtraGroupCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many ProductOnExtraGroups and returns the data saved in the database.
+     * @param {ProductOnExtraGroupCreateManyAndReturnArgs} args - Arguments to create many ProductOnExtraGroups.
+     * @example
+     * // Create many ProductOnExtraGroups
+     * const productOnExtraGroup = await prisma.productOnExtraGroup.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many ProductOnExtraGroups and only return the `productId`
+     * const productOnExtraGroupWithProductIdOnly = await prisma.productOnExtraGroup.createManyAndReturn({
+     *   select: { productId: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends ProductOnExtraGroupCreateManyAndReturnArgs>(args?: SelectSubset<T, ProductOnExtraGroupCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProductOnExtraGroupPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a ProductOnExtraGroup.
+     * @param {ProductOnExtraGroupDeleteArgs} args - Arguments to delete one ProductOnExtraGroup.
+     * @example
+     * // Delete one ProductOnExtraGroup
+     * const ProductOnExtraGroup = await prisma.productOnExtraGroup.delete({
+     *   where: {
+     *     // ... filter to delete one ProductOnExtraGroup
+     *   }
+     * })
+     * 
+     */
+    delete<T extends ProductOnExtraGroupDeleteArgs>(args: SelectSubset<T, ProductOnExtraGroupDeleteArgs<ExtArgs>>): Prisma__ProductOnExtraGroupClient<$Result.GetResult<Prisma.$ProductOnExtraGroupPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one ProductOnExtraGroup.
+     * @param {ProductOnExtraGroupUpdateArgs} args - Arguments to update one ProductOnExtraGroup.
+     * @example
+     * // Update one ProductOnExtraGroup
+     * const productOnExtraGroup = await prisma.productOnExtraGroup.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends ProductOnExtraGroupUpdateArgs>(args: SelectSubset<T, ProductOnExtraGroupUpdateArgs<ExtArgs>>): Prisma__ProductOnExtraGroupClient<$Result.GetResult<Prisma.$ProductOnExtraGroupPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more ProductOnExtraGroups.
+     * @param {ProductOnExtraGroupDeleteManyArgs} args - Arguments to filter ProductOnExtraGroups to delete.
+     * @example
+     * // Delete a few ProductOnExtraGroups
+     * const { count } = await prisma.productOnExtraGroup.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends ProductOnExtraGroupDeleteManyArgs>(args?: SelectSubset<T, ProductOnExtraGroupDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ProductOnExtraGroups.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProductOnExtraGroupUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many ProductOnExtraGroups
+     * const productOnExtraGroup = await prisma.productOnExtraGroup.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends ProductOnExtraGroupUpdateManyArgs>(args: SelectSubset<T, ProductOnExtraGroupUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ProductOnExtraGroups and returns the data updated in the database.
+     * @param {ProductOnExtraGroupUpdateManyAndReturnArgs} args - Arguments to update many ProductOnExtraGroups.
+     * @example
+     * // Update many ProductOnExtraGroups
+     * const productOnExtraGroup = await prisma.productOnExtraGroup.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more ProductOnExtraGroups and only return the `productId`
+     * const productOnExtraGroupWithProductIdOnly = await prisma.productOnExtraGroup.updateManyAndReturn({
+     *   select: { productId: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends ProductOnExtraGroupUpdateManyAndReturnArgs>(args: SelectSubset<T, ProductOnExtraGroupUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProductOnExtraGroupPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one ProductOnExtraGroup.
+     * @param {ProductOnExtraGroupUpsertArgs} args - Arguments to update or create a ProductOnExtraGroup.
+     * @example
+     * // Update or create a ProductOnExtraGroup
+     * const productOnExtraGroup = await prisma.productOnExtraGroup.upsert({
+     *   create: {
+     *     // ... data to create a ProductOnExtraGroup
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the ProductOnExtraGroup we want to update
+     *   }
+     * })
+     */
+    upsert<T extends ProductOnExtraGroupUpsertArgs>(args: SelectSubset<T, ProductOnExtraGroupUpsertArgs<ExtArgs>>): Prisma__ProductOnExtraGroupClient<$Result.GetResult<Prisma.$ProductOnExtraGroupPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of ProductOnExtraGroups.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProductOnExtraGroupCountArgs} args - Arguments to filter ProductOnExtraGroups to count.
+     * @example
+     * // Count the number of ProductOnExtraGroups
+     * const count = await prisma.productOnExtraGroup.count({
+     *   where: {
+     *     // ... the filter for the ProductOnExtraGroups we want to count
+     *   }
+     * })
+    **/
+    count<T extends ProductOnExtraGroupCountArgs>(
+      args?: Subset<T, ProductOnExtraGroupCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], ProductOnExtraGroupCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a ProductOnExtraGroup.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProductOnExtraGroupAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends ProductOnExtraGroupAggregateArgs>(args: Subset<T, ProductOnExtraGroupAggregateArgs>): Prisma.PrismaPromise<GetProductOnExtraGroupAggregateType<T>>
+
+    /**
+     * Group by ProductOnExtraGroup.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProductOnExtraGroupGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends ProductOnExtraGroupGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: ProductOnExtraGroupGroupByArgs['orderBy'] }
+        : { orderBy?: ProductOnExtraGroupGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, ProductOnExtraGroupGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetProductOnExtraGroupGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the ProductOnExtraGroup model
+   */
+  readonly fields: ProductOnExtraGroupFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for ProductOnExtraGroup.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__ProductOnExtraGroupClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    product<T extends ProductDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ProductDefaultArgs<ExtArgs>>): Prisma__ProductClient<$Result.GetResult<Prisma.$ProductPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    extraGroup<T extends ProductExtraGroupDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ProductExtraGroupDefaultArgs<ExtArgs>>): Prisma__ProductExtraGroupClient<$Result.GetResult<Prisma.$ProductExtraGroupPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the ProductOnExtraGroup model
+   */
+  interface ProductOnExtraGroupFieldRefs {
+    readonly productId: FieldRef<"ProductOnExtraGroup", 'String'>
+    readonly extraGroupId: FieldRef<"ProductOnExtraGroup", 'String'>
+    readonly createdAt: FieldRef<"ProductOnExtraGroup", 'DateTime'>
+    readonly updatedAt: FieldRef<"ProductOnExtraGroup", 'DateTime'>
+    readonly deletedAt: FieldRef<"ProductOnExtraGroup", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * ProductOnExtraGroup findUnique
+   */
+  export type ProductOnExtraGroupFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductOnExtraGroup
+     */
+    select?: ProductOnExtraGroupSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductOnExtraGroup
+     */
+    omit?: ProductOnExtraGroupOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductOnExtraGroupInclude<ExtArgs> | null
+    /**
+     * Filter, which ProductOnExtraGroup to fetch.
+     */
+    where: ProductOnExtraGroupWhereUniqueInput
+  }
+
+  /**
+   * ProductOnExtraGroup findUniqueOrThrow
+   */
+  export type ProductOnExtraGroupFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductOnExtraGroup
+     */
+    select?: ProductOnExtraGroupSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductOnExtraGroup
+     */
+    omit?: ProductOnExtraGroupOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductOnExtraGroupInclude<ExtArgs> | null
+    /**
+     * Filter, which ProductOnExtraGroup to fetch.
+     */
+    where: ProductOnExtraGroupWhereUniqueInput
+  }
+
+  /**
+   * ProductOnExtraGroup findFirst
+   */
+  export type ProductOnExtraGroupFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductOnExtraGroup
+     */
+    select?: ProductOnExtraGroupSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductOnExtraGroup
+     */
+    omit?: ProductOnExtraGroupOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductOnExtraGroupInclude<ExtArgs> | null
+    /**
+     * Filter, which ProductOnExtraGroup to fetch.
+     */
+    where?: ProductOnExtraGroupWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ProductOnExtraGroups to fetch.
+     */
+    orderBy?: ProductOnExtraGroupOrderByWithRelationInput | ProductOnExtraGroupOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ProductOnExtraGroups.
+     */
+    cursor?: ProductOnExtraGroupWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ProductOnExtraGroups from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ProductOnExtraGroups.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ProductOnExtraGroups.
+     */
+    distinct?: ProductOnExtraGroupScalarFieldEnum | ProductOnExtraGroupScalarFieldEnum[]
+  }
+
+  /**
+   * ProductOnExtraGroup findFirstOrThrow
+   */
+  export type ProductOnExtraGroupFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductOnExtraGroup
+     */
+    select?: ProductOnExtraGroupSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductOnExtraGroup
+     */
+    omit?: ProductOnExtraGroupOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductOnExtraGroupInclude<ExtArgs> | null
+    /**
+     * Filter, which ProductOnExtraGroup to fetch.
+     */
+    where?: ProductOnExtraGroupWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ProductOnExtraGroups to fetch.
+     */
+    orderBy?: ProductOnExtraGroupOrderByWithRelationInput | ProductOnExtraGroupOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ProductOnExtraGroups.
+     */
+    cursor?: ProductOnExtraGroupWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ProductOnExtraGroups from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ProductOnExtraGroups.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ProductOnExtraGroups.
+     */
+    distinct?: ProductOnExtraGroupScalarFieldEnum | ProductOnExtraGroupScalarFieldEnum[]
+  }
+
+  /**
+   * ProductOnExtraGroup findMany
+   */
+  export type ProductOnExtraGroupFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductOnExtraGroup
+     */
+    select?: ProductOnExtraGroupSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductOnExtraGroup
+     */
+    omit?: ProductOnExtraGroupOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductOnExtraGroupInclude<ExtArgs> | null
+    /**
+     * Filter, which ProductOnExtraGroups to fetch.
+     */
+    where?: ProductOnExtraGroupWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ProductOnExtraGroups to fetch.
+     */
+    orderBy?: ProductOnExtraGroupOrderByWithRelationInput | ProductOnExtraGroupOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing ProductOnExtraGroups.
+     */
+    cursor?: ProductOnExtraGroupWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ProductOnExtraGroups from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ProductOnExtraGroups.
+     */
+    skip?: number
+    distinct?: ProductOnExtraGroupScalarFieldEnum | ProductOnExtraGroupScalarFieldEnum[]
+  }
+
+  /**
+   * ProductOnExtraGroup create
+   */
+  export type ProductOnExtraGroupCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductOnExtraGroup
+     */
+    select?: ProductOnExtraGroupSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductOnExtraGroup
+     */
+    omit?: ProductOnExtraGroupOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductOnExtraGroupInclude<ExtArgs> | null
+    /**
+     * The data needed to create a ProductOnExtraGroup.
+     */
+    data: XOR<ProductOnExtraGroupCreateInput, ProductOnExtraGroupUncheckedCreateInput>
+  }
+
+  /**
+   * ProductOnExtraGroup createMany
+   */
+  export type ProductOnExtraGroupCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many ProductOnExtraGroups.
+     */
+    data: ProductOnExtraGroupCreateManyInput | ProductOnExtraGroupCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * ProductOnExtraGroup createManyAndReturn
+   */
+  export type ProductOnExtraGroupCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductOnExtraGroup
+     */
+    select?: ProductOnExtraGroupSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductOnExtraGroup
+     */
+    omit?: ProductOnExtraGroupOmit<ExtArgs> | null
+    /**
+     * The data used to create many ProductOnExtraGroups.
+     */
+    data: ProductOnExtraGroupCreateManyInput | ProductOnExtraGroupCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductOnExtraGroupIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * ProductOnExtraGroup update
+   */
+  export type ProductOnExtraGroupUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductOnExtraGroup
+     */
+    select?: ProductOnExtraGroupSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductOnExtraGroup
+     */
+    omit?: ProductOnExtraGroupOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductOnExtraGroupInclude<ExtArgs> | null
+    /**
+     * The data needed to update a ProductOnExtraGroup.
+     */
+    data: XOR<ProductOnExtraGroupUpdateInput, ProductOnExtraGroupUncheckedUpdateInput>
+    /**
+     * Choose, which ProductOnExtraGroup to update.
+     */
+    where: ProductOnExtraGroupWhereUniqueInput
+  }
+
+  /**
+   * ProductOnExtraGroup updateMany
+   */
+  export type ProductOnExtraGroupUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update ProductOnExtraGroups.
+     */
+    data: XOR<ProductOnExtraGroupUpdateManyMutationInput, ProductOnExtraGroupUncheckedUpdateManyInput>
+    /**
+     * Filter which ProductOnExtraGroups to update
+     */
+    where?: ProductOnExtraGroupWhereInput
+    /**
+     * Limit how many ProductOnExtraGroups to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * ProductOnExtraGroup updateManyAndReturn
+   */
+  export type ProductOnExtraGroupUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductOnExtraGroup
+     */
+    select?: ProductOnExtraGroupSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductOnExtraGroup
+     */
+    omit?: ProductOnExtraGroupOmit<ExtArgs> | null
+    /**
+     * The data used to update ProductOnExtraGroups.
+     */
+    data: XOR<ProductOnExtraGroupUpdateManyMutationInput, ProductOnExtraGroupUncheckedUpdateManyInput>
+    /**
+     * Filter which ProductOnExtraGroups to update
+     */
+    where?: ProductOnExtraGroupWhereInput
+    /**
+     * Limit how many ProductOnExtraGroups to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductOnExtraGroupIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * ProductOnExtraGroup upsert
+   */
+  export type ProductOnExtraGroupUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductOnExtraGroup
+     */
+    select?: ProductOnExtraGroupSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductOnExtraGroup
+     */
+    omit?: ProductOnExtraGroupOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductOnExtraGroupInclude<ExtArgs> | null
+    /**
+     * The filter to search for the ProductOnExtraGroup to update in case it exists.
+     */
+    where: ProductOnExtraGroupWhereUniqueInput
+    /**
+     * In case the ProductOnExtraGroup found by the `where` argument doesn't exist, create a new ProductOnExtraGroup with this data.
+     */
+    create: XOR<ProductOnExtraGroupCreateInput, ProductOnExtraGroupUncheckedCreateInput>
+    /**
+     * In case the ProductOnExtraGroup was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<ProductOnExtraGroupUpdateInput, ProductOnExtraGroupUncheckedUpdateInput>
+  }
+
+  /**
+   * ProductOnExtraGroup delete
+   */
+  export type ProductOnExtraGroupDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductOnExtraGroup
+     */
+    select?: ProductOnExtraGroupSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductOnExtraGroup
+     */
+    omit?: ProductOnExtraGroupOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductOnExtraGroupInclude<ExtArgs> | null
+    /**
+     * Filter which ProductOnExtraGroup to delete.
+     */
+    where: ProductOnExtraGroupWhereUniqueInput
+  }
+
+  /**
+   * ProductOnExtraGroup deleteMany
+   */
+  export type ProductOnExtraGroupDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ProductOnExtraGroups to delete
+     */
+    where?: ProductOnExtraGroupWhereInput
+    /**
+     * Limit how many ProductOnExtraGroups to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * ProductOnExtraGroup without action
+   */
+  export type ProductOnExtraGroupDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductOnExtraGroup
+     */
+    select?: ProductOnExtraGroupSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductOnExtraGroup
+     */
+    omit?: ProductOnExtraGroupOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductOnExtraGroupInclude<ExtArgs> | null
   }
 
 
@@ -14942,6 +18837,7 @@ export namespace Prisma {
     userId: string | null
     companyId: string | null
     tableId: string | null
+    type: $Enums.TransactionType | null
     createdAt: Date | null
     updatedAt: Date | null
     deletedAt: Date | null
@@ -14957,6 +18853,7 @@ export namespace Prisma {
     userId: string | null
     companyId: string | null
     tableId: string | null
+    type: $Enums.TransactionType | null
     createdAt: Date | null
     updatedAt: Date | null
     deletedAt: Date | null
@@ -14973,6 +18870,7 @@ export namespace Prisma {
     userId: number
     companyId: number
     tableId: number
+    type: number
     createdAt: number
     updatedAt: number
     deletedAt: number
@@ -14998,6 +18896,7 @@ export namespace Prisma {
     userId?: true
     companyId?: true
     tableId?: true
+    type?: true
     createdAt?: true
     updatedAt?: true
     deletedAt?: true
@@ -15013,6 +18912,7 @@ export namespace Prisma {
     userId?: true
     companyId?: true
     tableId?: true
+    type?: true
     createdAt?: true
     updatedAt?: true
     deletedAt?: true
@@ -15029,6 +18929,7 @@ export namespace Prisma {
     userId?: true
     companyId?: true
     tableId?: true
+    type?: true
     createdAt?: true
     updatedAt?: true
     deletedAt?: true
@@ -15132,6 +19033,7 @@ export namespace Prisma {
     userId: string | null
     companyId: string
     tableId: string | null
+    type: $Enums.TransactionType
     createdAt: Date
     updatedAt: Date
     deletedAt: Date | null
@@ -15167,6 +19069,7 @@ export namespace Prisma {
     userId?: boolean
     companyId?: boolean
     tableId?: boolean
+    type?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     deletedAt?: boolean
@@ -15188,6 +19091,7 @@ export namespace Prisma {
     userId?: boolean
     companyId?: boolean
     tableId?: boolean
+    type?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     deletedAt?: boolean
@@ -15207,6 +19111,7 @@ export namespace Prisma {
     userId?: boolean
     companyId?: boolean
     tableId?: boolean
+    type?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     deletedAt?: boolean
@@ -15226,12 +19131,13 @@ export namespace Prisma {
     userId?: boolean
     companyId?: boolean
     tableId?: boolean
+    type?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     deletedAt?: boolean
   }
 
-  export type TransactionOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "totalAmount" | "paymentMethodType" | "paymentStatus" | "midtransOrderId" | "midtransPaymentData" | "customerName" | "userId" | "companyId" | "tableId" | "createdAt" | "updatedAt" | "deletedAt", ExtArgs["result"]["transaction"]>
+  export type TransactionOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "totalAmount" | "paymentMethodType" | "paymentStatus" | "midtransOrderId" | "midtransPaymentData" | "customerName" | "userId" | "companyId" | "tableId" | "type" | "createdAt" | "updatedAt" | "deletedAt", ExtArgs["result"]["transaction"]>
   export type TransactionInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     orderBy?: boolean | Transaction$orderByArgs<ExtArgs>
     items?: boolean | Transaction$itemsArgs<ExtArgs>
@@ -15269,6 +19175,7 @@ export namespace Prisma {
       userId: string | null
       companyId: string
       tableId: string | null
+      type: $Enums.TransactionType
       createdAt: Date
       updatedAt: Date
       deletedAt: Date | null
@@ -15709,6 +19616,7 @@ export namespace Prisma {
     readonly userId: FieldRef<"Transaction", 'String'>
     readonly companyId: FieldRef<"Transaction", 'String'>
     readonly tableId: FieldRef<"Transaction", 'String'>
+    readonly type: FieldRef<"Transaction", 'TransactionType'>
     readonly createdAt: FieldRef<"Transaction", 'DateTime'>
     readonly updatedAt: FieldRef<"Transaction", 'DateTime'>
     readonly deletedAt: FieldRef<"Transaction", 'DateTime'>
@@ -16412,6 +20320,8 @@ export namespace Prisma {
     deletedAt?: boolean
     transaction?: boolean | TransactionDefaultArgs<ExtArgs>
     product?: boolean | ProductDefaultArgs<ExtArgs>
+    selectedExtras?: boolean | TransactionItem$selectedExtrasArgs<ExtArgs>
+    _count?: boolean | TransactionItemCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["transactionItem"]>
 
   export type TransactionItemSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -16455,6 +20365,8 @@ export namespace Prisma {
   export type TransactionItemInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     transaction?: boolean | TransactionDefaultArgs<ExtArgs>
     product?: boolean | ProductDefaultArgs<ExtArgs>
+    selectedExtras?: boolean | TransactionItem$selectedExtrasArgs<ExtArgs>
+    _count?: boolean | TransactionItemCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type TransactionItemIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     transaction?: boolean | TransactionDefaultArgs<ExtArgs>
@@ -16470,6 +20382,7 @@ export namespace Prisma {
     objects: {
       transaction: Prisma.$TransactionPayload<ExtArgs>
       product: Prisma.$ProductPayload<ExtArgs>
+      selectedExtras: Prisma.$TransactionItemExtraPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -16876,6 +20789,7 @@ export namespace Prisma {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     transaction<T extends TransactionDefaultArgs<ExtArgs> = {}>(args?: Subset<T, TransactionDefaultArgs<ExtArgs>>): Prisma__TransactionClient<$Result.GetResult<Prisma.$TransactionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     product<T extends ProductDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ProductDefaultArgs<ExtArgs>>): Prisma__ProductClient<$Result.GetResult<Prisma.$ProductPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    selectedExtras<T extends TransactionItem$selectedExtrasArgs<ExtArgs> = {}>(args?: Subset<T, TransactionItem$selectedExtrasArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TransactionItemExtraPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -17309,6 +21223,30 @@ export namespace Prisma {
   }
 
   /**
+   * TransactionItem.selectedExtras
+   */
+  export type TransactionItem$selectedExtrasArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TransactionItemExtra
+     */
+    select?: TransactionItemExtraSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TransactionItemExtra
+     */
+    omit?: TransactionItemExtraOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TransactionItemExtraInclude<ExtArgs> | null
+    where?: TransactionItemExtraWhereInput
+    orderBy?: TransactionItemExtraOrderByWithRelationInput | TransactionItemExtraOrderByWithRelationInput[]
+    cursor?: TransactionItemExtraWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: TransactionItemExtraScalarFieldEnum | TransactionItemExtraScalarFieldEnum[]
+  }
+
+  /**
    * TransactionItem without action
    */
   export type TransactionItemDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -17324,6 +21262,1132 @@ export namespace Prisma {
      * Choose, which related nodes to fetch as well
      */
     include?: TransactionItemInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model TransactionItemExtra
+   */
+
+  export type AggregateTransactionItemExtra = {
+    _count: TransactionItemExtraCountAggregateOutputType | null
+    _avg: TransactionItemExtraAvgAggregateOutputType | null
+    _sum: TransactionItemExtraSumAggregateOutputType | null
+    _min: TransactionItemExtraMinAggregateOutputType | null
+    _max: TransactionItemExtraMaxAggregateOutputType | null
+  }
+
+  export type TransactionItemExtraAvgAggregateOutputType = {
+    priceAdjustmentAtTime: Decimal | null
+  }
+
+  export type TransactionItemExtraSumAggregateOutputType = {
+    priceAdjustmentAtTime: Decimal | null
+  }
+
+  export type TransactionItemExtraMinAggregateOutputType = {
+    id: string | null
+    transactionItemId: string | null
+    productExtraOptionId: string | null
+    priceAdjustmentAtTime: Decimal | null
+    createdAt: Date | null
+    updatedAt: Date | null
+    deletedAt: Date | null
+  }
+
+  export type TransactionItemExtraMaxAggregateOutputType = {
+    id: string | null
+    transactionItemId: string | null
+    productExtraOptionId: string | null
+    priceAdjustmentAtTime: Decimal | null
+    createdAt: Date | null
+    updatedAt: Date | null
+    deletedAt: Date | null
+  }
+
+  export type TransactionItemExtraCountAggregateOutputType = {
+    id: number
+    transactionItemId: number
+    productExtraOptionId: number
+    priceAdjustmentAtTime: number
+    createdAt: number
+    updatedAt: number
+    deletedAt: number
+    _all: number
+  }
+
+
+  export type TransactionItemExtraAvgAggregateInputType = {
+    priceAdjustmentAtTime?: true
+  }
+
+  export type TransactionItemExtraSumAggregateInputType = {
+    priceAdjustmentAtTime?: true
+  }
+
+  export type TransactionItemExtraMinAggregateInputType = {
+    id?: true
+    transactionItemId?: true
+    productExtraOptionId?: true
+    priceAdjustmentAtTime?: true
+    createdAt?: true
+    updatedAt?: true
+    deletedAt?: true
+  }
+
+  export type TransactionItemExtraMaxAggregateInputType = {
+    id?: true
+    transactionItemId?: true
+    productExtraOptionId?: true
+    priceAdjustmentAtTime?: true
+    createdAt?: true
+    updatedAt?: true
+    deletedAt?: true
+  }
+
+  export type TransactionItemExtraCountAggregateInputType = {
+    id?: true
+    transactionItemId?: true
+    productExtraOptionId?: true
+    priceAdjustmentAtTime?: true
+    createdAt?: true
+    updatedAt?: true
+    deletedAt?: true
+    _all?: true
+  }
+
+  export type TransactionItemExtraAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which TransactionItemExtra to aggregate.
+     */
+    where?: TransactionItemExtraWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of TransactionItemExtras to fetch.
+     */
+    orderBy?: TransactionItemExtraOrderByWithRelationInput | TransactionItemExtraOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: TransactionItemExtraWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` TransactionItemExtras from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` TransactionItemExtras.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned TransactionItemExtras
+    **/
+    _count?: true | TransactionItemExtraCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: TransactionItemExtraAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: TransactionItemExtraSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: TransactionItemExtraMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: TransactionItemExtraMaxAggregateInputType
+  }
+
+  export type GetTransactionItemExtraAggregateType<T extends TransactionItemExtraAggregateArgs> = {
+        [P in keyof T & keyof AggregateTransactionItemExtra]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateTransactionItemExtra[P]>
+      : GetScalarType<T[P], AggregateTransactionItemExtra[P]>
+  }
+
+
+
+
+  export type TransactionItemExtraGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: TransactionItemExtraWhereInput
+    orderBy?: TransactionItemExtraOrderByWithAggregationInput | TransactionItemExtraOrderByWithAggregationInput[]
+    by: TransactionItemExtraScalarFieldEnum[] | TransactionItemExtraScalarFieldEnum
+    having?: TransactionItemExtraScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: TransactionItemExtraCountAggregateInputType | true
+    _avg?: TransactionItemExtraAvgAggregateInputType
+    _sum?: TransactionItemExtraSumAggregateInputType
+    _min?: TransactionItemExtraMinAggregateInputType
+    _max?: TransactionItemExtraMaxAggregateInputType
+  }
+
+  export type TransactionItemExtraGroupByOutputType = {
+    id: string
+    transactionItemId: string
+    productExtraOptionId: string
+    priceAdjustmentAtTime: Decimal
+    createdAt: Date
+    updatedAt: Date
+    deletedAt: Date | null
+    _count: TransactionItemExtraCountAggregateOutputType | null
+    _avg: TransactionItemExtraAvgAggregateOutputType | null
+    _sum: TransactionItemExtraSumAggregateOutputType | null
+    _min: TransactionItemExtraMinAggregateOutputType | null
+    _max: TransactionItemExtraMaxAggregateOutputType | null
+  }
+
+  type GetTransactionItemExtraGroupByPayload<T extends TransactionItemExtraGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<TransactionItemExtraGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof TransactionItemExtraGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], TransactionItemExtraGroupByOutputType[P]>
+            : GetScalarType<T[P], TransactionItemExtraGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type TransactionItemExtraSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    transactionItemId?: boolean
+    productExtraOptionId?: boolean
+    priceAdjustmentAtTime?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    deletedAt?: boolean
+    transactionItem?: boolean | TransactionItemDefaultArgs<ExtArgs>
+    productExtraOption?: boolean | ProductExtraOptionDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["transactionItemExtra"]>
+
+  export type TransactionItemExtraSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    transactionItemId?: boolean
+    productExtraOptionId?: boolean
+    priceAdjustmentAtTime?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    deletedAt?: boolean
+    transactionItem?: boolean | TransactionItemDefaultArgs<ExtArgs>
+    productExtraOption?: boolean | ProductExtraOptionDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["transactionItemExtra"]>
+
+  export type TransactionItemExtraSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    transactionItemId?: boolean
+    productExtraOptionId?: boolean
+    priceAdjustmentAtTime?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    deletedAt?: boolean
+    transactionItem?: boolean | TransactionItemDefaultArgs<ExtArgs>
+    productExtraOption?: boolean | ProductExtraOptionDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["transactionItemExtra"]>
+
+  export type TransactionItemExtraSelectScalar = {
+    id?: boolean
+    transactionItemId?: boolean
+    productExtraOptionId?: boolean
+    priceAdjustmentAtTime?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    deletedAt?: boolean
+  }
+
+  export type TransactionItemExtraOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "transactionItemId" | "productExtraOptionId" | "priceAdjustmentAtTime" | "createdAt" | "updatedAt" | "deletedAt", ExtArgs["result"]["transactionItemExtra"]>
+  export type TransactionItemExtraInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    transactionItem?: boolean | TransactionItemDefaultArgs<ExtArgs>
+    productExtraOption?: boolean | ProductExtraOptionDefaultArgs<ExtArgs>
+  }
+  export type TransactionItemExtraIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    transactionItem?: boolean | TransactionItemDefaultArgs<ExtArgs>
+    productExtraOption?: boolean | ProductExtraOptionDefaultArgs<ExtArgs>
+  }
+  export type TransactionItemExtraIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    transactionItem?: boolean | TransactionItemDefaultArgs<ExtArgs>
+    productExtraOption?: boolean | ProductExtraOptionDefaultArgs<ExtArgs>
+  }
+
+  export type $TransactionItemExtraPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "TransactionItemExtra"
+    objects: {
+      transactionItem: Prisma.$TransactionItemPayload<ExtArgs>
+      productExtraOption: Prisma.$ProductExtraOptionPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      transactionItemId: string
+      productExtraOptionId: string
+      priceAdjustmentAtTime: Prisma.Decimal
+      createdAt: Date
+      updatedAt: Date
+      deletedAt: Date | null
+    }, ExtArgs["result"]["transactionItemExtra"]>
+    composites: {}
+  }
+
+  type TransactionItemExtraGetPayload<S extends boolean | null | undefined | TransactionItemExtraDefaultArgs> = $Result.GetResult<Prisma.$TransactionItemExtraPayload, S>
+
+  type TransactionItemExtraCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<TransactionItemExtraFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: TransactionItemExtraCountAggregateInputType | true
+    }
+
+  export interface TransactionItemExtraDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['TransactionItemExtra'], meta: { name: 'TransactionItemExtra' } }
+    /**
+     * Find zero or one TransactionItemExtra that matches the filter.
+     * @param {TransactionItemExtraFindUniqueArgs} args - Arguments to find a TransactionItemExtra
+     * @example
+     * // Get one TransactionItemExtra
+     * const transactionItemExtra = await prisma.transactionItemExtra.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends TransactionItemExtraFindUniqueArgs>(args: SelectSubset<T, TransactionItemExtraFindUniqueArgs<ExtArgs>>): Prisma__TransactionItemExtraClient<$Result.GetResult<Prisma.$TransactionItemExtraPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one TransactionItemExtra that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {TransactionItemExtraFindUniqueOrThrowArgs} args - Arguments to find a TransactionItemExtra
+     * @example
+     * // Get one TransactionItemExtra
+     * const transactionItemExtra = await prisma.transactionItemExtra.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends TransactionItemExtraFindUniqueOrThrowArgs>(args: SelectSubset<T, TransactionItemExtraFindUniqueOrThrowArgs<ExtArgs>>): Prisma__TransactionItemExtraClient<$Result.GetResult<Prisma.$TransactionItemExtraPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first TransactionItemExtra that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TransactionItemExtraFindFirstArgs} args - Arguments to find a TransactionItemExtra
+     * @example
+     * // Get one TransactionItemExtra
+     * const transactionItemExtra = await prisma.transactionItemExtra.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends TransactionItemExtraFindFirstArgs>(args?: SelectSubset<T, TransactionItemExtraFindFirstArgs<ExtArgs>>): Prisma__TransactionItemExtraClient<$Result.GetResult<Prisma.$TransactionItemExtraPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first TransactionItemExtra that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TransactionItemExtraFindFirstOrThrowArgs} args - Arguments to find a TransactionItemExtra
+     * @example
+     * // Get one TransactionItemExtra
+     * const transactionItemExtra = await prisma.transactionItemExtra.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends TransactionItemExtraFindFirstOrThrowArgs>(args?: SelectSubset<T, TransactionItemExtraFindFirstOrThrowArgs<ExtArgs>>): Prisma__TransactionItemExtraClient<$Result.GetResult<Prisma.$TransactionItemExtraPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more TransactionItemExtras that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TransactionItemExtraFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all TransactionItemExtras
+     * const transactionItemExtras = await prisma.transactionItemExtra.findMany()
+     * 
+     * // Get first 10 TransactionItemExtras
+     * const transactionItemExtras = await prisma.transactionItemExtra.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const transactionItemExtraWithIdOnly = await prisma.transactionItemExtra.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends TransactionItemExtraFindManyArgs>(args?: SelectSubset<T, TransactionItemExtraFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TransactionItemExtraPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a TransactionItemExtra.
+     * @param {TransactionItemExtraCreateArgs} args - Arguments to create a TransactionItemExtra.
+     * @example
+     * // Create one TransactionItemExtra
+     * const TransactionItemExtra = await prisma.transactionItemExtra.create({
+     *   data: {
+     *     // ... data to create a TransactionItemExtra
+     *   }
+     * })
+     * 
+     */
+    create<T extends TransactionItemExtraCreateArgs>(args: SelectSubset<T, TransactionItemExtraCreateArgs<ExtArgs>>): Prisma__TransactionItemExtraClient<$Result.GetResult<Prisma.$TransactionItemExtraPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many TransactionItemExtras.
+     * @param {TransactionItemExtraCreateManyArgs} args - Arguments to create many TransactionItemExtras.
+     * @example
+     * // Create many TransactionItemExtras
+     * const transactionItemExtra = await prisma.transactionItemExtra.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends TransactionItemExtraCreateManyArgs>(args?: SelectSubset<T, TransactionItemExtraCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many TransactionItemExtras and returns the data saved in the database.
+     * @param {TransactionItemExtraCreateManyAndReturnArgs} args - Arguments to create many TransactionItemExtras.
+     * @example
+     * // Create many TransactionItemExtras
+     * const transactionItemExtra = await prisma.transactionItemExtra.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many TransactionItemExtras and only return the `id`
+     * const transactionItemExtraWithIdOnly = await prisma.transactionItemExtra.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends TransactionItemExtraCreateManyAndReturnArgs>(args?: SelectSubset<T, TransactionItemExtraCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TransactionItemExtraPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a TransactionItemExtra.
+     * @param {TransactionItemExtraDeleteArgs} args - Arguments to delete one TransactionItemExtra.
+     * @example
+     * // Delete one TransactionItemExtra
+     * const TransactionItemExtra = await prisma.transactionItemExtra.delete({
+     *   where: {
+     *     // ... filter to delete one TransactionItemExtra
+     *   }
+     * })
+     * 
+     */
+    delete<T extends TransactionItemExtraDeleteArgs>(args: SelectSubset<T, TransactionItemExtraDeleteArgs<ExtArgs>>): Prisma__TransactionItemExtraClient<$Result.GetResult<Prisma.$TransactionItemExtraPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one TransactionItemExtra.
+     * @param {TransactionItemExtraUpdateArgs} args - Arguments to update one TransactionItemExtra.
+     * @example
+     * // Update one TransactionItemExtra
+     * const transactionItemExtra = await prisma.transactionItemExtra.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends TransactionItemExtraUpdateArgs>(args: SelectSubset<T, TransactionItemExtraUpdateArgs<ExtArgs>>): Prisma__TransactionItemExtraClient<$Result.GetResult<Prisma.$TransactionItemExtraPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more TransactionItemExtras.
+     * @param {TransactionItemExtraDeleteManyArgs} args - Arguments to filter TransactionItemExtras to delete.
+     * @example
+     * // Delete a few TransactionItemExtras
+     * const { count } = await prisma.transactionItemExtra.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends TransactionItemExtraDeleteManyArgs>(args?: SelectSubset<T, TransactionItemExtraDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more TransactionItemExtras.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TransactionItemExtraUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many TransactionItemExtras
+     * const transactionItemExtra = await prisma.transactionItemExtra.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends TransactionItemExtraUpdateManyArgs>(args: SelectSubset<T, TransactionItemExtraUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more TransactionItemExtras and returns the data updated in the database.
+     * @param {TransactionItemExtraUpdateManyAndReturnArgs} args - Arguments to update many TransactionItemExtras.
+     * @example
+     * // Update many TransactionItemExtras
+     * const transactionItemExtra = await prisma.transactionItemExtra.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more TransactionItemExtras and only return the `id`
+     * const transactionItemExtraWithIdOnly = await prisma.transactionItemExtra.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends TransactionItemExtraUpdateManyAndReturnArgs>(args: SelectSubset<T, TransactionItemExtraUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TransactionItemExtraPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one TransactionItemExtra.
+     * @param {TransactionItemExtraUpsertArgs} args - Arguments to update or create a TransactionItemExtra.
+     * @example
+     * // Update or create a TransactionItemExtra
+     * const transactionItemExtra = await prisma.transactionItemExtra.upsert({
+     *   create: {
+     *     // ... data to create a TransactionItemExtra
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the TransactionItemExtra we want to update
+     *   }
+     * })
+     */
+    upsert<T extends TransactionItemExtraUpsertArgs>(args: SelectSubset<T, TransactionItemExtraUpsertArgs<ExtArgs>>): Prisma__TransactionItemExtraClient<$Result.GetResult<Prisma.$TransactionItemExtraPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of TransactionItemExtras.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TransactionItemExtraCountArgs} args - Arguments to filter TransactionItemExtras to count.
+     * @example
+     * // Count the number of TransactionItemExtras
+     * const count = await prisma.transactionItemExtra.count({
+     *   where: {
+     *     // ... the filter for the TransactionItemExtras we want to count
+     *   }
+     * })
+    **/
+    count<T extends TransactionItemExtraCountArgs>(
+      args?: Subset<T, TransactionItemExtraCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], TransactionItemExtraCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a TransactionItemExtra.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TransactionItemExtraAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends TransactionItemExtraAggregateArgs>(args: Subset<T, TransactionItemExtraAggregateArgs>): Prisma.PrismaPromise<GetTransactionItemExtraAggregateType<T>>
+
+    /**
+     * Group by TransactionItemExtra.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TransactionItemExtraGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends TransactionItemExtraGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: TransactionItemExtraGroupByArgs['orderBy'] }
+        : { orderBy?: TransactionItemExtraGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, TransactionItemExtraGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetTransactionItemExtraGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the TransactionItemExtra model
+   */
+  readonly fields: TransactionItemExtraFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for TransactionItemExtra.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__TransactionItemExtraClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    transactionItem<T extends TransactionItemDefaultArgs<ExtArgs> = {}>(args?: Subset<T, TransactionItemDefaultArgs<ExtArgs>>): Prisma__TransactionItemClient<$Result.GetResult<Prisma.$TransactionItemPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    productExtraOption<T extends ProductExtraOptionDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ProductExtraOptionDefaultArgs<ExtArgs>>): Prisma__ProductExtraOptionClient<$Result.GetResult<Prisma.$ProductExtraOptionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the TransactionItemExtra model
+   */
+  interface TransactionItemExtraFieldRefs {
+    readonly id: FieldRef<"TransactionItemExtra", 'String'>
+    readonly transactionItemId: FieldRef<"TransactionItemExtra", 'String'>
+    readonly productExtraOptionId: FieldRef<"TransactionItemExtra", 'String'>
+    readonly priceAdjustmentAtTime: FieldRef<"TransactionItemExtra", 'Decimal'>
+    readonly createdAt: FieldRef<"TransactionItemExtra", 'DateTime'>
+    readonly updatedAt: FieldRef<"TransactionItemExtra", 'DateTime'>
+    readonly deletedAt: FieldRef<"TransactionItemExtra", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * TransactionItemExtra findUnique
+   */
+  export type TransactionItemExtraFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TransactionItemExtra
+     */
+    select?: TransactionItemExtraSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TransactionItemExtra
+     */
+    omit?: TransactionItemExtraOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TransactionItemExtraInclude<ExtArgs> | null
+    /**
+     * Filter, which TransactionItemExtra to fetch.
+     */
+    where: TransactionItemExtraWhereUniqueInput
+  }
+
+  /**
+   * TransactionItemExtra findUniqueOrThrow
+   */
+  export type TransactionItemExtraFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TransactionItemExtra
+     */
+    select?: TransactionItemExtraSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TransactionItemExtra
+     */
+    omit?: TransactionItemExtraOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TransactionItemExtraInclude<ExtArgs> | null
+    /**
+     * Filter, which TransactionItemExtra to fetch.
+     */
+    where: TransactionItemExtraWhereUniqueInput
+  }
+
+  /**
+   * TransactionItemExtra findFirst
+   */
+  export type TransactionItemExtraFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TransactionItemExtra
+     */
+    select?: TransactionItemExtraSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TransactionItemExtra
+     */
+    omit?: TransactionItemExtraOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TransactionItemExtraInclude<ExtArgs> | null
+    /**
+     * Filter, which TransactionItemExtra to fetch.
+     */
+    where?: TransactionItemExtraWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of TransactionItemExtras to fetch.
+     */
+    orderBy?: TransactionItemExtraOrderByWithRelationInput | TransactionItemExtraOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for TransactionItemExtras.
+     */
+    cursor?: TransactionItemExtraWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` TransactionItemExtras from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` TransactionItemExtras.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of TransactionItemExtras.
+     */
+    distinct?: TransactionItemExtraScalarFieldEnum | TransactionItemExtraScalarFieldEnum[]
+  }
+
+  /**
+   * TransactionItemExtra findFirstOrThrow
+   */
+  export type TransactionItemExtraFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TransactionItemExtra
+     */
+    select?: TransactionItemExtraSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TransactionItemExtra
+     */
+    omit?: TransactionItemExtraOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TransactionItemExtraInclude<ExtArgs> | null
+    /**
+     * Filter, which TransactionItemExtra to fetch.
+     */
+    where?: TransactionItemExtraWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of TransactionItemExtras to fetch.
+     */
+    orderBy?: TransactionItemExtraOrderByWithRelationInput | TransactionItemExtraOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for TransactionItemExtras.
+     */
+    cursor?: TransactionItemExtraWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` TransactionItemExtras from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` TransactionItemExtras.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of TransactionItemExtras.
+     */
+    distinct?: TransactionItemExtraScalarFieldEnum | TransactionItemExtraScalarFieldEnum[]
+  }
+
+  /**
+   * TransactionItemExtra findMany
+   */
+  export type TransactionItemExtraFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TransactionItemExtra
+     */
+    select?: TransactionItemExtraSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TransactionItemExtra
+     */
+    omit?: TransactionItemExtraOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TransactionItemExtraInclude<ExtArgs> | null
+    /**
+     * Filter, which TransactionItemExtras to fetch.
+     */
+    where?: TransactionItemExtraWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of TransactionItemExtras to fetch.
+     */
+    orderBy?: TransactionItemExtraOrderByWithRelationInput | TransactionItemExtraOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing TransactionItemExtras.
+     */
+    cursor?: TransactionItemExtraWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` TransactionItemExtras from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` TransactionItemExtras.
+     */
+    skip?: number
+    distinct?: TransactionItemExtraScalarFieldEnum | TransactionItemExtraScalarFieldEnum[]
+  }
+
+  /**
+   * TransactionItemExtra create
+   */
+  export type TransactionItemExtraCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TransactionItemExtra
+     */
+    select?: TransactionItemExtraSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TransactionItemExtra
+     */
+    omit?: TransactionItemExtraOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TransactionItemExtraInclude<ExtArgs> | null
+    /**
+     * The data needed to create a TransactionItemExtra.
+     */
+    data: XOR<TransactionItemExtraCreateInput, TransactionItemExtraUncheckedCreateInput>
+  }
+
+  /**
+   * TransactionItemExtra createMany
+   */
+  export type TransactionItemExtraCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many TransactionItemExtras.
+     */
+    data: TransactionItemExtraCreateManyInput | TransactionItemExtraCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * TransactionItemExtra createManyAndReturn
+   */
+  export type TransactionItemExtraCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TransactionItemExtra
+     */
+    select?: TransactionItemExtraSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the TransactionItemExtra
+     */
+    omit?: TransactionItemExtraOmit<ExtArgs> | null
+    /**
+     * The data used to create many TransactionItemExtras.
+     */
+    data: TransactionItemExtraCreateManyInput | TransactionItemExtraCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TransactionItemExtraIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * TransactionItemExtra update
+   */
+  export type TransactionItemExtraUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TransactionItemExtra
+     */
+    select?: TransactionItemExtraSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TransactionItemExtra
+     */
+    omit?: TransactionItemExtraOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TransactionItemExtraInclude<ExtArgs> | null
+    /**
+     * The data needed to update a TransactionItemExtra.
+     */
+    data: XOR<TransactionItemExtraUpdateInput, TransactionItemExtraUncheckedUpdateInput>
+    /**
+     * Choose, which TransactionItemExtra to update.
+     */
+    where: TransactionItemExtraWhereUniqueInput
+  }
+
+  /**
+   * TransactionItemExtra updateMany
+   */
+  export type TransactionItemExtraUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update TransactionItemExtras.
+     */
+    data: XOR<TransactionItemExtraUpdateManyMutationInput, TransactionItemExtraUncheckedUpdateManyInput>
+    /**
+     * Filter which TransactionItemExtras to update
+     */
+    where?: TransactionItemExtraWhereInput
+    /**
+     * Limit how many TransactionItemExtras to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * TransactionItemExtra updateManyAndReturn
+   */
+  export type TransactionItemExtraUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TransactionItemExtra
+     */
+    select?: TransactionItemExtraSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the TransactionItemExtra
+     */
+    omit?: TransactionItemExtraOmit<ExtArgs> | null
+    /**
+     * The data used to update TransactionItemExtras.
+     */
+    data: XOR<TransactionItemExtraUpdateManyMutationInput, TransactionItemExtraUncheckedUpdateManyInput>
+    /**
+     * Filter which TransactionItemExtras to update
+     */
+    where?: TransactionItemExtraWhereInput
+    /**
+     * Limit how many TransactionItemExtras to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TransactionItemExtraIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * TransactionItemExtra upsert
+   */
+  export type TransactionItemExtraUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TransactionItemExtra
+     */
+    select?: TransactionItemExtraSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TransactionItemExtra
+     */
+    omit?: TransactionItemExtraOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TransactionItemExtraInclude<ExtArgs> | null
+    /**
+     * The filter to search for the TransactionItemExtra to update in case it exists.
+     */
+    where: TransactionItemExtraWhereUniqueInput
+    /**
+     * In case the TransactionItemExtra found by the `where` argument doesn't exist, create a new TransactionItemExtra with this data.
+     */
+    create: XOR<TransactionItemExtraCreateInput, TransactionItemExtraUncheckedCreateInput>
+    /**
+     * In case the TransactionItemExtra was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<TransactionItemExtraUpdateInput, TransactionItemExtraUncheckedUpdateInput>
+  }
+
+  /**
+   * TransactionItemExtra delete
+   */
+  export type TransactionItemExtraDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TransactionItemExtra
+     */
+    select?: TransactionItemExtraSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TransactionItemExtra
+     */
+    omit?: TransactionItemExtraOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TransactionItemExtraInclude<ExtArgs> | null
+    /**
+     * Filter which TransactionItemExtra to delete.
+     */
+    where: TransactionItemExtraWhereUniqueInput
+  }
+
+  /**
+   * TransactionItemExtra deleteMany
+   */
+  export type TransactionItemExtraDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which TransactionItemExtras to delete
+     */
+    where?: TransactionItemExtraWhereInput
+    /**
+     * Limit how many TransactionItemExtras to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * TransactionItemExtra without action
+   */
+  export type TransactionItemExtraDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TransactionItemExtra
+     */
+    select?: TransactionItemExtraSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TransactionItemExtra
+     */
+    omit?: TransactionItemExtraOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TransactionItemExtraInclude<ExtArgs> | null
   }
 
 
@@ -17435,6 +22499,42 @@ export namespace Prisma {
   export type ProductScalarFieldEnum = (typeof ProductScalarFieldEnum)[keyof typeof ProductScalarFieldEnum]
 
 
+  export const ProductExtraGroupScalarFieldEnum: {
+    id: 'id',
+    name: 'name',
+    companyId: 'companyId',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt',
+    deletedAt: 'deletedAt'
+  };
+
+  export type ProductExtraGroupScalarFieldEnum = (typeof ProductExtraGroupScalarFieldEnum)[keyof typeof ProductExtraGroupScalarFieldEnum]
+
+
+  export const ProductExtraOptionScalarFieldEnum: {
+    id: 'id',
+    name: 'name',
+    priceAdjustment: 'priceAdjustment',
+    extraGroupId: 'extraGroupId',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt',
+    deletedAt: 'deletedAt'
+  };
+
+  export type ProductExtraOptionScalarFieldEnum = (typeof ProductExtraOptionScalarFieldEnum)[keyof typeof ProductExtraOptionScalarFieldEnum]
+
+
+  export const ProductOnExtraGroupScalarFieldEnum: {
+    productId: 'productId',
+    extraGroupId: 'extraGroupId',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt',
+    deletedAt: 'deletedAt'
+  };
+
+  export type ProductOnExtraGroupScalarFieldEnum = (typeof ProductOnExtraGroupScalarFieldEnum)[keyof typeof ProductOnExtraGroupScalarFieldEnum]
+
+
   export const ProductCategoryScalarFieldEnum: {
     id: 'id',
     name: 'name',
@@ -17497,6 +22597,7 @@ export namespace Prisma {
     userId: 'userId',
     companyId: 'companyId',
     tableId: 'tableId',
+    type: 'type',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt',
     deletedAt: 'deletedAt'
@@ -17517,6 +22618,19 @@ export namespace Prisma {
   };
 
   export type TransactionItemScalarFieldEnum = (typeof TransactionItemScalarFieldEnum)[keyof typeof TransactionItemScalarFieldEnum]
+
+
+  export const TransactionItemExtraScalarFieldEnum: {
+    id: 'id',
+    transactionItemId: 'transactionItemId',
+    productExtraOptionId: 'productExtraOptionId',
+    priceAdjustmentAtTime: 'priceAdjustmentAtTime',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt',
+    deletedAt: 'deletedAt'
+  };
+
+  export type TransactionItemExtraScalarFieldEnum = (typeof TransactionItemExtraScalarFieldEnum)[keyof typeof TransactionItemExtraScalarFieldEnum]
 
 
   export const SortOrder: {
@@ -17685,6 +22799,20 @@ export namespace Prisma {
 
 
   /**
+   * Reference to a field of type 'TransactionType'
+   */
+  export type EnumTransactionTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TransactionType'>
+    
+
+
+  /**
+   * Reference to a field of type 'TransactionType[]'
+   */
+  export type ListEnumTransactionTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TransactionType[]'>
+    
+
+
+  /**
    * Reference to a field of type 'OrderStatus'
    */
   export type EnumOrderStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'OrderStatus'>
@@ -17767,7 +22895,7 @@ export namespace Prisma {
     kitchens?: KitchenListRelationFilter
     RawMaterials?: RawMaterialListRelationFilter
     ProductCategorys?: ProductCategoryListRelationFilter
-  }, "id">
+  }, "id" | "id">
 
   export type CompanyOrderByWithAggregationInput = {
     id?: SortOrder
@@ -17836,7 +22964,7 @@ export namespace Prisma {
     CompanyUsers?: CompanyUserListRelationFilter
     refreshTokens?: RefreshTokenListRelationFilter
     Transactions?: TransactionListRelationFilter
-  }, "id" | "email">
+  }, "id" | "id" | "email">
 
   export type UserOrderByWithAggregationInput = {
     id?: SortOrder
@@ -17901,7 +23029,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFilter<"RefreshToken"> | Date | string
     deletedAt?: DateTimeNullableFilter<"RefreshToken"> | Date | string | null
     user?: XOR<UserScalarRelationFilter, UserWhereInput>
-  }, "id" | "token">
+  }, "id" | "id" | "token">
 
   export type RefreshTokenOrderByWithAggregationInput = {
     id?: SortOrder
@@ -17970,7 +23098,7 @@ export namespace Prisma {
     deletedAt?: DateTimeNullableFilter<"CompanyUser"> | Date | string | null
     user?: XOR<UserScalarRelationFilter, UserWhereInput>
     company?: XOR<CompanyScalarRelationFilter, CompanyWhereInput>
-  }, "id" | "userId_companyId">
+  }, "id" | "id" | "userId_companyId">
 
   export type CompanyUserOrderByWithAggregationInput = {
     id?: SortOrder
@@ -18027,19 +23155,19 @@ export namespace Prisma {
 
   export type TableWhereUniqueInput = Prisma.AtLeast<{
     id?: string
-    token?: string
     companyId_number?: TableCompanyIdNumberCompoundUniqueInput
     AND?: TableWhereInput | TableWhereInput[]
     OR?: TableWhereInput[]
     NOT?: TableWhereInput | TableWhereInput[]
     number?: StringFilter<"Table"> | string
+    token?: StringNullableFilter<"Table"> | string | null
     companyId?: StringFilter<"Table"> | string
     createdAt?: DateTimeFilter<"Table"> | Date | string
     updatedAt?: DateTimeFilter<"Table"> | Date | string
     deletedAt?: DateTimeNullableFilter<"Table"> | Date | string | null
     company?: XOR<CompanyScalarRelationFilter, CompanyWhereInput>
     transactions?: TransactionListRelationFilter
-  }, "id" | "token" | "companyId_number">
+  }, "id" | "id" | "companyId_number">
 
   export type TableOrderByWithAggregationInput = {
     id?: SortOrder
@@ -18104,7 +23232,7 @@ export namespace Prisma {
     deletedAt?: DateTimeNullableFilter<"Kitchen"> | Date | string | null
     company?: XOR<CompanyScalarRelationFilter, CompanyWhereInput>
     products?: ProductKitchenListRelationFilter
-  }, "id" | "name">
+  }, "id" | "id" | "name">
 
   export type KitchenOrderByWithAggregationInput = {
     id?: SortOrder
@@ -18149,8 +23277,10 @@ export namespace Prisma {
     company?: XOR<CompanyScalarRelationFilter, CompanyWhereInput>
     transactionItems?: TransactionItemListRelationFilter
     kitchens?: ProductKitchenListRelationFilter
+    productExtraGroups?: ProductOnExtraGroupListRelationFilter
     recipes?: RecipeListRelationFilter
     category?: XOR<ProductCategoryNullableScalarRelationFilter, ProductCategoryWhereInput> | null
+    ProductExtraGroup?: ProductExtraGroupListRelationFilter
   }
 
   export type ProductOrderByWithRelationInput = {
@@ -18169,8 +23299,10 @@ export namespace Prisma {
     company?: CompanyOrderByWithRelationInput
     transactionItems?: TransactionItemOrderByRelationAggregateInput
     kitchens?: ProductKitchenOrderByRelationAggregateInput
+    productExtraGroups?: ProductOnExtraGroupOrderByRelationAggregateInput
     recipes?: RecipeOrderByRelationAggregateInput
     category?: ProductCategoryOrderByWithRelationInput
+    ProductExtraGroup?: ProductExtraGroupOrderByRelationAggregateInput
   }
 
   export type ProductWhereUniqueInput = Prisma.AtLeast<{
@@ -18192,9 +23324,11 @@ export namespace Prisma {
     company?: XOR<CompanyScalarRelationFilter, CompanyWhereInput>
     transactionItems?: TransactionItemListRelationFilter
     kitchens?: ProductKitchenListRelationFilter
+    productExtraGroups?: ProductOnExtraGroupListRelationFilter
     recipes?: RecipeListRelationFilter
     category?: XOR<ProductCategoryNullableScalarRelationFilter, ProductCategoryWhereInput> | null
-  }, "id">
+    ProductExtraGroup?: ProductExtraGroupListRelationFilter
+  }, "id" | "id">
 
   export type ProductOrderByWithAggregationInput = {
     id?: SortOrder
@@ -18234,6 +23368,203 @@ export namespace Prisma {
     deletedAt?: DateTimeNullableWithAggregatesFilter<"Product"> | Date | string | null
   }
 
+  export type ProductExtraGroupWhereInput = {
+    AND?: ProductExtraGroupWhereInput | ProductExtraGroupWhereInput[]
+    OR?: ProductExtraGroupWhereInput[]
+    NOT?: ProductExtraGroupWhereInput | ProductExtraGroupWhereInput[]
+    id?: StringFilter<"ProductExtraGroup"> | string
+    name?: StringFilter<"ProductExtraGroup"> | string
+    companyId?: StringFilter<"ProductExtraGroup"> | string
+    createdAt?: DateTimeFilter<"ProductExtraGroup"> | Date | string
+    updatedAt?: DateTimeFilter<"ProductExtraGroup"> | Date | string
+    deletedAt?: DateTimeNullableFilter<"ProductExtraGroup"> | Date | string | null
+    product?: XOR<ProductScalarRelationFilter, ProductWhereInput>
+    options?: ProductExtraOptionListRelationFilter
+    productExtraGroups?: ProductOnExtraGroupListRelationFilter
+  }
+
+  export type ProductExtraGroupOrderByWithRelationInput = {
+    id?: SortOrder
+    name?: SortOrder
+    companyId?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    deletedAt?: SortOrderInput | SortOrder
+    product?: ProductOrderByWithRelationInput
+    options?: ProductExtraOptionOrderByRelationAggregateInput
+    productExtraGroups?: ProductOnExtraGroupOrderByRelationAggregateInput
+  }
+
+  export type ProductExtraGroupWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    companyId_name?: ProductExtraGroupCompanyIdNameCompoundUniqueInput
+    AND?: ProductExtraGroupWhereInput | ProductExtraGroupWhereInput[]
+    OR?: ProductExtraGroupWhereInput[]
+    NOT?: ProductExtraGroupWhereInput | ProductExtraGroupWhereInput[]
+    name?: StringFilter<"ProductExtraGroup"> | string
+    companyId?: StringFilter<"ProductExtraGroup"> | string
+    createdAt?: DateTimeFilter<"ProductExtraGroup"> | Date | string
+    updatedAt?: DateTimeFilter<"ProductExtraGroup"> | Date | string
+    deletedAt?: DateTimeNullableFilter<"ProductExtraGroup"> | Date | string | null
+    product?: XOR<ProductScalarRelationFilter, ProductWhereInput>
+    options?: ProductExtraOptionListRelationFilter
+    productExtraGroups?: ProductOnExtraGroupListRelationFilter
+  }, "id" | "id" | "companyId_name">
+
+  export type ProductExtraGroupOrderByWithAggregationInput = {
+    id?: SortOrder
+    name?: SortOrder
+    companyId?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    deletedAt?: SortOrderInput | SortOrder
+    _count?: ProductExtraGroupCountOrderByAggregateInput
+    _max?: ProductExtraGroupMaxOrderByAggregateInput
+    _min?: ProductExtraGroupMinOrderByAggregateInput
+  }
+
+  export type ProductExtraGroupScalarWhereWithAggregatesInput = {
+    AND?: ProductExtraGroupScalarWhereWithAggregatesInput | ProductExtraGroupScalarWhereWithAggregatesInput[]
+    OR?: ProductExtraGroupScalarWhereWithAggregatesInput[]
+    NOT?: ProductExtraGroupScalarWhereWithAggregatesInput | ProductExtraGroupScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"ProductExtraGroup"> | string
+    name?: StringWithAggregatesFilter<"ProductExtraGroup"> | string
+    companyId?: StringWithAggregatesFilter<"ProductExtraGroup"> | string
+    createdAt?: DateTimeWithAggregatesFilter<"ProductExtraGroup"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"ProductExtraGroup"> | Date | string
+    deletedAt?: DateTimeNullableWithAggregatesFilter<"ProductExtraGroup"> | Date | string | null
+  }
+
+  export type ProductExtraOptionWhereInput = {
+    AND?: ProductExtraOptionWhereInput | ProductExtraOptionWhereInput[]
+    OR?: ProductExtraOptionWhereInput[]
+    NOT?: ProductExtraOptionWhereInput | ProductExtraOptionWhereInput[]
+    id?: StringFilter<"ProductExtraOption"> | string
+    name?: StringFilter<"ProductExtraOption"> | string
+    priceAdjustment?: DecimalFilter<"ProductExtraOption"> | Decimal | DecimalJsLike | number | string
+    extraGroupId?: StringFilter<"ProductExtraOption"> | string
+    createdAt?: DateTimeFilter<"ProductExtraOption"> | Date | string
+    updatedAt?: DateTimeFilter<"ProductExtraOption"> | Date | string
+    deletedAt?: DateTimeNullableFilter<"ProductExtraOption"> | Date | string | null
+    extraGroup?: XOR<ProductExtraGroupScalarRelationFilter, ProductExtraGroupWhereInput>
+    transactionItemExtras?: TransactionItemExtraListRelationFilter
+  }
+
+  export type ProductExtraOptionOrderByWithRelationInput = {
+    id?: SortOrder
+    name?: SortOrder
+    priceAdjustment?: SortOrder
+    extraGroupId?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    deletedAt?: SortOrderInput | SortOrder
+    extraGroup?: ProductExtraGroupOrderByWithRelationInput
+    transactionItemExtras?: TransactionItemExtraOrderByRelationAggregateInput
+  }
+
+  export type ProductExtraOptionWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    extraGroupId_name?: ProductExtraOptionExtraGroupIdNameCompoundUniqueInput
+    AND?: ProductExtraOptionWhereInput | ProductExtraOptionWhereInput[]
+    OR?: ProductExtraOptionWhereInput[]
+    NOT?: ProductExtraOptionWhereInput | ProductExtraOptionWhereInput[]
+    name?: StringFilter<"ProductExtraOption"> | string
+    priceAdjustment?: DecimalFilter<"ProductExtraOption"> | Decimal | DecimalJsLike | number | string
+    extraGroupId?: StringFilter<"ProductExtraOption"> | string
+    createdAt?: DateTimeFilter<"ProductExtraOption"> | Date | string
+    updatedAt?: DateTimeFilter<"ProductExtraOption"> | Date | string
+    deletedAt?: DateTimeNullableFilter<"ProductExtraOption"> | Date | string | null
+    extraGroup?: XOR<ProductExtraGroupScalarRelationFilter, ProductExtraGroupWhereInput>
+    transactionItemExtras?: TransactionItemExtraListRelationFilter
+  }, "id" | "id" | "extraGroupId_name">
+
+  export type ProductExtraOptionOrderByWithAggregationInput = {
+    id?: SortOrder
+    name?: SortOrder
+    priceAdjustment?: SortOrder
+    extraGroupId?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    deletedAt?: SortOrderInput | SortOrder
+    _count?: ProductExtraOptionCountOrderByAggregateInput
+    _avg?: ProductExtraOptionAvgOrderByAggregateInput
+    _max?: ProductExtraOptionMaxOrderByAggregateInput
+    _min?: ProductExtraOptionMinOrderByAggregateInput
+    _sum?: ProductExtraOptionSumOrderByAggregateInput
+  }
+
+  export type ProductExtraOptionScalarWhereWithAggregatesInput = {
+    AND?: ProductExtraOptionScalarWhereWithAggregatesInput | ProductExtraOptionScalarWhereWithAggregatesInput[]
+    OR?: ProductExtraOptionScalarWhereWithAggregatesInput[]
+    NOT?: ProductExtraOptionScalarWhereWithAggregatesInput | ProductExtraOptionScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"ProductExtraOption"> | string
+    name?: StringWithAggregatesFilter<"ProductExtraOption"> | string
+    priceAdjustment?: DecimalWithAggregatesFilter<"ProductExtraOption"> | Decimal | DecimalJsLike | number | string
+    extraGroupId?: StringWithAggregatesFilter<"ProductExtraOption"> | string
+    createdAt?: DateTimeWithAggregatesFilter<"ProductExtraOption"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"ProductExtraOption"> | Date | string
+    deletedAt?: DateTimeNullableWithAggregatesFilter<"ProductExtraOption"> | Date | string | null
+  }
+
+  export type ProductOnExtraGroupWhereInput = {
+    AND?: ProductOnExtraGroupWhereInput | ProductOnExtraGroupWhereInput[]
+    OR?: ProductOnExtraGroupWhereInput[]
+    NOT?: ProductOnExtraGroupWhereInput | ProductOnExtraGroupWhereInput[]
+    productId?: StringFilter<"ProductOnExtraGroup"> | string
+    extraGroupId?: StringFilter<"ProductOnExtraGroup"> | string
+    createdAt?: DateTimeFilter<"ProductOnExtraGroup"> | Date | string
+    updatedAt?: DateTimeFilter<"ProductOnExtraGroup"> | Date | string
+    deletedAt?: DateTimeNullableFilter<"ProductOnExtraGroup"> | Date | string | null
+    product?: XOR<ProductScalarRelationFilter, ProductWhereInput>
+    extraGroup?: XOR<ProductExtraGroupScalarRelationFilter, ProductExtraGroupWhereInput>
+  }
+
+  export type ProductOnExtraGroupOrderByWithRelationInput = {
+    productId?: SortOrder
+    extraGroupId?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    deletedAt?: SortOrderInput | SortOrder
+    product?: ProductOrderByWithRelationInput
+    extraGroup?: ProductExtraGroupOrderByWithRelationInput
+  }
+
+  export type ProductOnExtraGroupWhereUniqueInput = Prisma.AtLeast<{
+    productId_extraGroupId?: ProductOnExtraGroupProductIdExtraGroupIdCompoundUniqueInput
+    AND?: ProductOnExtraGroupWhereInput | ProductOnExtraGroupWhereInput[]
+    OR?: ProductOnExtraGroupWhereInput[]
+    NOT?: ProductOnExtraGroupWhereInput | ProductOnExtraGroupWhereInput[]
+    productId?: StringFilter<"ProductOnExtraGroup"> | string
+    extraGroupId?: StringFilter<"ProductOnExtraGroup"> | string
+    createdAt?: DateTimeFilter<"ProductOnExtraGroup"> | Date | string
+    updatedAt?: DateTimeFilter<"ProductOnExtraGroup"> | Date | string
+    deletedAt?: DateTimeNullableFilter<"ProductOnExtraGroup"> | Date | string | null
+    product?: XOR<ProductScalarRelationFilter, ProductWhereInput>
+    extraGroup?: XOR<ProductExtraGroupScalarRelationFilter, ProductExtraGroupWhereInput>
+  }, "productId_extraGroupId">
+
+  export type ProductOnExtraGroupOrderByWithAggregationInput = {
+    productId?: SortOrder
+    extraGroupId?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    deletedAt?: SortOrderInput | SortOrder
+    _count?: ProductOnExtraGroupCountOrderByAggregateInput
+    _max?: ProductOnExtraGroupMaxOrderByAggregateInput
+    _min?: ProductOnExtraGroupMinOrderByAggregateInput
+  }
+
+  export type ProductOnExtraGroupScalarWhereWithAggregatesInput = {
+    AND?: ProductOnExtraGroupScalarWhereWithAggregatesInput | ProductOnExtraGroupScalarWhereWithAggregatesInput[]
+    OR?: ProductOnExtraGroupScalarWhereWithAggregatesInput[]
+    NOT?: ProductOnExtraGroupScalarWhereWithAggregatesInput | ProductOnExtraGroupScalarWhereWithAggregatesInput[]
+    productId?: StringWithAggregatesFilter<"ProductOnExtraGroup"> | string
+    extraGroupId?: StringWithAggregatesFilter<"ProductOnExtraGroup"> | string
+    createdAt?: DateTimeWithAggregatesFilter<"ProductOnExtraGroup"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"ProductOnExtraGroup"> | Date | string
+    deletedAt?: DateTimeNullableWithAggregatesFilter<"ProductOnExtraGroup"> | Date | string | null
+  }
+
   export type ProductCategoryWhereInput = {
     AND?: ProductCategoryWhereInput | ProductCategoryWhereInput[]
     OR?: ProductCategoryWhereInput[]
@@ -18271,7 +23602,7 @@ export namespace Prisma {
     deletedAt?: DateTimeNullableFilter<"ProductCategory"> | Date | string | null
     company?: XOR<CompanyScalarRelationFilter, CompanyWhereInput>
     products?: ProductListRelationFilter
-  }, "id">
+  }, "id" | "id">
 
   export type ProductCategoryOrderByWithAggregationInput = {
     id?: SortOrder
@@ -18340,7 +23671,7 @@ export namespace Prisma {
     deletedAt?: DateTimeNullableFilter<"RawMaterial"> | Date | string | null
     company?: XOR<CompanyScalarRelationFilter, CompanyWhereInput>
     recipes?: RecipeListRelationFilter
-  }, "id">
+  }, "id" | "id">
 
   export type RawMaterialOrderByWithAggregationInput = {
     id?: SortOrder
@@ -18413,7 +23744,7 @@ export namespace Prisma {
     deletedAt?: DateTimeNullableFilter<"Recipe"> | Date | string | null
     product?: XOR<ProductScalarRelationFilter, ProductWhereInput>
     rawMaterial?: XOR<RawMaterialScalarRelationFilter, RawMaterialWhereInput>
-  }, "id" | "productId_rawMaterialId">
+  }, "id" | "id" | "productId_rawMaterialId">
 
   export type RecipeOrderByWithAggregationInput = {
     id?: SortOrder
@@ -18481,7 +23812,7 @@ export namespace Prisma {
     deletedAt?: DateTimeNullableFilter<"ProductKitchen"> | Date | string | null
     product?: XOR<ProductScalarRelationFilter, ProductWhereInput>
     kitchen?: XOR<KitchenScalarRelationFilter, KitchenWhereInput>
-  }, "id" | "productId_kitchenId">
+  }, "id" | "id" | "productId_kitchenId">
 
   export type ProductKitchenOrderByWithAggregationInput = {
     id?: SortOrder
@@ -18521,6 +23852,7 @@ export namespace Prisma {
     userId?: StringNullableFilter<"Transaction"> | string | null
     companyId?: StringFilter<"Transaction"> | string
     tableId?: StringNullableFilter<"Transaction"> | string | null
+    type?: EnumTransactionTypeFilter<"Transaction"> | $Enums.TransactionType
     createdAt?: DateTimeFilter<"Transaction"> | Date | string
     updatedAt?: DateTimeFilter<"Transaction"> | Date | string
     deletedAt?: DateTimeNullableFilter<"Transaction"> | Date | string | null
@@ -18541,6 +23873,7 @@ export namespace Prisma {
     userId?: SortOrderInput | SortOrder
     companyId?: SortOrder
     tableId?: SortOrderInput | SortOrder
+    type?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     deletedAt?: SortOrderInput | SortOrder
@@ -18564,6 +23897,7 @@ export namespace Prisma {
     userId?: StringNullableFilter<"Transaction"> | string | null
     companyId?: StringFilter<"Transaction"> | string
     tableId?: StringNullableFilter<"Transaction"> | string | null
+    type?: EnumTransactionTypeFilter<"Transaction"> | $Enums.TransactionType
     createdAt?: DateTimeFilter<"Transaction"> | Date | string
     updatedAt?: DateTimeFilter<"Transaction"> | Date | string
     deletedAt?: DateTimeNullableFilter<"Transaction"> | Date | string | null
@@ -18571,7 +23905,7 @@ export namespace Prisma {
     items?: TransactionItemListRelationFilter
     company?: XOR<CompanyScalarRelationFilter, CompanyWhereInput>
     table?: XOR<TableNullableScalarRelationFilter, TableWhereInput> | null
-  }, "id" | "midtransOrderId">
+  }, "id" | "id" | "midtransOrderId">
 
   export type TransactionOrderByWithAggregationInput = {
     id?: SortOrder
@@ -18584,6 +23918,7 @@ export namespace Prisma {
     userId?: SortOrderInput | SortOrder
     companyId?: SortOrder
     tableId?: SortOrderInput | SortOrder
+    type?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     deletedAt?: SortOrderInput | SortOrder
@@ -18608,6 +23943,7 @@ export namespace Prisma {
     userId?: StringNullableWithAggregatesFilter<"Transaction"> | string | null
     companyId?: StringWithAggregatesFilter<"Transaction"> | string
     tableId?: StringNullableWithAggregatesFilter<"Transaction"> | string | null
+    type?: EnumTransactionTypeWithAggregatesFilter<"Transaction"> | $Enums.TransactionType
     createdAt?: DateTimeWithAggregatesFilter<"Transaction"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"Transaction"> | Date | string
     deletedAt?: DateTimeNullableWithAggregatesFilter<"Transaction"> | Date | string | null
@@ -18627,6 +23963,7 @@ export namespace Prisma {
     deletedAt?: DateTimeNullableFilter<"TransactionItem"> | Date | string | null
     transaction?: XOR<TransactionScalarRelationFilter, TransactionWhereInput>
     product?: XOR<ProductScalarRelationFilter, ProductWhereInput>
+    selectedExtras?: TransactionItemExtraListRelationFilter
   }
 
   export type TransactionItemOrderByWithRelationInput = {
@@ -18640,6 +23977,7 @@ export namespace Prisma {
     deletedAt?: SortOrderInput | SortOrder
     transaction?: TransactionOrderByWithRelationInput
     product?: ProductOrderByWithRelationInput
+    selectedExtras?: TransactionItemExtraOrderByRelationAggregateInput
   }
 
   export type TransactionItemWhereUniqueInput = Prisma.AtLeast<{
@@ -18656,7 +23994,8 @@ export namespace Prisma {
     deletedAt?: DateTimeNullableFilter<"TransactionItem"> | Date | string | null
     transaction?: XOR<TransactionScalarRelationFilter, TransactionWhereInput>
     product?: XOR<ProductScalarRelationFilter, ProductWhereInput>
-  }, "id">
+    selectedExtras?: TransactionItemExtraListRelationFilter
+  }, "id" | "id">
 
   export type TransactionItemOrderByWithAggregationInput = {
     id?: SortOrder
@@ -18686,6 +24025,77 @@ export namespace Prisma {
     createdAt?: DateTimeWithAggregatesFilter<"TransactionItem"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"TransactionItem"> | Date | string
     deletedAt?: DateTimeNullableWithAggregatesFilter<"TransactionItem"> | Date | string | null
+  }
+
+  export type TransactionItemExtraWhereInput = {
+    AND?: TransactionItemExtraWhereInput | TransactionItemExtraWhereInput[]
+    OR?: TransactionItemExtraWhereInput[]
+    NOT?: TransactionItemExtraWhereInput | TransactionItemExtraWhereInput[]
+    id?: StringFilter<"TransactionItemExtra"> | string
+    transactionItemId?: StringFilter<"TransactionItemExtra"> | string
+    productExtraOptionId?: StringFilter<"TransactionItemExtra"> | string
+    priceAdjustmentAtTime?: DecimalFilter<"TransactionItemExtra"> | Decimal | DecimalJsLike | number | string
+    createdAt?: DateTimeFilter<"TransactionItemExtra"> | Date | string
+    updatedAt?: DateTimeFilter<"TransactionItemExtra"> | Date | string
+    deletedAt?: DateTimeNullableFilter<"TransactionItemExtra"> | Date | string | null
+    transactionItem?: XOR<TransactionItemScalarRelationFilter, TransactionItemWhereInput>
+    productExtraOption?: XOR<ProductExtraOptionScalarRelationFilter, ProductExtraOptionWhereInput>
+  }
+
+  export type TransactionItemExtraOrderByWithRelationInput = {
+    id?: SortOrder
+    transactionItemId?: SortOrder
+    productExtraOptionId?: SortOrder
+    priceAdjustmentAtTime?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    deletedAt?: SortOrderInput | SortOrder
+    transactionItem?: TransactionItemOrderByWithRelationInput
+    productExtraOption?: ProductExtraOptionOrderByWithRelationInput
+  }
+
+  export type TransactionItemExtraWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    transactionItemId_productExtraOptionId?: TransactionItemExtraTransactionItemIdProductExtraOptionIdCompoundUniqueInput
+    AND?: TransactionItemExtraWhereInput | TransactionItemExtraWhereInput[]
+    OR?: TransactionItemExtraWhereInput[]
+    NOT?: TransactionItemExtraWhereInput | TransactionItemExtraWhereInput[]
+    transactionItemId?: StringFilter<"TransactionItemExtra"> | string
+    productExtraOptionId?: StringFilter<"TransactionItemExtra"> | string
+    priceAdjustmentAtTime?: DecimalFilter<"TransactionItemExtra"> | Decimal | DecimalJsLike | number | string
+    createdAt?: DateTimeFilter<"TransactionItemExtra"> | Date | string
+    updatedAt?: DateTimeFilter<"TransactionItemExtra"> | Date | string
+    deletedAt?: DateTimeNullableFilter<"TransactionItemExtra"> | Date | string | null
+    transactionItem?: XOR<TransactionItemScalarRelationFilter, TransactionItemWhereInput>
+    productExtraOption?: XOR<ProductExtraOptionScalarRelationFilter, ProductExtraOptionWhereInput>
+  }, "id" | "id" | "transactionItemId_productExtraOptionId">
+
+  export type TransactionItemExtraOrderByWithAggregationInput = {
+    id?: SortOrder
+    transactionItemId?: SortOrder
+    productExtraOptionId?: SortOrder
+    priceAdjustmentAtTime?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    deletedAt?: SortOrderInput | SortOrder
+    _count?: TransactionItemExtraCountOrderByAggregateInput
+    _avg?: TransactionItemExtraAvgOrderByAggregateInput
+    _max?: TransactionItemExtraMaxOrderByAggregateInput
+    _min?: TransactionItemExtraMinOrderByAggregateInput
+    _sum?: TransactionItemExtraSumOrderByAggregateInput
+  }
+
+  export type TransactionItemExtraScalarWhereWithAggregatesInput = {
+    AND?: TransactionItemExtraScalarWhereWithAggregatesInput | TransactionItemExtraScalarWhereWithAggregatesInput[]
+    OR?: TransactionItemExtraScalarWhereWithAggregatesInput[]
+    NOT?: TransactionItemExtraScalarWhereWithAggregatesInput | TransactionItemExtraScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"TransactionItemExtra"> | string
+    transactionItemId?: StringWithAggregatesFilter<"TransactionItemExtra"> | string
+    productExtraOptionId?: StringWithAggregatesFilter<"TransactionItemExtra"> | string
+    priceAdjustmentAtTime?: DecimalWithAggregatesFilter<"TransactionItemExtra"> | Decimal | DecimalJsLike | number | string
+    createdAt?: DateTimeWithAggregatesFilter<"TransactionItemExtra"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"TransactionItemExtra"> | Date | string
+    deletedAt?: DateTimeNullableWithAggregatesFilter<"TransactionItemExtra"> | Date | string | null
   }
 
   export type CompanyCreateInput = {
@@ -19151,8 +24561,10 @@ export namespace Prisma {
     company: CompanyCreateNestedOneWithoutProductsInput
     transactionItems?: TransactionItemCreateNestedManyWithoutProductInput
     kitchens?: ProductKitchenCreateNestedManyWithoutProductInput
+    productExtraGroups?: ProductOnExtraGroupCreateNestedManyWithoutProductInput
     recipes?: RecipeCreateNestedManyWithoutProductInput
     category?: ProductCategoryCreateNestedOneWithoutProductsInput
+    ProductExtraGroup?: ProductExtraGroupCreateNestedManyWithoutProductInput
   }
 
   export type ProductUncheckedCreateInput = {
@@ -19170,7 +24582,9 @@ export namespace Prisma {
     deletedAt?: Date | string | null
     transactionItems?: TransactionItemUncheckedCreateNestedManyWithoutProductInput
     kitchens?: ProductKitchenUncheckedCreateNestedManyWithoutProductInput
+    productExtraGroups?: ProductOnExtraGroupUncheckedCreateNestedManyWithoutProductInput
     recipes?: RecipeUncheckedCreateNestedManyWithoutProductInput
+    ProductExtraGroup?: ProductExtraGroupUncheckedCreateNestedManyWithoutProductInput
   }
 
   export type ProductUpdateInput = {
@@ -19187,8 +24601,10 @@ export namespace Prisma {
     company?: CompanyUpdateOneRequiredWithoutProductsNestedInput
     transactionItems?: TransactionItemUpdateManyWithoutProductNestedInput
     kitchens?: ProductKitchenUpdateManyWithoutProductNestedInput
+    productExtraGroups?: ProductOnExtraGroupUpdateManyWithoutProductNestedInput
     recipes?: RecipeUpdateManyWithoutProductNestedInput
     category?: ProductCategoryUpdateOneWithoutProductsNestedInput
+    ProductExtraGroup?: ProductExtraGroupUpdateManyWithoutProductNestedInput
   }
 
   export type ProductUncheckedUpdateInput = {
@@ -19206,7 +24622,9 @@ export namespace Prisma {
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     transactionItems?: TransactionItemUncheckedUpdateManyWithoutProductNestedInput
     kitchens?: ProductKitchenUncheckedUpdateManyWithoutProductNestedInput
+    productExtraGroups?: ProductOnExtraGroupUncheckedUpdateManyWithoutProductNestedInput
     recipes?: RecipeUncheckedUpdateManyWithoutProductNestedInput
+    ProductExtraGroup?: ProductExtraGroupUncheckedUpdateManyWithoutProductNestedInput
   }
 
   export type ProductCreateManyInput = {
@@ -19247,6 +24665,203 @@ export namespace Prisma {
     stock?: NullableIntFieldUpdateOperationsInput | number | null
     categoryId?: StringFieldUpdateOperationsInput | string
     companyId?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type ProductExtraGroupCreateInput = {
+    id?: string
+    name: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    deletedAt?: Date | string | null
+    product: ProductCreateNestedOneWithoutProductExtraGroupInput
+    options?: ProductExtraOptionCreateNestedManyWithoutExtraGroupInput
+    productExtraGroups?: ProductOnExtraGroupCreateNestedManyWithoutExtraGroupInput
+  }
+
+  export type ProductExtraGroupUncheckedCreateInput = {
+    id?: string
+    name: string
+    companyId: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    deletedAt?: Date | string | null
+    options?: ProductExtraOptionUncheckedCreateNestedManyWithoutExtraGroupInput
+    productExtraGroups?: ProductOnExtraGroupUncheckedCreateNestedManyWithoutExtraGroupInput
+  }
+
+  export type ProductExtraGroupUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    product?: ProductUpdateOneRequiredWithoutProductExtraGroupNestedInput
+    options?: ProductExtraOptionUpdateManyWithoutExtraGroupNestedInput
+    productExtraGroups?: ProductOnExtraGroupUpdateManyWithoutExtraGroupNestedInput
+  }
+
+  export type ProductExtraGroupUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    companyId?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    options?: ProductExtraOptionUncheckedUpdateManyWithoutExtraGroupNestedInput
+    productExtraGroups?: ProductOnExtraGroupUncheckedUpdateManyWithoutExtraGroupNestedInput
+  }
+
+  export type ProductExtraGroupCreateManyInput = {
+    id?: string
+    name: string
+    companyId: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    deletedAt?: Date | string | null
+  }
+
+  export type ProductExtraGroupUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type ProductExtraGroupUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    companyId?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type ProductExtraOptionCreateInput = {
+    id?: string
+    name: string
+    priceAdjustment: Decimal | DecimalJsLike | number | string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    deletedAt?: Date | string | null
+    extraGroup: ProductExtraGroupCreateNestedOneWithoutOptionsInput
+    transactionItemExtras?: TransactionItemExtraCreateNestedManyWithoutProductExtraOptionInput
+  }
+
+  export type ProductExtraOptionUncheckedCreateInput = {
+    id?: string
+    name: string
+    priceAdjustment: Decimal | DecimalJsLike | number | string
+    extraGroupId: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    deletedAt?: Date | string | null
+    transactionItemExtras?: TransactionItemExtraUncheckedCreateNestedManyWithoutProductExtraOptionInput
+  }
+
+  export type ProductExtraOptionUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    priceAdjustment?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    extraGroup?: ProductExtraGroupUpdateOneRequiredWithoutOptionsNestedInput
+    transactionItemExtras?: TransactionItemExtraUpdateManyWithoutProductExtraOptionNestedInput
+  }
+
+  export type ProductExtraOptionUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    priceAdjustment?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    extraGroupId?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    transactionItemExtras?: TransactionItemExtraUncheckedUpdateManyWithoutProductExtraOptionNestedInput
+  }
+
+  export type ProductExtraOptionCreateManyInput = {
+    id?: string
+    name: string
+    priceAdjustment: Decimal | DecimalJsLike | number | string
+    extraGroupId: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    deletedAt?: Date | string | null
+  }
+
+  export type ProductExtraOptionUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    priceAdjustment?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type ProductExtraOptionUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    priceAdjustment?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    extraGroupId?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type ProductOnExtraGroupCreateInput = {
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    deletedAt?: Date | string | null
+    product: ProductCreateNestedOneWithoutProductExtraGroupsInput
+    extraGroup: ProductExtraGroupCreateNestedOneWithoutProductExtraGroupsInput
+  }
+
+  export type ProductOnExtraGroupUncheckedCreateInput = {
+    productId: string
+    extraGroupId: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    deletedAt?: Date | string | null
+  }
+
+  export type ProductOnExtraGroupUpdateInput = {
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    product?: ProductUpdateOneRequiredWithoutProductExtraGroupsNestedInput
+    extraGroup?: ProductExtraGroupUpdateOneRequiredWithoutProductExtraGroupsNestedInput
+  }
+
+  export type ProductOnExtraGroupUncheckedUpdateInput = {
+    productId?: StringFieldUpdateOperationsInput | string
+    extraGroupId?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type ProductOnExtraGroupCreateManyInput = {
+    productId: string
+    extraGroupId: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    deletedAt?: Date | string | null
+  }
+
+  export type ProductOnExtraGroupUpdateManyMutationInput = {
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type ProductOnExtraGroupUncheckedUpdateManyInput = {
+    productId?: StringFieldUpdateOperationsInput | string
+    extraGroupId?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -19535,6 +25150,7 @@ export namespace Prisma {
     midtransOrderId?: string | null
     midtransPaymentData?: NullableJsonNullValueInput | InputJsonValue
     customerName?: string | null
+    type?: $Enums.TransactionType
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
@@ -19555,6 +25171,7 @@ export namespace Prisma {
     userId?: string | null
     companyId: string
     tableId?: string | null
+    type?: $Enums.TransactionType
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
@@ -19569,6 +25186,7 @@ export namespace Prisma {
     midtransOrderId?: NullableStringFieldUpdateOperationsInput | string | null
     midtransPaymentData?: NullableJsonNullValueInput | InputJsonValue
     customerName?: NullableStringFieldUpdateOperationsInput | string | null
+    type?: EnumTransactionTypeFieldUpdateOperationsInput | $Enums.TransactionType
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -19589,6 +25207,7 @@ export namespace Prisma {
     userId?: NullableStringFieldUpdateOperationsInput | string | null
     companyId?: StringFieldUpdateOperationsInput | string
     tableId?: NullableStringFieldUpdateOperationsInput | string | null
+    type?: EnumTransactionTypeFieldUpdateOperationsInput | $Enums.TransactionType
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -19606,6 +25225,7 @@ export namespace Prisma {
     userId?: string | null
     companyId: string
     tableId?: string | null
+    type?: $Enums.TransactionType
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
@@ -19619,6 +25239,7 @@ export namespace Prisma {
     midtransOrderId?: NullableStringFieldUpdateOperationsInput | string | null
     midtransPaymentData?: NullableJsonNullValueInput | InputJsonValue
     customerName?: NullableStringFieldUpdateOperationsInput | string | null
+    type?: EnumTransactionTypeFieldUpdateOperationsInput | $Enums.TransactionType
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -19635,6 +25256,7 @@ export namespace Prisma {
     userId?: NullableStringFieldUpdateOperationsInput | string | null
     companyId?: StringFieldUpdateOperationsInput | string
     tableId?: NullableStringFieldUpdateOperationsInput | string | null
+    type?: EnumTransactionTypeFieldUpdateOperationsInput | $Enums.TransactionType
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -19649,6 +25271,7 @@ export namespace Prisma {
     deletedAt?: Date | string | null
     transaction: TransactionCreateNestedOneWithoutItemsInput
     product: ProductCreateNestedOneWithoutTransactionItemsInput
+    selectedExtras?: TransactionItemExtraCreateNestedManyWithoutTransactionItemInput
   }
 
   export type TransactionItemUncheckedCreateInput = {
@@ -19660,6 +25283,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
+    selectedExtras?: TransactionItemExtraUncheckedCreateNestedManyWithoutTransactionItemInput
   }
 
   export type TransactionItemUpdateInput = {
@@ -19671,6 +25295,7 @@ export namespace Prisma {
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     transaction?: TransactionUpdateOneRequiredWithoutItemsNestedInput
     product?: ProductUpdateOneRequiredWithoutTransactionItemsNestedInput
+    selectedExtras?: TransactionItemExtraUpdateManyWithoutTransactionItemNestedInput
   }
 
   export type TransactionItemUncheckedUpdateInput = {
@@ -19682,6 +25307,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    selectedExtras?: TransactionItemExtraUncheckedUpdateManyWithoutTransactionItemNestedInput
   }
 
   export type TransactionItemCreateManyInput = {
@@ -19710,6 +25336,74 @@ export namespace Prisma {
     status?: EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
     transactionId?: StringFieldUpdateOperationsInput | string
     productId?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type TransactionItemExtraCreateInput = {
+    id?: string
+    priceAdjustmentAtTime: Decimal | DecimalJsLike | number | string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    deletedAt?: Date | string | null
+    transactionItem: TransactionItemCreateNestedOneWithoutSelectedExtrasInput
+    productExtraOption: ProductExtraOptionCreateNestedOneWithoutTransactionItemExtrasInput
+  }
+
+  export type TransactionItemExtraUncheckedCreateInput = {
+    id?: string
+    transactionItemId: string
+    productExtraOptionId: string
+    priceAdjustmentAtTime: Decimal | DecimalJsLike | number | string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    deletedAt?: Date | string | null
+  }
+
+  export type TransactionItemExtraUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    priceAdjustmentAtTime?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    transactionItem?: TransactionItemUpdateOneRequiredWithoutSelectedExtrasNestedInput
+    productExtraOption?: ProductExtraOptionUpdateOneRequiredWithoutTransactionItemExtrasNestedInput
+  }
+
+  export type TransactionItemExtraUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    transactionItemId?: StringFieldUpdateOperationsInput | string
+    productExtraOptionId?: StringFieldUpdateOperationsInput | string
+    priceAdjustmentAtTime?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type TransactionItemExtraCreateManyInput = {
+    id?: string
+    transactionItemId: string
+    productExtraOptionId: string
+    priceAdjustmentAtTime: Decimal | DecimalJsLike | number | string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    deletedAt?: Date | string | null
+  }
+
+  export type TransactionItemExtraUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    priceAdjustmentAtTime?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type TransactionItemExtraUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    transactionItemId?: StringFieldUpdateOperationsInput | string
+    productExtraOptionId?: StringFieldUpdateOperationsInput | string
+    priceAdjustmentAtTime?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -20178,6 +25872,12 @@ export namespace Prisma {
     none?: TransactionItemWhereInput
   }
 
+  export type ProductOnExtraGroupListRelationFilter = {
+    every?: ProductOnExtraGroupWhereInput
+    some?: ProductOnExtraGroupWhereInput
+    none?: ProductOnExtraGroupWhereInput
+  }
+
   export type RecipeListRelationFilter = {
     every?: RecipeWhereInput
     some?: RecipeWhereInput
@@ -20189,11 +25889,25 @@ export namespace Prisma {
     isNot?: ProductCategoryWhereInput | null
   }
 
+  export type ProductExtraGroupListRelationFilter = {
+    every?: ProductExtraGroupWhereInput
+    some?: ProductExtraGroupWhereInput
+    none?: ProductExtraGroupWhereInput
+  }
+
   export type TransactionItemOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
+  export type ProductOnExtraGroupOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
   export type RecipeOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type ProductExtraGroupOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -20284,6 +25998,140 @@ export namespace Prisma {
     _max?: NestedIntNullableFilter<$PrismaModel>
   }
 
+  export type ProductScalarRelationFilter = {
+    is?: ProductWhereInput
+    isNot?: ProductWhereInput
+  }
+
+  export type ProductExtraOptionListRelationFilter = {
+    every?: ProductExtraOptionWhereInput
+    some?: ProductExtraOptionWhereInput
+    none?: ProductExtraOptionWhereInput
+  }
+
+  export type ProductExtraOptionOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type ProductExtraGroupCompanyIdNameCompoundUniqueInput = {
+    companyId: string
+    name: string
+  }
+
+  export type ProductExtraGroupCountOrderByAggregateInput = {
+    id?: SortOrder
+    name?: SortOrder
+    companyId?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    deletedAt?: SortOrder
+  }
+
+  export type ProductExtraGroupMaxOrderByAggregateInput = {
+    id?: SortOrder
+    name?: SortOrder
+    companyId?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    deletedAt?: SortOrder
+  }
+
+  export type ProductExtraGroupMinOrderByAggregateInput = {
+    id?: SortOrder
+    name?: SortOrder
+    companyId?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    deletedAt?: SortOrder
+  }
+
+  export type ProductExtraGroupScalarRelationFilter = {
+    is?: ProductExtraGroupWhereInput
+    isNot?: ProductExtraGroupWhereInput
+  }
+
+  export type TransactionItemExtraListRelationFilter = {
+    every?: TransactionItemExtraWhereInput
+    some?: TransactionItemExtraWhereInput
+    none?: TransactionItemExtraWhereInput
+  }
+
+  export type TransactionItemExtraOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type ProductExtraOptionExtraGroupIdNameCompoundUniqueInput = {
+    extraGroupId: string
+    name: string
+  }
+
+  export type ProductExtraOptionCountOrderByAggregateInput = {
+    id?: SortOrder
+    name?: SortOrder
+    priceAdjustment?: SortOrder
+    extraGroupId?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    deletedAt?: SortOrder
+  }
+
+  export type ProductExtraOptionAvgOrderByAggregateInput = {
+    priceAdjustment?: SortOrder
+  }
+
+  export type ProductExtraOptionMaxOrderByAggregateInput = {
+    id?: SortOrder
+    name?: SortOrder
+    priceAdjustment?: SortOrder
+    extraGroupId?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    deletedAt?: SortOrder
+  }
+
+  export type ProductExtraOptionMinOrderByAggregateInput = {
+    id?: SortOrder
+    name?: SortOrder
+    priceAdjustment?: SortOrder
+    extraGroupId?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    deletedAt?: SortOrder
+  }
+
+  export type ProductExtraOptionSumOrderByAggregateInput = {
+    priceAdjustment?: SortOrder
+  }
+
+  export type ProductOnExtraGroupProductIdExtraGroupIdCompoundUniqueInput = {
+    productId: string
+    extraGroupId: string
+  }
+
+  export type ProductOnExtraGroupCountOrderByAggregateInput = {
+    productId?: SortOrder
+    extraGroupId?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    deletedAt?: SortOrder
+  }
+
+  export type ProductOnExtraGroupMaxOrderByAggregateInput = {
+    productId?: SortOrder
+    extraGroupId?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    deletedAt?: SortOrder
+  }
+
+  export type ProductOnExtraGroupMinOrderByAggregateInput = {
+    productId?: SortOrder
+    extraGroupId?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    deletedAt?: SortOrder
+  }
+
   export type ProductCategoryCountOrderByAggregateInput = {
     id?: SortOrder
     name?: SortOrder
@@ -20350,11 +26198,6 @@ export namespace Prisma {
 
   export type RawMaterialSumOrderByAggregateInput = {
     stock?: SortOrder
-  }
-
-  export type ProductScalarRelationFilter = {
-    is?: ProductWhereInput
-    isNot?: ProductWhereInput
   }
 
   export type RawMaterialScalarRelationFilter = {
@@ -20479,6 +26322,13 @@ export namespace Prisma {
     not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
   }
 
+  export type EnumTransactionTypeFilter<$PrismaModel = never> = {
+    equals?: $Enums.TransactionType | EnumTransactionTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.TransactionType[] | ListEnumTransactionTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.TransactionType[] | ListEnumTransactionTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumTransactionTypeFilter<$PrismaModel> | $Enums.TransactionType
+  }
+
   export type UserNullableScalarRelationFilter = {
     is?: UserWhereInput | null
     isNot?: UserWhereInput | null
@@ -20500,6 +26350,7 @@ export namespace Prisma {
     userId?: SortOrder
     companyId?: SortOrder
     tableId?: SortOrder
+    type?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     deletedAt?: SortOrder
@@ -20519,6 +26370,7 @@ export namespace Prisma {
     userId?: SortOrder
     companyId?: SortOrder
     tableId?: SortOrder
+    type?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     deletedAt?: SortOrder
@@ -20534,6 +26386,7 @@ export namespace Prisma {
     userId?: SortOrder
     companyId?: SortOrder
     tableId?: SortOrder
+    type?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     deletedAt?: SortOrder
@@ -20587,6 +26440,16 @@ export namespace Prisma {
     _count?: NestedIntNullableFilter<$PrismaModel>
     _min?: NestedJsonNullableFilter<$PrismaModel>
     _max?: NestedJsonNullableFilter<$PrismaModel>
+  }
+
+  export type EnumTransactionTypeWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.TransactionType | EnumTransactionTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.TransactionType[] | ListEnumTransactionTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.TransactionType[] | ListEnumTransactionTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumTransactionTypeWithAggregatesFilter<$PrismaModel> | $Enums.TransactionType
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumTransactionTypeFilter<$PrismaModel>
+    _max?: NestedEnumTransactionTypeFilter<$PrismaModel>
   }
 
   export type IntFilter<$PrismaModel = never> = {
@@ -20677,6 +26540,59 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumOrderStatusFilter<$PrismaModel>
     _max?: NestedEnumOrderStatusFilter<$PrismaModel>
+  }
+
+  export type TransactionItemScalarRelationFilter = {
+    is?: TransactionItemWhereInput
+    isNot?: TransactionItemWhereInput
+  }
+
+  export type ProductExtraOptionScalarRelationFilter = {
+    is?: ProductExtraOptionWhereInput
+    isNot?: ProductExtraOptionWhereInput
+  }
+
+  export type TransactionItemExtraTransactionItemIdProductExtraOptionIdCompoundUniqueInput = {
+    transactionItemId: string
+    productExtraOptionId: string
+  }
+
+  export type TransactionItemExtraCountOrderByAggregateInput = {
+    id?: SortOrder
+    transactionItemId?: SortOrder
+    productExtraOptionId?: SortOrder
+    priceAdjustmentAtTime?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    deletedAt?: SortOrder
+  }
+
+  export type TransactionItemExtraAvgOrderByAggregateInput = {
+    priceAdjustmentAtTime?: SortOrder
+  }
+
+  export type TransactionItemExtraMaxOrderByAggregateInput = {
+    id?: SortOrder
+    transactionItemId?: SortOrder
+    productExtraOptionId?: SortOrder
+    priceAdjustmentAtTime?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    deletedAt?: SortOrder
+  }
+
+  export type TransactionItemExtraMinOrderByAggregateInput = {
+    id?: SortOrder
+    transactionItemId?: SortOrder
+    productExtraOptionId?: SortOrder
+    priceAdjustmentAtTime?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    deletedAt?: SortOrder
+  }
+
+  export type TransactionItemExtraSumOrderByAggregateInput = {
+    priceAdjustmentAtTime?: SortOrder
   }
 
   export type CompanyUserCreateNestedManyWithoutCompanyInput = {
@@ -21297,6 +27213,13 @@ export namespace Prisma {
     connect?: ProductKitchenWhereUniqueInput | ProductKitchenWhereUniqueInput[]
   }
 
+  export type ProductOnExtraGroupCreateNestedManyWithoutProductInput = {
+    create?: XOR<ProductOnExtraGroupCreateWithoutProductInput, ProductOnExtraGroupUncheckedCreateWithoutProductInput> | ProductOnExtraGroupCreateWithoutProductInput[] | ProductOnExtraGroupUncheckedCreateWithoutProductInput[]
+    connectOrCreate?: ProductOnExtraGroupCreateOrConnectWithoutProductInput | ProductOnExtraGroupCreateOrConnectWithoutProductInput[]
+    createMany?: ProductOnExtraGroupCreateManyProductInputEnvelope
+    connect?: ProductOnExtraGroupWhereUniqueInput | ProductOnExtraGroupWhereUniqueInput[]
+  }
+
   export type RecipeCreateNestedManyWithoutProductInput = {
     create?: XOR<RecipeCreateWithoutProductInput, RecipeUncheckedCreateWithoutProductInput> | RecipeCreateWithoutProductInput[] | RecipeUncheckedCreateWithoutProductInput[]
     connectOrCreate?: RecipeCreateOrConnectWithoutProductInput | RecipeCreateOrConnectWithoutProductInput[]
@@ -21308,6 +27231,13 @@ export namespace Prisma {
     create?: XOR<ProductCategoryCreateWithoutProductsInput, ProductCategoryUncheckedCreateWithoutProductsInput>
     connectOrCreate?: ProductCategoryCreateOrConnectWithoutProductsInput
     connect?: ProductCategoryWhereUniqueInput
+  }
+
+  export type ProductExtraGroupCreateNestedManyWithoutProductInput = {
+    create?: XOR<ProductExtraGroupCreateWithoutProductInput, ProductExtraGroupUncheckedCreateWithoutProductInput> | ProductExtraGroupCreateWithoutProductInput[] | ProductExtraGroupUncheckedCreateWithoutProductInput[]
+    connectOrCreate?: ProductExtraGroupCreateOrConnectWithoutProductInput | ProductExtraGroupCreateOrConnectWithoutProductInput[]
+    createMany?: ProductExtraGroupCreateManyProductInputEnvelope
+    connect?: ProductExtraGroupWhereUniqueInput | ProductExtraGroupWhereUniqueInput[]
   }
 
   export type TransactionItemUncheckedCreateNestedManyWithoutProductInput = {
@@ -21324,11 +27254,25 @@ export namespace Prisma {
     connect?: ProductKitchenWhereUniqueInput | ProductKitchenWhereUniqueInput[]
   }
 
+  export type ProductOnExtraGroupUncheckedCreateNestedManyWithoutProductInput = {
+    create?: XOR<ProductOnExtraGroupCreateWithoutProductInput, ProductOnExtraGroupUncheckedCreateWithoutProductInput> | ProductOnExtraGroupCreateWithoutProductInput[] | ProductOnExtraGroupUncheckedCreateWithoutProductInput[]
+    connectOrCreate?: ProductOnExtraGroupCreateOrConnectWithoutProductInput | ProductOnExtraGroupCreateOrConnectWithoutProductInput[]
+    createMany?: ProductOnExtraGroupCreateManyProductInputEnvelope
+    connect?: ProductOnExtraGroupWhereUniqueInput | ProductOnExtraGroupWhereUniqueInput[]
+  }
+
   export type RecipeUncheckedCreateNestedManyWithoutProductInput = {
     create?: XOR<RecipeCreateWithoutProductInput, RecipeUncheckedCreateWithoutProductInput> | RecipeCreateWithoutProductInput[] | RecipeUncheckedCreateWithoutProductInput[]
     connectOrCreate?: RecipeCreateOrConnectWithoutProductInput | RecipeCreateOrConnectWithoutProductInput[]
     createMany?: RecipeCreateManyProductInputEnvelope
     connect?: RecipeWhereUniqueInput | RecipeWhereUniqueInput[]
+  }
+
+  export type ProductExtraGroupUncheckedCreateNestedManyWithoutProductInput = {
+    create?: XOR<ProductExtraGroupCreateWithoutProductInput, ProductExtraGroupUncheckedCreateWithoutProductInput> | ProductExtraGroupCreateWithoutProductInput[] | ProductExtraGroupUncheckedCreateWithoutProductInput[]
+    connectOrCreate?: ProductExtraGroupCreateOrConnectWithoutProductInput | ProductExtraGroupCreateOrConnectWithoutProductInput[]
+    createMany?: ProductExtraGroupCreateManyProductInputEnvelope
+    connect?: ProductExtraGroupWhereUniqueInput | ProductExtraGroupWhereUniqueInput[]
   }
 
   export type DecimalFieldUpdateOperationsInput = {
@@ -21383,6 +27327,20 @@ export namespace Prisma {
     deleteMany?: ProductKitchenScalarWhereInput | ProductKitchenScalarWhereInput[]
   }
 
+  export type ProductOnExtraGroupUpdateManyWithoutProductNestedInput = {
+    create?: XOR<ProductOnExtraGroupCreateWithoutProductInput, ProductOnExtraGroupUncheckedCreateWithoutProductInput> | ProductOnExtraGroupCreateWithoutProductInput[] | ProductOnExtraGroupUncheckedCreateWithoutProductInput[]
+    connectOrCreate?: ProductOnExtraGroupCreateOrConnectWithoutProductInput | ProductOnExtraGroupCreateOrConnectWithoutProductInput[]
+    upsert?: ProductOnExtraGroupUpsertWithWhereUniqueWithoutProductInput | ProductOnExtraGroupUpsertWithWhereUniqueWithoutProductInput[]
+    createMany?: ProductOnExtraGroupCreateManyProductInputEnvelope
+    set?: ProductOnExtraGroupWhereUniqueInput | ProductOnExtraGroupWhereUniqueInput[]
+    disconnect?: ProductOnExtraGroupWhereUniqueInput | ProductOnExtraGroupWhereUniqueInput[]
+    delete?: ProductOnExtraGroupWhereUniqueInput | ProductOnExtraGroupWhereUniqueInput[]
+    connect?: ProductOnExtraGroupWhereUniqueInput | ProductOnExtraGroupWhereUniqueInput[]
+    update?: ProductOnExtraGroupUpdateWithWhereUniqueWithoutProductInput | ProductOnExtraGroupUpdateWithWhereUniqueWithoutProductInput[]
+    updateMany?: ProductOnExtraGroupUpdateManyWithWhereWithoutProductInput | ProductOnExtraGroupUpdateManyWithWhereWithoutProductInput[]
+    deleteMany?: ProductOnExtraGroupScalarWhereInput | ProductOnExtraGroupScalarWhereInput[]
+  }
+
   export type RecipeUpdateManyWithoutProductNestedInput = {
     create?: XOR<RecipeCreateWithoutProductInput, RecipeUncheckedCreateWithoutProductInput> | RecipeCreateWithoutProductInput[] | RecipeUncheckedCreateWithoutProductInput[]
     connectOrCreate?: RecipeCreateOrConnectWithoutProductInput | RecipeCreateOrConnectWithoutProductInput[]
@@ -21405,6 +27363,20 @@ export namespace Prisma {
     delete?: ProductCategoryWhereInput | boolean
     connect?: ProductCategoryWhereUniqueInput
     update?: XOR<XOR<ProductCategoryUpdateToOneWithWhereWithoutProductsInput, ProductCategoryUpdateWithoutProductsInput>, ProductCategoryUncheckedUpdateWithoutProductsInput>
+  }
+
+  export type ProductExtraGroupUpdateManyWithoutProductNestedInput = {
+    create?: XOR<ProductExtraGroupCreateWithoutProductInput, ProductExtraGroupUncheckedCreateWithoutProductInput> | ProductExtraGroupCreateWithoutProductInput[] | ProductExtraGroupUncheckedCreateWithoutProductInput[]
+    connectOrCreate?: ProductExtraGroupCreateOrConnectWithoutProductInput | ProductExtraGroupCreateOrConnectWithoutProductInput[]
+    upsert?: ProductExtraGroupUpsertWithWhereUniqueWithoutProductInput | ProductExtraGroupUpsertWithWhereUniqueWithoutProductInput[]
+    createMany?: ProductExtraGroupCreateManyProductInputEnvelope
+    set?: ProductExtraGroupWhereUniqueInput | ProductExtraGroupWhereUniqueInput[]
+    disconnect?: ProductExtraGroupWhereUniqueInput | ProductExtraGroupWhereUniqueInput[]
+    delete?: ProductExtraGroupWhereUniqueInput | ProductExtraGroupWhereUniqueInput[]
+    connect?: ProductExtraGroupWhereUniqueInput | ProductExtraGroupWhereUniqueInput[]
+    update?: ProductExtraGroupUpdateWithWhereUniqueWithoutProductInput | ProductExtraGroupUpdateWithWhereUniqueWithoutProductInput[]
+    updateMany?: ProductExtraGroupUpdateManyWithWhereWithoutProductInput | ProductExtraGroupUpdateManyWithWhereWithoutProductInput[]
+    deleteMany?: ProductExtraGroupScalarWhereInput | ProductExtraGroupScalarWhereInput[]
   }
 
   export type TransactionItemUncheckedUpdateManyWithoutProductNestedInput = {
@@ -21435,6 +27407,20 @@ export namespace Prisma {
     deleteMany?: ProductKitchenScalarWhereInput | ProductKitchenScalarWhereInput[]
   }
 
+  export type ProductOnExtraGroupUncheckedUpdateManyWithoutProductNestedInput = {
+    create?: XOR<ProductOnExtraGroupCreateWithoutProductInput, ProductOnExtraGroupUncheckedCreateWithoutProductInput> | ProductOnExtraGroupCreateWithoutProductInput[] | ProductOnExtraGroupUncheckedCreateWithoutProductInput[]
+    connectOrCreate?: ProductOnExtraGroupCreateOrConnectWithoutProductInput | ProductOnExtraGroupCreateOrConnectWithoutProductInput[]
+    upsert?: ProductOnExtraGroupUpsertWithWhereUniqueWithoutProductInput | ProductOnExtraGroupUpsertWithWhereUniqueWithoutProductInput[]
+    createMany?: ProductOnExtraGroupCreateManyProductInputEnvelope
+    set?: ProductOnExtraGroupWhereUniqueInput | ProductOnExtraGroupWhereUniqueInput[]
+    disconnect?: ProductOnExtraGroupWhereUniqueInput | ProductOnExtraGroupWhereUniqueInput[]
+    delete?: ProductOnExtraGroupWhereUniqueInput | ProductOnExtraGroupWhereUniqueInput[]
+    connect?: ProductOnExtraGroupWhereUniqueInput | ProductOnExtraGroupWhereUniqueInput[]
+    update?: ProductOnExtraGroupUpdateWithWhereUniqueWithoutProductInput | ProductOnExtraGroupUpdateWithWhereUniqueWithoutProductInput[]
+    updateMany?: ProductOnExtraGroupUpdateManyWithWhereWithoutProductInput | ProductOnExtraGroupUpdateManyWithWhereWithoutProductInput[]
+    deleteMany?: ProductOnExtraGroupScalarWhereInput | ProductOnExtraGroupScalarWhereInput[]
+  }
+
   export type RecipeUncheckedUpdateManyWithoutProductNestedInput = {
     create?: XOR<RecipeCreateWithoutProductInput, RecipeUncheckedCreateWithoutProductInput> | RecipeCreateWithoutProductInput[] | RecipeUncheckedCreateWithoutProductInput[]
     connectOrCreate?: RecipeCreateOrConnectWithoutProductInput | RecipeCreateOrConnectWithoutProductInput[]
@@ -21447,6 +27433,202 @@ export namespace Prisma {
     update?: RecipeUpdateWithWhereUniqueWithoutProductInput | RecipeUpdateWithWhereUniqueWithoutProductInput[]
     updateMany?: RecipeUpdateManyWithWhereWithoutProductInput | RecipeUpdateManyWithWhereWithoutProductInput[]
     deleteMany?: RecipeScalarWhereInput | RecipeScalarWhereInput[]
+  }
+
+  export type ProductExtraGroupUncheckedUpdateManyWithoutProductNestedInput = {
+    create?: XOR<ProductExtraGroupCreateWithoutProductInput, ProductExtraGroupUncheckedCreateWithoutProductInput> | ProductExtraGroupCreateWithoutProductInput[] | ProductExtraGroupUncheckedCreateWithoutProductInput[]
+    connectOrCreate?: ProductExtraGroupCreateOrConnectWithoutProductInput | ProductExtraGroupCreateOrConnectWithoutProductInput[]
+    upsert?: ProductExtraGroupUpsertWithWhereUniqueWithoutProductInput | ProductExtraGroupUpsertWithWhereUniqueWithoutProductInput[]
+    createMany?: ProductExtraGroupCreateManyProductInputEnvelope
+    set?: ProductExtraGroupWhereUniqueInput | ProductExtraGroupWhereUniqueInput[]
+    disconnect?: ProductExtraGroupWhereUniqueInput | ProductExtraGroupWhereUniqueInput[]
+    delete?: ProductExtraGroupWhereUniqueInput | ProductExtraGroupWhereUniqueInput[]
+    connect?: ProductExtraGroupWhereUniqueInput | ProductExtraGroupWhereUniqueInput[]
+    update?: ProductExtraGroupUpdateWithWhereUniqueWithoutProductInput | ProductExtraGroupUpdateWithWhereUniqueWithoutProductInput[]
+    updateMany?: ProductExtraGroupUpdateManyWithWhereWithoutProductInput | ProductExtraGroupUpdateManyWithWhereWithoutProductInput[]
+    deleteMany?: ProductExtraGroupScalarWhereInput | ProductExtraGroupScalarWhereInput[]
+  }
+
+  export type ProductCreateNestedOneWithoutProductExtraGroupInput = {
+    create?: XOR<ProductCreateWithoutProductExtraGroupInput, ProductUncheckedCreateWithoutProductExtraGroupInput>
+    connectOrCreate?: ProductCreateOrConnectWithoutProductExtraGroupInput
+    connect?: ProductWhereUniqueInput
+  }
+
+  export type ProductExtraOptionCreateNestedManyWithoutExtraGroupInput = {
+    create?: XOR<ProductExtraOptionCreateWithoutExtraGroupInput, ProductExtraOptionUncheckedCreateWithoutExtraGroupInput> | ProductExtraOptionCreateWithoutExtraGroupInput[] | ProductExtraOptionUncheckedCreateWithoutExtraGroupInput[]
+    connectOrCreate?: ProductExtraOptionCreateOrConnectWithoutExtraGroupInput | ProductExtraOptionCreateOrConnectWithoutExtraGroupInput[]
+    createMany?: ProductExtraOptionCreateManyExtraGroupInputEnvelope
+    connect?: ProductExtraOptionWhereUniqueInput | ProductExtraOptionWhereUniqueInput[]
+  }
+
+  export type ProductOnExtraGroupCreateNestedManyWithoutExtraGroupInput = {
+    create?: XOR<ProductOnExtraGroupCreateWithoutExtraGroupInput, ProductOnExtraGroupUncheckedCreateWithoutExtraGroupInput> | ProductOnExtraGroupCreateWithoutExtraGroupInput[] | ProductOnExtraGroupUncheckedCreateWithoutExtraGroupInput[]
+    connectOrCreate?: ProductOnExtraGroupCreateOrConnectWithoutExtraGroupInput | ProductOnExtraGroupCreateOrConnectWithoutExtraGroupInput[]
+    createMany?: ProductOnExtraGroupCreateManyExtraGroupInputEnvelope
+    connect?: ProductOnExtraGroupWhereUniqueInput | ProductOnExtraGroupWhereUniqueInput[]
+  }
+
+  export type ProductExtraOptionUncheckedCreateNestedManyWithoutExtraGroupInput = {
+    create?: XOR<ProductExtraOptionCreateWithoutExtraGroupInput, ProductExtraOptionUncheckedCreateWithoutExtraGroupInput> | ProductExtraOptionCreateWithoutExtraGroupInput[] | ProductExtraOptionUncheckedCreateWithoutExtraGroupInput[]
+    connectOrCreate?: ProductExtraOptionCreateOrConnectWithoutExtraGroupInput | ProductExtraOptionCreateOrConnectWithoutExtraGroupInput[]
+    createMany?: ProductExtraOptionCreateManyExtraGroupInputEnvelope
+    connect?: ProductExtraOptionWhereUniqueInput | ProductExtraOptionWhereUniqueInput[]
+  }
+
+  export type ProductOnExtraGroupUncheckedCreateNestedManyWithoutExtraGroupInput = {
+    create?: XOR<ProductOnExtraGroupCreateWithoutExtraGroupInput, ProductOnExtraGroupUncheckedCreateWithoutExtraGroupInput> | ProductOnExtraGroupCreateWithoutExtraGroupInput[] | ProductOnExtraGroupUncheckedCreateWithoutExtraGroupInput[]
+    connectOrCreate?: ProductOnExtraGroupCreateOrConnectWithoutExtraGroupInput | ProductOnExtraGroupCreateOrConnectWithoutExtraGroupInput[]
+    createMany?: ProductOnExtraGroupCreateManyExtraGroupInputEnvelope
+    connect?: ProductOnExtraGroupWhereUniqueInput | ProductOnExtraGroupWhereUniqueInput[]
+  }
+
+  export type ProductUpdateOneRequiredWithoutProductExtraGroupNestedInput = {
+    create?: XOR<ProductCreateWithoutProductExtraGroupInput, ProductUncheckedCreateWithoutProductExtraGroupInput>
+    connectOrCreate?: ProductCreateOrConnectWithoutProductExtraGroupInput
+    upsert?: ProductUpsertWithoutProductExtraGroupInput
+    connect?: ProductWhereUniqueInput
+    update?: XOR<XOR<ProductUpdateToOneWithWhereWithoutProductExtraGroupInput, ProductUpdateWithoutProductExtraGroupInput>, ProductUncheckedUpdateWithoutProductExtraGroupInput>
+  }
+
+  export type ProductExtraOptionUpdateManyWithoutExtraGroupNestedInput = {
+    create?: XOR<ProductExtraOptionCreateWithoutExtraGroupInput, ProductExtraOptionUncheckedCreateWithoutExtraGroupInput> | ProductExtraOptionCreateWithoutExtraGroupInput[] | ProductExtraOptionUncheckedCreateWithoutExtraGroupInput[]
+    connectOrCreate?: ProductExtraOptionCreateOrConnectWithoutExtraGroupInput | ProductExtraOptionCreateOrConnectWithoutExtraGroupInput[]
+    upsert?: ProductExtraOptionUpsertWithWhereUniqueWithoutExtraGroupInput | ProductExtraOptionUpsertWithWhereUniqueWithoutExtraGroupInput[]
+    createMany?: ProductExtraOptionCreateManyExtraGroupInputEnvelope
+    set?: ProductExtraOptionWhereUniqueInput | ProductExtraOptionWhereUniqueInput[]
+    disconnect?: ProductExtraOptionWhereUniqueInput | ProductExtraOptionWhereUniqueInput[]
+    delete?: ProductExtraOptionWhereUniqueInput | ProductExtraOptionWhereUniqueInput[]
+    connect?: ProductExtraOptionWhereUniqueInput | ProductExtraOptionWhereUniqueInput[]
+    update?: ProductExtraOptionUpdateWithWhereUniqueWithoutExtraGroupInput | ProductExtraOptionUpdateWithWhereUniqueWithoutExtraGroupInput[]
+    updateMany?: ProductExtraOptionUpdateManyWithWhereWithoutExtraGroupInput | ProductExtraOptionUpdateManyWithWhereWithoutExtraGroupInput[]
+    deleteMany?: ProductExtraOptionScalarWhereInput | ProductExtraOptionScalarWhereInput[]
+  }
+
+  export type ProductOnExtraGroupUpdateManyWithoutExtraGroupNestedInput = {
+    create?: XOR<ProductOnExtraGroupCreateWithoutExtraGroupInput, ProductOnExtraGroupUncheckedCreateWithoutExtraGroupInput> | ProductOnExtraGroupCreateWithoutExtraGroupInput[] | ProductOnExtraGroupUncheckedCreateWithoutExtraGroupInput[]
+    connectOrCreate?: ProductOnExtraGroupCreateOrConnectWithoutExtraGroupInput | ProductOnExtraGroupCreateOrConnectWithoutExtraGroupInput[]
+    upsert?: ProductOnExtraGroupUpsertWithWhereUniqueWithoutExtraGroupInput | ProductOnExtraGroupUpsertWithWhereUniqueWithoutExtraGroupInput[]
+    createMany?: ProductOnExtraGroupCreateManyExtraGroupInputEnvelope
+    set?: ProductOnExtraGroupWhereUniqueInput | ProductOnExtraGroupWhereUniqueInput[]
+    disconnect?: ProductOnExtraGroupWhereUniqueInput | ProductOnExtraGroupWhereUniqueInput[]
+    delete?: ProductOnExtraGroupWhereUniqueInput | ProductOnExtraGroupWhereUniqueInput[]
+    connect?: ProductOnExtraGroupWhereUniqueInput | ProductOnExtraGroupWhereUniqueInput[]
+    update?: ProductOnExtraGroupUpdateWithWhereUniqueWithoutExtraGroupInput | ProductOnExtraGroupUpdateWithWhereUniqueWithoutExtraGroupInput[]
+    updateMany?: ProductOnExtraGroupUpdateManyWithWhereWithoutExtraGroupInput | ProductOnExtraGroupUpdateManyWithWhereWithoutExtraGroupInput[]
+    deleteMany?: ProductOnExtraGroupScalarWhereInput | ProductOnExtraGroupScalarWhereInput[]
+  }
+
+  export type ProductExtraOptionUncheckedUpdateManyWithoutExtraGroupNestedInput = {
+    create?: XOR<ProductExtraOptionCreateWithoutExtraGroupInput, ProductExtraOptionUncheckedCreateWithoutExtraGroupInput> | ProductExtraOptionCreateWithoutExtraGroupInput[] | ProductExtraOptionUncheckedCreateWithoutExtraGroupInput[]
+    connectOrCreate?: ProductExtraOptionCreateOrConnectWithoutExtraGroupInput | ProductExtraOptionCreateOrConnectWithoutExtraGroupInput[]
+    upsert?: ProductExtraOptionUpsertWithWhereUniqueWithoutExtraGroupInput | ProductExtraOptionUpsertWithWhereUniqueWithoutExtraGroupInput[]
+    createMany?: ProductExtraOptionCreateManyExtraGroupInputEnvelope
+    set?: ProductExtraOptionWhereUniqueInput | ProductExtraOptionWhereUniqueInput[]
+    disconnect?: ProductExtraOptionWhereUniqueInput | ProductExtraOptionWhereUniqueInput[]
+    delete?: ProductExtraOptionWhereUniqueInput | ProductExtraOptionWhereUniqueInput[]
+    connect?: ProductExtraOptionWhereUniqueInput | ProductExtraOptionWhereUniqueInput[]
+    update?: ProductExtraOptionUpdateWithWhereUniqueWithoutExtraGroupInput | ProductExtraOptionUpdateWithWhereUniqueWithoutExtraGroupInput[]
+    updateMany?: ProductExtraOptionUpdateManyWithWhereWithoutExtraGroupInput | ProductExtraOptionUpdateManyWithWhereWithoutExtraGroupInput[]
+    deleteMany?: ProductExtraOptionScalarWhereInput | ProductExtraOptionScalarWhereInput[]
+  }
+
+  export type ProductOnExtraGroupUncheckedUpdateManyWithoutExtraGroupNestedInput = {
+    create?: XOR<ProductOnExtraGroupCreateWithoutExtraGroupInput, ProductOnExtraGroupUncheckedCreateWithoutExtraGroupInput> | ProductOnExtraGroupCreateWithoutExtraGroupInput[] | ProductOnExtraGroupUncheckedCreateWithoutExtraGroupInput[]
+    connectOrCreate?: ProductOnExtraGroupCreateOrConnectWithoutExtraGroupInput | ProductOnExtraGroupCreateOrConnectWithoutExtraGroupInput[]
+    upsert?: ProductOnExtraGroupUpsertWithWhereUniqueWithoutExtraGroupInput | ProductOnExtraGroupUpsertWithWhereUniqueWithoutExtraGroupInput[]
+    createMany?: ProductOnExtraGroupCreateManyExtraGroupInputEnvelope
+    set?: ProductOnExtraGroupWhereUniqueInput | ProductOnExtraGroupWhereUniqueInput[]
+    disconnect?: ProductOnExtraGroupWhereUniqueInput | ProductOnExtraGroupWhereUniqueInput[]
+    delete?: ProductOnExtraGroupWhereUniqueInput | ProductOnExtraGroupWhereUniqueInput[]
+    connect?: ProductOnExtraGroupWhereUniqueInput | ProductOnExtraGroupWhereUniqueInput[]
+    update?: ProductOnExtraGroupUpdateWithWhereUniqueWithoutExtraGroupInput | ProductOnExtraGroupUpdateWithWhereUniqueWithoutExtraGroupInput[]
+    updateMany?: ProductOnExtraGroupUpdateManyWithWhereWithoutExtraGroupInput | ProductOnExtraGroupUpdateManyWithWhereWithoutExtraGroupInput[]
+    deleteMany?: ProductOnExtraGroupScalarWhereInput | ProductOnExtraGroupScalarWhereInput[]
+  }
+
+  export type ProductExtraGroupCreateNestedOneWithoutOptionsInput = {
+    create?: XOR<ProductExtraGroupCreateWithoutOptionsInput, ProductExtraGroupUncheckedCreateWithoutOptionsInput>
+    connectOrCreate?: ProductExtraGroupCreateOrConnectWithoutOptionsInput
+    connect?: ProductExtraGroupWhereUniqueInput
+  }
+
+  export type TransactionItemExtraCreateNestedManyWithoutProductExtraOptionInput = {
+    create?: XOR<TransactionItemExtraCreateWithoutProductExtraOptionInput, TransactionItemExtraUncheckedCreateWithoutProductExtraOptionInput> | TransactionItemExtraCreateWithoutProductExtraOptionInput[] | TransactionItemExtraUncheckedCreateWithoutProductExtraOptionInput[]
+    connectOrCreate?: TransactionItemExtraCreateOrConnectWithoutProductExtraOptionInput | TransactionItemExtraCreateOrConnectWithoutProductExtraOptionInput[]
+    createMany?: TransactionItemExtraCreateManyProductExtraOptionInputEnvelope
+    connect?: TransactionItemExtraWhereUniqueInput | TransactionItemExtraWhereUniqueInput[]
+  }
+
+  export type TransactionItemExtraUncheckedCreateNestedManyWithoutProductExtraOptionInput = {
+    create?: XOR<TransactionItemExtraCreateWithoutProductExtraOptionInput, TransactionItemExtraUncheckedCreateWithoutProductExtraOptionInput> | TransactionItemExtraCreateWithoutProductExtraOptionInput[] | TransactionItemExtraUncheckedCreateWithoutProductExtraOptionInput[]
+    connectOrCreate?: TransactionItemExtraCreateOrConnectWithoutProductExtraOptionInput | TransactionItemExtraCreateOrConnectWithoutProductExtraOptionInput[]
+    createMany?: TransactionItemExtraCreateManyProductExtraOptionInputEnvelope
+    connect?: TransactionItemExtraWhereUniqueInput | TransactionItemExtraWhereUniqueInput[]
+  }
+
+  export type ProductExtraGroupUpdateOneRequiredWithoutOptionsNestedInput = {
+    create?: XOR<ProductExtraGroupCreateWithoutOptionsInput, ProductExtraGroupUncheckedCreateWithoutOptionsInput>
+    connectOrCreate?: ProductExtraGroupCreateOrConnectWithoutOptionsInput
+    upsert?: ProductExtraGroupUpsertWithoutOptionsInput
+    connect?: ProductExtraGroupWhereUniqueInput
+    update?: XOR<XOR<ProductExtraGroupUpdateToOneWithWhereWithoutOptionsInput, ProductExtraGroupUpdateWithoutOptionsInput>, ProductExtraGroupUncheckedUpdateWithoutOptionsInput>
+  }
+
+  export type TransactionItemExtraUpdateManyWithoutProductExtraOptionNestedInput = {
+    create?: XOR<TransactionItemExtraCreateWithoutProductExtraOptionInput, TransactionItemExtraUncheckedCreateWithoutProductExtraOptionInput> | TransactionItemExtraCreateWithoutProductExtraOptionInput[] | TransactionItemExtraUncheckedCreateWithoutProductExtraOptionInput[]
+    connectOrCreate?: TransactionItemExtraCreateOrConnectWithoutProductExtraOptionInput | TransactionItemExtraCreateOrConnectWithoutProductExtraOptionInput[]
+    upsert?: TransactionItemExtraUpsertWithWhereUniqueWithoutProductExtraOptionInput | TransactionItemExtraUpsertWithWhereUniqueWithoutProductExtraOptionInput[]
+    createMany?: TransactionItemExtraCreateManyProductExtraOptionInputEnvelope
+    set?: TransactionItemExtraWhereUniqueInput | TransactionItemExtraWhereUniqueInput[]
+    disconnect?: TransactionItemExtraWhereUniqueInput | TransactionItemExtraWhereUniqueInput[]
+    delete?: TransactionItemExtraWhereUniqueInput | TransactionItemExtraWhereUniqueInput[]
+    connect?: TransactionItemExtraWhereUniqueInput | TransactionItemExtraWhereUniqueInput[]
+    update?: TransactionItemExtraUpdateWithWhereUniqueWithoutProductExtraOptionInput | TransactionItemExtraUpdateWithWhereUniqueWithoutProductExtraOptionInput[]
+    updateMany?: TransactionItemExtraUpdateManyWithWhereWithoutProductExtraOptionInput | TransactionItemExtraUpdateManyWithWhereWithoutProductExtraOptionInput[]
+    deleteMany?: TransactionItemExtraScalarWhereInput | TransactionItemExtraScalarWhereInput[]
+  }
+
+  export type TransactionItemExtraUncheckedUpdateManyWithoutProductExtraOptionNestedInput = {
+    create?: XOR<TransactionItemExtraCreateWithoutProductExtraOptionInput, TransactionItemExtraUncheckedCreateWithoutProductExtraOptionInput> | TransactionItemExtraCreateWithoutProductExtraOptionInput[] | TransactionItemExtraUncheckedCreateWithoutProductExtraOptionInput[]
+    connectOrCreate?: TransactionItemExtraCreateOrConnectWithoutProductExtraOptionInput | TransactionItemExtraCreateOrConnectWithoutProductExtraOptionInput[]
+    upsert?: TransactionItemExtraUpsertWithWhereUniqueWithoutProductExtraOptionInput | TransactionItemExtraUpsertWithWhereUniqueWithoutProductExtraOptionInput[]
+    createMany?: TransactionItemExtraCreateManyProductExtraOptionInputEnvelope
+    set?: TransactionItemExtraWhereUniqueInput | TransactionItemExtraWhereUniqueInput[]
+    disconnect?: TransactionItemExtraWhereUniqueInput | TransactionItemExtraWhereUniqueInput[]
+    delete?: TransactionItemExtraWhereUniqueInput | TransactionItemExtraWhereUniqueInput[]
+    connect?: TransactionItemExtraWhereUniqueInput | TransactionItemExtraWhereUniqueInput[]
+    update?: TransactionItemExtraUpdateWithWhereUniqueWithoutProductExtraOptionInput | TransactionItemExtraUpdateWithWhereUniqueWithoutProductExtraOptionInput[]
+    updateMany?: TransactionItemExtraUpdateManyWithWhereWithoutProductExtraOptionInput | TransactionItemExtraUpdateManyWithWhereWithoutProductExtraOptionInput[]
+    deleteMany?: TransactionItemExtraScalarWhereInput | TransactionItemExtraScalarWhereInput[]
+  }
+
+  export type ProductCreateNestedOneWithoutProductExtraGroupsInput = {
+    create?: XOR<ProductCreateWithoutProductExtraGroupsInput, ProductUncheckedCreateWithoutProductExtraGroupsInput>
+    connectOrCreate?: ProductCreateOrConnectWithoutProductExtraGroupsInput
+    connect?: ProductWhereUniqueInput
+  }
+
+  export type ProductExtraGroupCreateNestedOneWithoutProductExtraGroupsInput = {
+    create?: XOR<ProductExtraGroupCreateWithoutProductExtraGroupsInput, ProductExtraGroupUncheckedCreateWithoutProductExtraGroupsInput>
+    connectOrCreate?: ProductExtraGroupCreateOrConnectWithoutProductExtraGroupsInput
+    connect?: ProductExtraGroupWhereUniqueInput
+  }
+
+  export type ProductUpdateOneRequiredWithoutProductExtraGroupsNestedInput = {
+    create?: XOR<ProductCreateWithoutProductExtraGroupsInput, ProductUncheckedCreateWithoutProductExtraGroupsInput>
+    connectOrCreate?: ProductCreateOrConnectWithoutProductExtraGroupsInput
+    upsert?: ProductUpsertWithoutProductExtraGroupsInput
+    connect?: ProductWhereUniqueInput
+    update?: XOR<XOR<ProductUpdateToOneWithWhereWithoutProductExtraGroupsInput, ProductUpdateWithoutProductExtraGroupsInput>, ProductUncheckedUpdateWithoutProductExtraGroupsInput>
+  }
+
+  export type ProductExtraGroupUpdateOneRequiredWithoutProductExtraGroupsNestedInput = {
+    create?: XOR<ProductExtraGroupCreateWithoutProductExtraGroupsInput, ProductExtraGroupUncheckedCreateWithoutProductExtraGroupsInput>
+    connectOrCreate?: ProductExtraGroupCreateOrConnectWithoutProductExtraGroupsInput
+    upsert?: ProductExtraGroupUpsertWithoutProductExtraGroupsInput
+    connect?: ProductExtraGroupWhereUniqueInput
+    update?: XOR<XOR<ProductExtraGroupUpdateToOneWithWhereWithoutProductExtraGroupsInput, ProductExtraGroupUpdateWithoutProductExtraGroupsInput>, ProductExtraGroupUncheckedUpdateWithoutProductExtraGroupsInput>
   }
 
   export type CompanyCreateNestedOneWithoutProductCategorysInput = {
@@ -21657,6 +27839,10 @@ export namespace Prisma {
     set?: $Enums.PaymentStatus
   }
 
+  export type EnumTransactionTypeFieldUpdateOperationsInput = {
+    set?: $Enums.TransactionType
+  }
+
   export type UserUpdateOneWithoutTransactionsNestedInput = {
     create?: XOR<UserCreateWithoutTransactionsInput, UserUncheckedCreateWithoutTransactionsInput>
     connectOrCreate?: UserCreateOrConnectWithoutTransactionsInput
@@ -21725,6 +27911,20 @@ export namespace Prisma {
     connect?: ProductWhereUniqueInput
   }
 
+  export type TransactionItemExtraCreateNestedManyWithoutTransactionItemInput = {
+    create?: XOR<TransactionItemExtraCreateWithoutTransactionItemInput, TransactionItemExtraUncheckedCreateWithoutTransactionItemInput> | TransactionItemExtraCreateWithoutTransactionItemInput[] | TransactionItemExtraUncheckedCreateWithoutTransactionItemInput[]
+    connectOrCreate?: TransactionItemExtraCreateOrConnectWithoutTransactionItemInput | TransactionItemExtraCreateOrConnectWithoutTransactionItemInput[]
+    createMany?: TransactionItemExtraCreateManyTransactionItemInputEnvelope
+    connect?: TransactionItemExtraWhereUniqueInput | TransactionItemExtraWhereUniqueInput[]
+  }
+
+  export type TransactionItemExtraUncheckedCreateNestedManyWithoutTransactionItemInput = {
+    create?: XOR<TransactionItemExtraCreateWithoutTransactionItemInput, TransactionItemExtraUncheckedCreateWithoutTransactionItemInput> | TransactionItemExtraCreateWithoutTransactionItemInput[] | TransactionItemExtraUncheckedCreateWithoutTransactionItemInput[]
+    connectOrCreate?: TransactionItemExtraCreateOrConnectWithoutTransactionItemInput | TransactionItemExtraCreateOrConnectWithoutTransactionItemInput[]
+    createMany?: TransactionItemExtraCreateManyTransactionItemInputEnvelope
+    connect?: TransactionItemExtraWhereUniqueInput | TransactionItemExtraWhereUniqueInput[]
+  }
+
   export type IntFieldUpdateOperationsInput = {
     set?: number
     increment?: number
@@ -21751,6 +27951,62 @@ export namespace Prisma {
     upsert?: ProductUpsertWithoutTransactionItemsInput
     connect?: ProductWhereUniqueInput
     update?: XOR<XOR<ProductUpdateToOneWithWhereWithoutTransactionItemsInput, ProductUpdateWithoutTransactionItemsInput>, ProductUncheckedUpdateWithoutTransactionItemsInput>
+  }
+
+  export type TransactionItemExtraUpdateManyWithoutTransactionItemNestedInput = {
+    create?: XOR<TransactionItemExtraCreateWithoutTransactionItemInput, TransactionItemExtraUncheckedCreateWithoutTransactionItemInput> | TransactionItemExtraCreateWithoutTransactionItemInput[] | TransactionItemExtraUncheckedCreateWithoutTransactionItemInput[]
+    connectOrCreate?: TransactionItemExtraCreateOrConnectWithoutTransactionItemInput | TransactionItemExtraCreateOrConnectWithoutTransactionItemInput[]
+    upsert?: TransactionItemExtraUpsertWithWhereUniqueWithoutTransactionItemInput | TransactionItemExtraUpsertWithWhereUniqueWithoutTransactionItemInput[]
+    createMany?: TransactionItemExtraCreateManyTransactionItemInputEnvelope
+    set?: TransactionItemExtraWhereUniqueInput | TransactionItemExtraWhereUniqueInput[]
+    disconnect?: TransactionItemExtraWhereUniqueInput | TransactionItemExtraWhereUniqueInput[]
+    delete?: TransactionItemExtraWhereUniqueInput | TransactionItemExtraWhereUniqueInput[]
+    connect?: TransactionItemExtraWhereUniqueInput | TransactionItemExtraWhereUniqueInput[]
+    update?: TransactionItemExtraUpdateWithWhereUniqueWithoutTransactionItemInput | TransactionItemExtraUpdateWithWhereUniqueWithoutTransactionItemInput[]
+    updateMany?: TransactionItemExtraUpdateManyWithWhereWithoutTransactionItemInput | TransactionItemExtraUpdateManyWithWhereWithoutTransactionItemInput[]
+    deleteMany?: TransactionItemExtraScalarWhereInput | TransactionItemExtraScalarWhereInput[]
+  }
+
+  export type TransactionItemExtraUncheckedUpdateManyWithoutTransactionItemNestedInput = {
+    create?: XOR<TransactionItemExtraCreateWithoutTransactionItemInput, TransactionItemExtraUncheckedCreateWithoutTransactionItemInput> | TransactionItemExtraCreateWithoutTransactionItemInput[] | TransactionItemExtraUncheckedCreateWithoutTransactionItemInput[]
+    connectOrCreate?: TransactionItemExtraCreateOrConnectWithoutTransactionItemInput | TransactionItemExtraCreateOrConnectWithoutTransactionItemInput[]
+    upsert?: TransactionItemExtraUpsertWithWhereUniqueWithoutTransactionItemInput | TransactionItemExtraUpsertWithWhereUniqueWithoutTransactionItemInput[]
+    createMany?: TransactionItemExtraCreateManyTransactionItemInputEnvelope
+    set?: TransactionItemExtraWhereUniqueInput | TransactionItemExtraWhereUniqueInput[]
+    disconnect?: TransactionItemExtraWhereUniqueInput | TransactionItemExtraWhereUniqueInput[]
+    delete?: TransactionItemExtraWhereUniqueInput | TransactionItemExtraWhereUniqueInput[]
+    connect?: TransactionItemExtraWhereUniqueInput | TransactionItemExtraWhereUniqueInput[]
+    update?: TransactionItemExtraUpdateWithWhereUniqueWithoutTransactionItemInput | TransactionItemExtraUpdateWithWhereUniqueWithoutTransactionItemInput[]
+    updateMany?: TransactionItemExtraUpdateManyWithWhereWithoutTransactionItemInput | TransactionItemExtraUpdateManyWithWhereWithoutTransactionItemInput[]
+    deleteMany?: TransactionItemExtraScalarWhereInput | TransactionItemExtraScalarWhereInput[]
+  }
+
+  export type TransactionItemCreateNestedOneWithoutSelectedExtrasInput = {
+    create?: XOR<TransactionItemCreateWithoutSelectedExtrasInput, TransactionItemUncheckedCreateWithoutSelectedExtrasInput>
+    connectOrCreate?: TransactionItemCreateOrConnectWithoutSelectedExtrasInput
+    connect?: TransactionItemWhereUniqueInput
+  }
+
+  export type ProductExtraOptionCreateNestedOneWithoutTransactionItemExtrasInput = {
+    create?: XOR<ProductExtraOptionCreateWithoutTransactionItemExtrasInput, ProductExtraOptionUncheckedCreateWithoutTransactionItemExtrasInput>
+    connectOrCreate?: ProductExtraOptionCreateOrConnectWithoutTransactionItemExtrasInput
+    connect?: ProductExtraOptionWhereUniqueInput
+  }
+
+  export type TransactionItemUpdateOneRequiredWithoutSelectedExtrasNestedInput = {
+    create?: XOR<TransactionItemCreateWithoutSelectedExtrasInput, TransactionItemUncheckedCreateWithoutSelectedExtrasInput>
+    connectOrCreate?: TransactionItemCreateOrConnectWithoutSelectedExtrasInput
+    upsert?: TransactionItemUpsertWithoutSelectedExtrasInput
+    connect?: TransactionItemWhereUniqueInput
+    update?: XOR<XOR<TransactionItemUpdateToOneWithWhereWithoutSelectedExtrasInput, TransactionItemUpdateWithoutSelectedExtrasInput>, TransactionItemUncheckedUpdateWithoutSelectedExtrasInput>
+  }
+
+  export type ProductExtraOptionUpdateOneRequiredWithoutTransactionItemExtrasNestedInput = {
+    create?: XOR<ProductExtraOptionCreateWithoutTransactionItemExtrasInput, ProductExtraOptionUncheckedCreateWithoutTransactionItemExtrasInput>
+    connectOrCreate?: ProductExtraOptionCreateOrConnectWithoutTransactionItemExtrasInput
+    upsert?: ProductExtraOptionUpsertWithoutTransactionItemExtrasInput
+    connect?: ProductExtraOptionWhereUniqueInput
+    update?: XOR<XOR<ProductExtraOptionUpdateToOneWithWhereWithoutTransactionItemExtrasInput, ProductExtraOptionUpdateWithoutTransactionItemExtrasInput>, ProductExtraOptionUncheckedUpdateWithoutTransactionItemExtrasInput>
   }
 
   export type NestedStringFilter<$PrismaModel = never> = {
@@ -21985,6 +28241,13 @@ export namespace Prisma {
     not?: NestedEnumPaymentStatusFilter<$PrismaModel> | $Enums.PaymentStatus
   }
 
+  export type NestedEnumTransactionTypeFilter<$PrismaModel = never> = {
+    equals?: $Enums.TransactionType | EnumTransactionTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.TransactionType[] | ListEnumTransactionTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.TransactionType[] | ListEnumTransactionTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumTransactionTypeFilter<$PrismaModel> | $Enums.TransactionType
+  }
+
   export type NestedEnumPaymentMethodTypeWithAggregatesFilter<$PrismaModel = never> = {
     equals?: $Enums.PaymentMethodType | EnumPaymentMethodTypeFieldRefInput<$PrismaModel>
     in?: $Enums.PaymentMethodType[] | ListEnumPaymentMethodTypeFieldRefInput<$PrismaModel>
@@ -22026,6 +28289,16 @@ export namespace Prisma {
     gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
     gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
     not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+  }
+
+  export type NestedEnumTransactionTypeWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.TransactionType | EnumTransactionTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.TransactionType[] | ListEnumTransactionTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.TransactionType[] | ListEnumTransactionTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumTransactionTypeWithAggregatesFilter<$PrismaModel> | $Enums.TransactionType
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumTransactionTypeFilter<$PrismaModel>
+    _max?: NestedEnumTransactionTypeFilter<$PrismaModel>
   }
 
   export type NestedEnumOrderStatusFilter<$PrismaModel = never> = {
@@ -22113,8 +28386,10 @@ export namespace Prisma {
     deletedAt?: Date | string | null
     transactionItems?: TransactionItemCreateNestedManyWithoutProductInput
     kitchens?: ProductKitchenCreateNestedManyWithoutProductInput
+    productExtraGroups?: ProductOnExtraGroupCreateNestedManyWithoutProductInput
     recipes?: RecipeCreateNestedManyWithoutProductInput
     category?: ProductCategoryCreateNestedOneWithoutProductsInput
+    ProductExtraGroup?: ProductExtraGroupCreateNestedManyWithoutProductInput
   }
 
   export type ProductUncheckedCreateWithoutCompanyInput = {
@@ -22131,7 +28406,9 @@ export namespace Prisma {
     deletedAt?: Date | string | null
     transactionItems?: TransactionItemUncheckedCreateNestedManyWithoutProductInput
     kitchens?: ProductKitchenUncheckedCreateNestedManyWithoutProductInput
+    productExtraGroups?: ProductOnExtraGroupUncheckedCreateNestedManyWithoutProductInput
     recipes?: RecipeUncheckedCreateNestedManyWithoutProductInput
+    ProductExtraGroup?: ProductExtraGroupUncheckedCreateNestedManyWithoutProductInput
   }
 
   export type ProductCreateOrConnectWithoutCompanyInput = {
@@ -22152,6 +28429,7 @@ export namespace Prisma {
     midtransOrderId?: string | null
     midtransPaymentData?: NullableJsonNullValueInput | InputJsonValue
     customerName?: string | null
+    type?: $Enums.TransactionType
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
@@ -22170,6 +28448,7 @@ export namespace Prisma {
     customerName?: string | null
     userId?: string | null
     tableId?: string | null
+    type?: $Enums.TransactionType
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
@@ -22397,6 +28676,7 @@ export namespace Prisma {
     userId?: StringNullableFilter<"Transaction"> | string | null
     companyId?: StringFilter<"Transaction"> | string
     tableId?: StringNullableFilter<"Transaction"> | string | null
+    type?: EnumTransactionTypeFilter<"Transaction"> | $Enums.TransactionType
     createdAt?: DateTimeFilter<"Transaction"> | Date | string
     updatedAt?: DateTimeFilter<"Transaction"> | Date | string
     deletedAt?: DateTimeNullableFilter<"Transaction"> | Date | string | null
@@ -22581,6 +28861,7 @@ export namespace Prisma {
     midtransOrderId?: string | null
     midtransPaymentData?: NullableJsonNullValueInput | InputJsonValue
     customerName?: string | null
+    type?: $Enums.TransactionType
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
@@ -22599,6 +28880,7 @@ export namespace Prisma {
     customerName?: string | null
     companyId: string
     tableId?: string | null
+    type?: $Enums.TransactionType
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
@@ -22923,6 +29205,7 @@ export namespace Prisma {
     midtransOrderId?: string | null
     midtransPaymentData?: NullableJsonNullValueInput | InputJsonValue
     customerName?: string | null
+    type?: $Enums.TransactionType
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
@@ -22941,6 +29224,7 @@ export namespace Prisma {
     customerName?: string | null
     userId?: string | null
     companyId: string
+    type?: $Enums.TransactionType
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
@@ -23187,6 +29471,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     deletedAt?: Date | string | null
     transaction: TransactionCreateNestedOneWithoutItemsInput
+    selectedExtras?: TransactionItemExtraCreateNestedManyWithoutTransactionItemInput
   }
 
   export type TransactionItemUncheckedCreateWithoutProductInput = {
@@ -23197,6 +29482,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
+    selectedExtras?: TransactionItemExtraUncheckedCreateNestedManyWithoutTransactionItemInput
   }
 
   export type TransactionItemCreateOrConnectWithoutProductInput = {
@@ -23232,6 +29518,30 @@ export namespace Prisma {
 
   export type ProductKitchenCreateManyProductInputEnvelope = {
     data: ProductKitchenCreateManyProductInput | ProductKitchenCreateManyProductInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type ProductOnExtraGroupCreateWithoutProductInput = {
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    deletedAt?: Date | string | null
+    extraGroup: ProductExtraGroupCreateNestedOneWithoutProductExtraGroupsInput
+  }
+
+  export type ProductOnExtraGroupUncheckedCreateWithoutProductInput = {
+    extraGroupId: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    deletedAt?: Date | string | null
+  }
+
+  export type ProductOnExtraGroupCreateOrConnectWithoutProductInput = {
+    where: ProductOnExtraGroupWhereUniqueInput
+    create: XOR<ProductOnExtraGroupCreateWithoutProductInput, ProductOnExtraGroupUncheckedCreateWithoutProductInput>
+  }
+
+  export type ProductOnExtraGroupCreateManyProductInputEnvelope = {
+    data: ProductOnExtraGroupCreateManyProductInput | ProductOnExtraGroupCreateManyProductInput[]
     skipDuplicates?: boolean
   }
 
@@ -23284,6 +29594,36 @@ export namespace Prisma {
   export type ProductCategoryCreateOrConnectWithoutProductsInput = {
     where: ProductCategoryWhereUniqueInput
     create: XOR<ProductCategoryCreateWithoutProductsInput, ProductCategoryUncheckedCreateWithoutProductsInput>
+  }
+
+  export type ProductExtraGroupCreateWithoutProductInput = {
+    id?: string
+    name: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    deletedAt?: Date | string | null
+    options?: ProductExtraOptionCreateNestedManyWithoutExtraGroupInput
+    productExtraGroups?: ProductOnExtraGroupCreateNestedManyWithoutExtraGroupInput
+  }
+
+  export type ProductExtraGroupUncheckedCreateWithoutProductInput = {
+    id?: string
+    name: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    deletedAt?: Date | string | null
+    options?: ProductExtraOptionUncheckedCreateNestedManyWithoutExtraGroupInput
+    productExtraGroups?: ProductOnExtraGroupUncheckedCreateNestedManyWithoutExtraGroupInput
+  }
+
+  export type ProductExtraGroupCreateOrConnectWithoutProductInput = {
+    where: ProductExtraGroupWhereUniqueInput
+    create: XOR<ProductExtraGroupCreateWithoutProductInput, ProductExtraGroupUncheckedCreateWithoutProductInput>
+  }
+
+  export type ProductExtraGroupCreateManyProductInputEnvelope = {
+    data: ProductExtraGroupCreateManyProductInput | ProductExtraGroupCreateManyProductInput[]
+    skipDuplicates?: boolean
   }
 
   export type CompanyUpsertWithoutProductsInput = {
@@ -23373,6 +29713,33 @@ export namespace Prisma {
     data: XOR<ProductKitchenUpdateManyMutationInput, ProductKitchenUncheckedUpdateManyWithoutProductInput>
   }
 
+  export type ProductOnExtraGroupUpsertWithWhereUniqueWithoutProductInput = {
+    where: ProductOnExtraGroupWhereUniqueInput
+    update: XOR<ProductOnExtraGroupUpdateWithoutProductInput, ProductOnExtraGroupUncheckedUpdateWithoutProductInput>
+    create: XOR<ProductOnExtraGroupCreateWithoutProductInput, ProductOnExtraGroupUncheckedCreateWithoutProductInput>
+  }
+
+  export type ProductOnExtraGroupUpdateWithWhereUniqueWithoutProductInput = {
+    where: ProductOnExtraGroupWhereUniqueInput
+    data: XOR<ProductOnExtraGroupUpdateWithoutProductInput, ProductOnExtraGroupUncheckedUpdateWithoutProductInput>
+  }
+
+  export type ProductOnExtraGroupUpdateManyWithWhereWithoutProductInput = {
+    where: ProductOnExtraGroupScalarWhereInput
+    data: XOR<ProductOnExtraGroupUpdateManyMutationInput, ProductOnExtraGroupUncheckedUpdateManyWithoutProductInput>
+  }
+
+  export type ProductOnExtraGroupScalarWhereInput = {
+    AND?: ProductOnExtraGroupScalarWhereInput | ProductOnExtraGroupScalarWhereInput[]
+    OR?: ProductOnExtraGroupScalarWhereInput[]
+    NOT?: ProductOnExtraGroupScalarWhereInput | ProductOnExtraGroupScalarWhereInput[]
+    productId?: StringFilter<"ProductOnExtraGroup"> | string
+    extraGroupId?: StringFilter<"ProductOnExtraGroup"> | string
+    createdAt?: DateTimeFilter<"ProductOnExtraGroup"> | Date | string
+    updatedAt?: DateTimeFilter<"ProductOnExtraGroup"> | Date | string
+    deletedAt?: DateTimeNullableFilter<"ProductOnExtraGroup"> | Date | string | null
+  }
+
   export type RecipeUpsertWithWhereUniqueWithoutProductInput = {
     where: RecipeWhereUniqueInput
     update: XOR<RecipeUpdateWithoutProductInput, RecipeUncheckedUpdateWithoutProductInput>
@@ -23431,6 +29798,486 @@ export namespace Prisma {
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
+  export type ProductExtraGroupUpsertWithWhereUniqueWithoutProductInput = {
+    where: ProductExtraGroupWhereUniqueInput
+    update: XOR<ProductExtraGroupUpdateWithoutProductInput, ProductExtraGroupUncheckedUpdateWithoutProductInput>
+    create: XOR<ProductExtraGroupCreateWithoutProductInput, ProductExtraGroupUncheckedCreateWithoutProductInput>
+  }
+
+  export type ProductExtraGroupUpdateWithWhereUniqueWithoutProductInput = {
+    where: ProductExtraGroupWhereUniqueInput
+    data: XOR<ProductExtraGroupUpdateWithoutProductInput, ProductExtraGroupUncheckedUpdateWithoutProductInput>
+  }
+
+  export type ProductExtraGroupUpdateManyWithWhereWithoutProductInput = {
+    where: ProductExtraGroupScalarWhereInput
+    data: XOR<ProductExtraGroupUpdateManyMutationInput, ProductExtraGroupUncheckedUpdateManyWithoutProductInput>
+  }
+
+  export type ProductExtraGroupScalarWhereInput = {
+    AND?: ProductExtraGroupScalarWhereInput | ProductExtraGroupScalarWhereInput[]
+    OR?: ProductExtraGroupScalarWhereInput[]
+    NOT?: ProductExtraGroupScalarWhereInput | ProductExtraGroupScalarWhereInput[]
+    id?: StringFilter<"ProductExtraGroup"> | string
+    name?: StringFilter<"ProductExtraGroup"> | string
+    companyId?: StringFilter<"ProductExtraGroup"> | string
+    createdAt?: DateTimeFilter<"ProductExtraGroup"> | Date | string
+    updatedAt?: DateTimeFilter<"ProductExtraGroup"> | Date | string
+    deletedAt?: DateTimeNullableFilter<"ProductExtraGroup"> | Date | string | null
+  }
+
+  export type ProductCreateWithoutProductExtraGroupInput = {
+    id?: string
+    name: string
+    price: Decimal | DecimalJsLike | number | string
+    image?: string | null
+    description?: string | null
+    closeOrder?: boolean
+    stock?: number | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    deletedAt?: Date | string | null
+    company: CompanyCreateNestedOneWithoutProductsInput
+    transactionItems?: TransactionItemCreateNestedManyWithoutProductInput
+    kitchens?: ProductKitchenCreateNestedManyWithoutProductInput
+    productExtraGroups?: ProductOnExtraGroupCreateNestedManyWithoutProductInput
+    recipes?: RecipeCreateNestedManyWithoutProductInput
+    category?: ProductCategoryCreateNestedOneWithoutProductsInput
+  }
+
+  export type ProductUncheckedCreateWithoutProductExtraGroupInput = {
+    id?: string
+    name: string
+    price: Decimal | DecimalJsLike | number | string
+    image?: string | null
+    description?: string | null
+    closeOrder?: boolean
+    stock?: number | null
+    categoryId: string
+    companyId: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    deletedAt?: Date | string | null
+    transactionItems?: TransactionItemUncheckedCreateNestedManyWithoutProductInput
+    kitchens?: ProductKitchenUncheckedCreateNestedManyWithoutProductInput
+    productExtraGroups?: ProductOnExtraGroupUncheckedCreateNestedManyWithoutProductInput
+    recipes?: RecipeUncheckedCreateNestedManyWithoutProductInput
+  }
+
+  export type ProductCreateOrConnectWithoutProductExtraGroupInput = {
+    where: ProductWhereUniqueInput
+    create: XOR<ProductCreateWithoutProductExtraGroupInput, ProductUncheckedCreateWithoutProductExtraGroupInput>
+  }
+
+  export type ProductExtraOptionCreateWithoutExtraGroupInput = {
+    id?: string
+    name: string
+    priceAdjustment: Decimal | DecimalJsLike | number | string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    deletedAt?: Date | string | null
+    transactionItemExtras?: TransactionItemExtraCreateNestedManyWithoutProductExtraOptionInput
+  }
+
+  export type ProductExtraOptionUncheckedCreateWithoutExtraGroupInput = {
+    id?: string
+    name: string
+    priceAdjustment: Decimal | DecimalJsLike | number | string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    deletedAt?: Date | string | null
+    transactionItemExtras?: TransactionItemExtraUncheckedCreateNestedManyWithoutProductExtraOptionInput
+  }
+
+  export type ProductExtraOptionCreateOrConnectWithoutExtraGroupInput = {
+    where: ProductExtraOptionWhereUniqueInput
+    create: XOR<ProductExtraOptionCreateWithoutExtraGroupInput, ProductExtraOptionUncheckedCreateWithoutExtraGroupInput>
+  }
+
+  export type ProductExtraOptionCreateManyExtraGroupInputEnvelope = {
+    data: ProductExtraOptionCreateManyExtraGroupInput | ProductExtraOptionCreateManyExtraGroupInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type ProductOnExtraGroupCreateWithoutExtraGroupInput = {
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    deletedAt?: Date | string | null
+    product: ProductCreateNestedOneWithoutProductExtraGroupsInput
+  }
+
+  export type ProductOnExtraGroupUncheckedCreateWithoutExtraGroupInput = {
+    productId: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    deletedAt?: Date | string | null
+  }
+
+  export type ProductOnExtraGroupCreateOrConnectWithoutExtraGroupInput = {
+    where: ProductOnExtraGroupWhereUniqueInput
+    create: XOR<ProductOnExtraGroupCreateWithoutExtraGroupInput, ProductOnExtraGroupUncheckedCreateWithoutExtraGroupInput>
+  }
+
+  export type ProductOnExtraGroupCreateManyExtraGroupInputEnvelope = {
+    data: ProductOnExtraGroupCreateManyExtraGroupInput | ProductOnExtraGroupCreateManyExtraGroupInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type ProductUpsertWithoutProductExtraGroupInput = {
+    update: XOR<ProductUpdateWithoutProductExtraGroupInput, ProductUncheckedUpdateWithoutProductExtraGroupInput>
+    create: XOR<ProductCreateWithoutProductExtraGroupInput, ProductUncheckedCreateWithoutProductExtraGroupInput>
+    where?: ProductWhereInput
+  }
+
+  export type ProductUpdateToOneWithWhereWithoutProductExtraGroupInput = {
+    where?: ProductWhereInput
+    data: XOR<ProductUpdateWithoutProductExtraGroupInput, ProductUncheckedUpdateWithoutProductExtraGroupInput>
+  }
+
+  export type ProductUpdateWithoutProductExtraGroupInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    price?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    closeOrder?: BoolFieldUpdateOperationsInput | boolean
+    stock?: NullableIntFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    company?: CompanyUpdateOneRequiredWithoutProductsNestedInput
+    transactionItems?: TransactionItemUpdateManyWithoutProductNestedInput
+    kitchens?: ProductKitchenUpdateManyWithoutProductNestedInput
+    productExtraGroups?: ProductOnExtraGroupUpdateManyWithoutProductNestedInput
+    recipes?: RecipeUpdateManyWithoutProductNestedInput
+    category?: ProductCategoryUpdateOneWithoutProductsNestedInput
+  }
+
+  export type ProductUncheckedUpdateWithoutProductExtraGroupInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    price?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    closeOrder?: BoolFieldUpdateOperationsInput | boolean
+    stock?: NullableIntFieldUpdateOperationsInput | number | null
+    categoryId?: StringFieldUpdateOperationsInput | string
+    companyId?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    transactionItems?: TransactionItemUncheckedUpdateManyWithoutProductNestedInput
+    kitchens?: ProductKitchenUncheckedUpdateManyWithoutProductNestedInput
+    productExtraGroups?: ProductOnExtraGroupUncheckedUpdateManyWithoutProductNestedInput
+    recipes?: RecipeUncheckedUpdateManyWithoutProductNestedInput
+  }
+
+  export type ProductExtraOptionUpsertWithWhereUniqueWithoutExtraGroupInput = {
+    where: ProductExtraOptionWhereUniqueInput
+    update: XOR<ProductExtraOptionUpdateWithoutExtraGroupInput, ProductExtraOptionUncheckedUpdateWithoutExtraGroupInput>
+    create: XOR<ProductExtraOptionCreateWithoutExtraGroupInput, ProductExtraOptionUncheckedCreateWithoutExtraGroupInput>
+  }
+
+  export type ProductExtraOptionUpdateWithWhereUniqueWithoutExtraGroupInput = {
+    where: ProductExtraOptionWhereUniqueInput
+    data: XOR<ProductExtraOptionUpdateWithoutExtraGroupInput, ProductExtraOptionUncheckedUpdateWithoutExtraGroupInput>
+  }
+
+  export type ProductExtraOptionUpdateManyWithWhereWithoutExtraGroupInput = {
+    where: ProductExtraOptionScalarWhereInput
+    data: XOR<ProductExtraOptionUpdateManyMutationInput, ProductExtraOptionUncheckedUpdateManyWithoutExtraGroupInput>
+  }
+
+  export type ProductExtraOptionScalarWhereInput = {
+    AND?: ProductExtraOptionScalarWhereInput | ProductExtraOptionScalarWhereInput[]
+    OR?: ProductExtraOptionScalarWhereInput[]
+    NOT?: ProductExtraOptionScalarWhereInput | ProductExtraOptionScalarWhereInput[]
+    id?: StringFilter<"ProductExtraOption"> | string
+    name?: StringFilter<"ProductExtraOption"> | string
+    priceAdjustment?: DecimalFilter<"ProductExtraOption"> | Decimal | DecimalJsLike | number | string
+    extraGroupId?: StringFilter<"ProductExtraOption"> | string
+    createdAt?: DateTimeFilter<"ProductExtraOption"> | Date | string
+    updatedAt?: DateTimeFilter<"ProductExtraOption"> | Date | string
+    deletedAt?: DateTimeNullableFilter<"ProductExtraOption"> | Date | string | null
+  }
+
+  export type ProductOnExtraGroupUpsertWithWhereUniqueWithoutExtraGroupInput = {
+    where: ProductOnExtraGroupWhereUniqueInput
+    update: XOR<ProductOnExtraGroupUpdateWithoutExtraGroupInput, ProductOnExtraGroupUncheckedUpdateWithoutExtraGroupInput>
+    create: XOR<ProductOnExtraGroupCreateWithoutExtraGroupInput, ProductOnExtraGroupUncheckedCreateWithoutExtraGroupInput>
+  }
+
+  export type ProductOnExtraGroupUpdateWithWhereUniqueWithoutExtraGroupInput = {
+    where: ProductOnExtraGroupWhereUniqueInput
+    data: XOR<ProductOnExtraGroupUpdateWithoutExtraGroupInput, ProductOnExtraGroupUncheckedUpdateWithoutExtraGroupInput>
+  }
+
+  export type ProductOnExtraGroupUpdateManyWithWhereWithoutExtraGroupInput = {
+    where: ProductOnExtraGroupScalarWhereInput
+    data: XOR<ProductOnExtraGroupUpdateManyMutationInput, ProductOnExtraGroupUncheckedUpdateManyWithoutExtraGroupInput>
+  }
+
+  export type ProductExtraGroupCreateWithoutOptionsInput = {
+    id?: string
+    name: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    deletedAt?: Date | string | null
+    product: ProductCreateNestedOneWithoutProductExtraGroupInput
+    productExtraGroups?: ProductOnExtraGroupCreateNestedManyWithoutExtraGroupInput
+  }
+
+  export type ProductExtraGroupUncheckedCreateWithoutOptionsInput = {
+    id?: string
+    name: string
+    companyId: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    deletedAt?: Date | string | null
+    productExtraGroups?: ProductOnExtraGroupUncheckedCreateNestedManyWithoutExtraGroupInput
+  }
+
+  export type ProductExtraGroupCreateOrConnectWithoutOptionsInput = {
+    where: ProductExtraGroupWhereUniqueInput
+    create: XOR<ProductExtraGroupCreateWithoutOptionsInput, ProductExtraGroupUncheckedCreateWithoutOptionsInput>
+  }
+
+  export type TransactionItemExtraCreateWithoutProductExtraOptionInput = {
+    id?: string
+    priceAdjustmentAtTime: Decimal | DecimalJsLike | number | string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    deletedAt?: Date | string | null
+    transactionItem: TransactionItemCreateNestedOneWithoutSelectedExtrasInput
+  }
+
+  export type TransactionItemExtraUncheckedCreateWithoutProductExtraOptionInput = {
+    id?: string
+    transactionItemId: string
+    priceAdjustmentAtTime: Decimal | DecimalJsLike | number | string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    deletedAt?: Date | string | null
+  }
+
+  export type TransactionItemExtraCreateOrConnectWithoutProductExtraOptionInput = {
+    where: TransactionItemExtraWhereUniqueInput
+    create: XOR<TransactionItemExtraCreateWithoutProductExtraOptionInput, TransactionItemExtraUncheckedCreateWithoutProductExtraOptionInput>
+  }
+
+  export type TransactionItemExtraCreateManyProductExtraOptionInputEnvelope = {
+    data: TransactionItemExtraCreateManyProductExtraOptionInput | TransactionItemExtraCreateManyProductExtraOptionInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type ProductExtraGroupUpsertWithoutOptionsInput = {
+    update: XOR<ProductExtraGroupUpdateWithoutOptionsInput, ProductExtraGroupUncheckedUpdateWithoutOptionsInput>
+    create: XOR<ProductExtraGroupCreateWithoutOptionsInput, ProductExtraGroupUncheckedCreateWithoutOptionsInput>
+    where?: ProductExtraGroupWhereInput
+  }
+
+  export type ProductExtraGroupUpdateToOneWithWhereWithoutOptionsInput = {
+    where?: ProductExtraGroupWhereInput
+    data: XOR<ProductExtraGroupUpdateWithoutOptionsInput, ProductExtraGroupUncheckedUpdateWithoutOptionsInput>
+  }
+
+  export type ProductExtraGroupUpdateWithoutOptionsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    product?: ProductUpdateOneRequiredWithoutProductExtraGroupNestedInput
+    productExtraGroups?: ProductOnExtraGroupUpdateManyWithoutExtraGroupNestedInput
+  }
+
+  export type ProductExtraGroupUncheckedUpdateWithoutOptionsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    companyId?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    productExtraGroups?: ProductOnExtraGroupUncheckedUpdateManyWithoutExtraGroupNestedInput
+  }
+
+  export type TransactionItemExtraUpsertWithWhereUniqueWithoutProductExtraOptionInput = {
+    where: TransactionItemExtraWhereUniqueInput
+    update: XOR<TransactionItemExtraUpdateWithoutProductExtraOptionInput, TransactionItemExtraUncheckedUpdateWithoutProductExtraOptionInput>
+    create: XOR<TransactionItemExtraCreateWithoutProductExtraOptionInput, TransactionItemExtraUncheckedCreateWithoutProductExtraOptionInput>
+  }
+
+  export type TransactionItemExtraUpdateWithWhereUniqueWithoutProductExtraOptionInput = {
+    where: TransactionItemExtraWhereUniqueInput
+    data: XOR<TransactionItemExtraUpdateWithoutProductExtraOptionInput, TransactionItemExtraUncheckedUpdateWithoutProductExtraOptionInput>
+  }
+
+  export type TransactionItemExtraUpdateManyWithWhereWithoutProductExtraOptionInput = {
+    where: TransactionItemExtraScalarWhereInput
+    data: XOR<TransactionItemExtraUpdateManyMutationInput, TransactionItemExtraUncheckedUpdateManyWithoutProductExtraOptionInput>
+  }
+
+  export type TransactionItemExtraScalarWhereInput = {
+    AND?: TransactionItemExtraScalarWhereInput | TransactionItemExtraScalarWhereInput[]
+    OR?: TransactionItemExtraScalarWhereInput[]
+    NOT?: TransactionItemExtraScalarWhereInput | TransactionItemExtraScalarWhereInput[]
+    id?: StringFilter<"TransactionItemExtra"> | string
+    transactionItemId?: StringFilter<"TransactionItemExtra"> | string
+    productExtraOptionId?: StringFilter<"TransactionItemExtra"> | string
+    priceAdjustmentAtTime?: DecimalFilter<"TransactionItemExtra"> | Decimal | DecimalJsLike | number | string
+    createdAt?: DateTimeFilter<"TransactionItemExtra"> | Date | string
+    updatedAt?: DateTimeFilter<"TransactionItemExtra"> | Date | string
+    deletedAt?: DateTimeNullableFilter<"TransactionItemExtra"> | Date | string | null
+  }
+
+  export type ProductCreateWithoutProductExtraGroupsInput = {
+    id?: string
+    name: string
+    price: Decimal | DecimalJsLike | number | string
+    image?: string | null
+    description?: string | null
+    closeOrder?: boolean
+    stock?: number | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    deletedAt?: Date | string | null
+    company: CompanyCreateNestedOneWithoutProductsInput
+    transactionItems?: TransactionItemCreateNestedManyWithoutProductInput
+    kitchens?: ProductKitchenCreateNestedManyWithoutProductInput
+    recipes?: RecipeCreateNestedManyWithoutProductInput
+    category?: ProductCategoryCreateNestedOneWithoutProductsInput
+    ProductExtraGroup?: ProductExtraGroupCreateNestedManyWithoutProductInput
+  }
+
+  export type ProductUncheckedCreateWithoutProductExtraGroupsInput = {
+    id?: string
+    name: string
+    price: Decimal | DecimalJsLike | number | string
+    image?: string | null
+    description?: string | null
+    closeOrder?: boolean
+    stock?: number | null
+    categoryId: string
+    companyId: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    deletedAt?: Date | string | null
+    transactionItems?: TransactionItemUncheckedCreateNestedManyWithoutProductInput
+    kitchens?: ProductKitchenUncheckedCreateNestedManyWithoutProductInput
+    recipes?: RecipeUncheckedCreateNestedManyWithoutProductInput
+    ProductExtraGroup?: ProductExtraGroupUncheckedCreateNestedManyWithoutProductInput
+  }
+
+  export type ProductCreateOrConnectWithoutProductExtraGroupsInput = {
+    where: ProductWhereUniqueInput
+    create: XOR<ProductCreateWithoutProductExtraGroupsInput, ProductUncheckedCreateWithoutProductExtraGroupsInput>
+  }
+
+  export type ProductExtraGroupCreateWithoutProductExtraGroupsInput = {
+    id?: string
+    name: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    deletedAt?: Date | string | null
+    product: ProductCreateNestedOneWithoutProductExtraGroupInput
+    options?: ProductExtraOptionCreateNestedManyWithoutExtraGroupInput
+  }
+
+  export type ProductExtraGroupUncheckedCreateWithoutProductExtraGroupsInput = {
+    id?: string
+    name: string
+    companyId: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    deletedAt?: Date | string | null
+    options?: ProductExtraOptionUncheckedCreateNestedManyWithoutExtraGroupInput
+  }
+
+  export type ProductExtraGroupCreateOrConnectWithoutProductExtraGroupsInput = {
+    where: ProductExtraGroupWhereUniqueInput
+    create: XOR<ProductExtraGroupCreateWithoutProductExtraGroupsInput, ProductExtraGroupUncheckedCreateWithoutProductExtraGroupsInput>
+  }
+
+  export type ProductUpsertWithoutProductExtraGroupsInput = {
+    update: XOR<ProductUpdateWithoutProductExtraGroupsInput, ProductUncheckedUpdateWithoutProductExtraGroupsInput>
+    create: XOR<ProductCreateWithoutProductExtraGroupsInput, ProductUncheckedCreateWithoutProductExtraGroupsInput>
+    where?: ProductWhereInput
+  }
+
+  export type ProductUpdateToOneWithWhereWithoutProductExtraGroupsInput = {
+    where?: ProductWhereInput
+    data: XOR<ProductUpdateWithoutProductExtraGroupsInput, ProductUncheckedUpdateWithoutProductExtraGroupsInput>
+  }
+
+  export type ProductUpdateWithoutProductExtraGroupsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    price?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    closeOrder?: BoolFieldUpdateOperationsInput | boolean
+    stock?: NullableIntFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    company?: CompanyUpdateOneRequiredWithoutProductsNestedInput
+    transactionItems?: TransactionItemUpdateManyWithoutProductNestedInput
+    kitchens?: ProductKitchenUpdateManyWithoutProductNestedInput
+    recipes?: RecipeUpdateManyWithoutProductNestedInput
+    category?: ProductCategoryUpdateOneWithoutProductsNestedInput
+    ProductExtraGroup?: ProductExtraGroupUpdateManyWithoutProductNestedInput
+  }
+
+  export type ProductUncheckedUpdateWithoutProductExtraGroupsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    price?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    closeOrder?: BoolFieldUpdateOperationsInput | boolean
+    stock?: NullableIntFieldUpdateOperationsInput | number | null
+    categoryId?: StringFieldUpdateOperationsInput | string
+    companyId?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    transactionItems?: TransactionItemUncheckedUpdateManyWithoutProductNestedInput
+    kitchens?: ProductKitchenUncheckedUpdateManyWithoutProductNestedInput
+    recipes?: RecipeUncheckedUpdateManyWithoutProductNestedInput
+    ProductExtraGroup?: ProductExtraGroupUncheckedUpdateManyWithoutProductNestedInput
+  }
+
+  export type ProductExtraGroupUpsertWithoutProductExtraGroupsInput = {
+    update: XOR<ProductExtraGroupUpdateWithoutProductExtraGroupsInput, ProductExtraGroupUncheckedUpdateWithoutProductExtraGroupsInput>
+    create: XOR<ProductExtraGroupCreateWithoutProductExtraGroupsInput, ProductExtraGroupUncheckedCreateWithoutProductExtraGroupsInput>
+    where?: ProductExtraGroupWhereInput
+  }
+
+  export type ProductExtraGroupUpdateToOneWithWhereWithoutProductExtraGroupsInput = {
+    where?: ProductExtraGroupWhereInput
+    data: XOR<ProductExtraGroupUpdateWithoutProductExtraGroupsInput, ProductExtraGroupUncheckedUpdateWithoutProductExtraGroupsInput>
+  }
+
+  export type ProductExtraGroupUpdateWithoutProductExtraGroupsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    product?: ProductUpdateOneRequiredWithoutProductExtraGroupNestedInput
+    options?: ProductExtraOptionUpdateManyWithoutExtraGroupNestedInput
+  }
+
+  export type ProductExtraGroupUncheckedUpdateWithoutProductExtraGroupsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    companyId?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    options?: ProductExtraOptionUncheckedUpdateManyWithoutExtraGroupNestedInput
+  }
+
   export type CompanyCreateWithoutProductCategorysInput = {
     id?: string
     name: string
@@ -23480,7 +30327,9 @@ export namespace Prisma {
     company: CompanyCreateNestedOneWithoutProductsInput
     transactionItems?: TransactionItemCreateNestedManyWithoutProductInput
     kitchens?: ProductKitchenCreateNestedManyWithoutProductInput
+    productExtraGroups?: ProductOnExtraGroupCreateNestedManyWithoutProductInput
     recipes?: RecipeCreateNestedManyWithoutProductInput
+    ProductExtraGroup?: ProductExtraGroupCreateNestedManyWithoutProductInput
   }
 
   export type ProductUncheckedCreateWithoutCategoryInput = {
@@ -23497,7 +30346,9 @@ export namespace Prisma {
     deletedAt?: Date | string | null
     transactionItems?: TransactionItemUncheckedCreateNestedManyWithoutProductInput
     kitchens?: ProductKitchenUncheckedCreateNestedManyWithoutProductInput
+    productExtraGroups?: ProductOnExtraGroupUncheckedCreateNestedManyWithoutProductInput
     recipes?: RecipeUncheckedCreateNestedManyWithoutProductInput
+    ProductExtraGroup?: ProductExtraGroupUncheckedCreateNestedManyWithoutProductInput
   }
 
   export type ProductCreateOrConnectWithoutCategoryInput = {
@@ -23701,7 +30552,9 @@ export namespace Prisma {
     company: CompanyCreateNestedOneWithoutProductsInput
     transactionItems?: TransactionItemCreateNestedManyWithoutProductInput
     kitchens?: ProductKitchenCreateNestedManyWithoutProductInput
+    productExtraGroups?: ProductOnExtraGroupCreateNestedManyWithoutProductInput
     category?: ProductCategoryCreateNestedOneWithoutProductsInput
+    ProductExtraGroup?: ProductExtraGroupCreateNestedManyWithoutProductInput
   }
 
   export type ProductUncheckedCreateWithoutRecipesInput = {
@@ -23719,6 +30572,8 @@ export namespace Prisma {
     deletedAt?: Date | string | null
     transactionItems?: TransactionItemUncheckedCreateNestedManyWithoutProductInput
     kitchens?: ProductKitchenUncheckedCreateNestedManyWithoutProductInput
+    productExtraGroups?: ProductOnExtraGroupUncheckedCreateNestedManyWithoutProductInput
+    ProductExtraGroup?: ProductExtraGroupUncheckedCreateNestedManyWithoutProductInput
   }
 
   export type ProductCreateOrConnectWithoutRecipesInput = {
@@ -23778,7 +30633,9 @@ export namespace Prisma {
     company?: CompanyUpdateOneRequiredWithoutProductsNestedInput
     transactionItems?: TransactionItemUpdateManyWithoutProductNestedInput
     kitchens?: ProductKitchenUpdateManyWithoutProductNestedInput
+    productExtraGroups?: ProductOnExtraGroupUpdateManyWithoutProductNestedInput
     category?: ProductCategoryUpdateOneWithoutProductsNestedInput
+    ProductExtraGroup?: ProductExtraGroupUpdateManyWithoutProductNestedInput
   }
 
   export type ProductUncheckedUpdateWithoutRecipesInput = {
@@ -23796,6 +30653,8 @@ export namespace Prisma {
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     transactionItems?: TransactionItemUncheckedUpdateManyWithoutProductNestedInput
     kitchens?: ProductKitchenUncheckedUpdateManyWithoutProductNestedInput
+    productExtraGroups?: ProductOnExtraGroupUncheckedUpdateManyWithoutProductNestedInput
+    ProductExtraGroup?: ProductExtraGroupUncheckedUpdateManyWithoutProductNestedInput
   }
 
   export type RawMaterialUpsertWithoutRecipesInput = {
@@ -23844,8 +30703,10 @@ export namespace Prisma {
     deletedAt?: Date | string | null
     company: CompanyCreateNestedOneWithoutProductsInput
     transactionItems?: TransactionItemCreateNestedManyWithoutProductInput
+    productExtraGroups?: ProductOnExtraGroupCreateNestedManyWithoutProductInput
     recipes?: RecipeCreateNestedManyWithoutProductInput
     category?: ProductCategoryCreateNestedOneWithoutProductsInput
+    ProductExtraGroup?: ProductExtraGroupCreateNestedManyWithoutProductInput
   }
 
   export type ProductUncheckedCreateWithoutKitchensInput = {
@@ -23862,7 +30723,9 @@ export namespace Prisma {
     updatedAt?: Date | string
     deletedAt?: Date | string | null
     transactionItems?: TransactionItemUncheckedCreateNestedManyWithoutProductInput
+    productExtraGroups?: ProductOnExtraGroupUncheckedCreateNestedManyWithoutProductInput
     recipes?: RecipeUncheckedCreateNestedManyWithoutProductInput
+    ProductExtraGroup?: ProductExtraGroupUncheckedCreateNestedManyWithoutProductInput
   }
 
   export type ProductCreateOrConnectWithoutKitchensInput = {
@@ -23917,8 +30780,10 @@ export namespace Prisma {
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     company?: CompanyUpdateOneRequiredWithoutProductsNestedInput
     transactionItems?: TransactionItemUpdateManyWithoutProductNestedInput
+    productExtraGroups?: ProductOnExtraGroupUpdateManyWithoutProductNestedInput
     recipes?: RecipeUpdateManyWithoutProductNestedInput
     category?: ProductCategoryUpdateOneWithoutProductsNestedInput
+    ProductExtraGroup?: ProductExtraGroupUpdateManyWithoutProductNestedInput
   }
 
   export type ProductUncheckedUpdateWithoutKitchensInput = {
@@ -23935,7 +30800,9 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     transactionItems?: TransactionItemUncheckedUpdateManyWithoutProductNestedInput
+    productExtraGroups?: ProductOnExtraGroupUncheckedUpdateManyWithoutProductNestedInput
     recipes?: RecipeUncheckedUpdateManyWithoutProductNestedInput
+    ProductExtraGroup?: ProductExtraGroupUncheckedUpdateManyWithoutProductNestedInput
   }
 
   export type KitchenUpsertWithoutProductsInput = {
@@ -24004,6 +30871,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     deletedAt?: Date | string | null
     product: ProductCreateNestedOneWithoutTransactionItemsInput
+    selectedExtras?: TransactionItemExtraCreateNestedManyWithoutTransactionItemInput
   }
 
   export type TransactionItemUncheckedCreateWithoutTransactionInput = {
@@ -24014,6 +30882,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
+    selectedExtras?: TransactionItemExtraUncheckedCreateNestedManyWithoutTransactionItemInput
   }
 
   export type TransactionItemCreateOrConnectWithoutTransactionInput = {
@@ -24217,6 +31086,7 @@ export namespace Prisma {
     midtransOrderId?: string | null
     midtransPaymentData?: NullableJsonNullValueInput | InputJsonValue
     customerName?: string | null
+    type?: $Enums.TransactionType
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
@@ -24236,6 +31106,7 @@ export namespace Prisma {
     userId?: string | null
     companyId: string
     tableId?: string | null
+    type?: $Enums.TransactionType
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
@@ -24259,8 +31130,10 @@ export namespace Prisma {
     deletedAt?: Date | string | null
     company: CompanyCreateNestedOneWithoutProductsInput
     kitchens?: ProductKitchenCreateNestedManyWithoutProductInput
+    productExtraGroups?: ProductOnExtraGroupCreateNestedManyWithoutProductInput
     recipes?: RecipeCreateNestedManyWithoutProductInput
     category?: ProductCategoryCreateNestedOneWithoutProductsInput
+    ProductExtraGroup?: ProductExtraGroupCreateNestedManyWithoutProductInput
   }
 
   export type ProductUncheckedCreateWithoutTransactionItemsInput = {
@@ -24277,12 +31150,42 @@ export namespace Prisma {
     updatedAt?: Date | string
     deletedAt?: Date | string | null
     kitchens?: ProductKitchenUncheckedCreateNestedManyWithoutProductInput
+    productExtraGroups?: ProductOnExtraGroupUncheckedCreateNestedManyWithoutProductInput
     recipes?: RecipeUncheckedCreateNestedManyWithoutProductInput
+    ProductExtraGroup?: ProductExtraGroupUncheckedCreateNestedManyWithoutProductInput
   }
 
   export type ProductCreateOrConnectWithoutTransactionItemsInput = {
     where: ProductWhereUniqueInput
     create: XOR<ProductCreateWithoutTransactionItemsInput, ProductUncheckedCreateWithoutTransactionItemsInput>
+  }
+
+  export type TransactionItemExtraCreateWithoutTransactionItemInput = {
+    id?: string
+    priceAdjustmentAtTime: Decimal | DecimalJsLike | number | string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    deletedAt?: Date | string | null
+    productExtraOption: ProductExtraOptionCreateNestedOneWithoutTransactionItemExtrasInput
+  }
+
+  export type TransactionItemExtraUncheckedCreateWithoutTransactionItemInput = {
+    id?: string
+    productExtraOptionId: string
+    priceAdjustmentAtTime: Decimal | DecimalJsLike | number | string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    deletedAt?: Date | string | null
+  }
+
+  export type TransactionItemExtraCreateOrConnectWithoutTransactionItemInput = {
+    where: TransactionItemExtraWhereUniqueInput
+    create: XOR<TransactionItemExtraCreateWithoutTransactionItemInput, TransactionItemExtraUncheckedCreateWithoutTransactionItemInput>
+  }
+
+  export type TransactionItemExtraCreateManyTransactionItemInputEnvelope = {
+    data: TransactionItemExtraCreateManyTransactionItemInput | TransactionItemExtraCreateManyTransactionItemInput[]
+    skipDuplicates?: boolean
   }
 
   export type TransactionUpsertWithoutItemsInput = {
@@ -24304,6 +31207,7 @@ export namespace Prisma {
     midtransOrderId?: NullableStringFieldUpdateOperationsInput | string | null
     midtransPaymentData?: NullableJsonNullValueInput | InputJsonValue
     customerName?: NullableStringFieldUpdateOperationsInput | string | null
+    type?: EnumTransactionTypeFieldUpdateOperationsInput | $Enums.TransactionType
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -24323,6 +31227,7 @@ export namespace Prisma {
     userId?: NullableStringFieldUpdateOperationsInput | string | null
     companyId?: StringFieldUpdateOperationsInput | string
     tableId?: NullableStringFieldUpdateOperationsInput | string | null
+    type?: EnumTransactionTypeFieldUpdateOperationsInput | $Enums.TransactionType
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -24352,8 +31257,10 @@ export namespace Prisma {
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     company?: CompanyUpdateOneRequiredWithoutProductsNestedInput
     kitchens?: ProductKitchenUpdateManyWithoutProductNestedInput
+    productExtraGroups?: ProductOnExtraGroupUpdateManyWithoutProductNestedInput
     recipes?: RecipeUpdateManyWithoutProductNestedInput
     category?: ProductCategoryUpdateOneWithoutProductsNestedInput
+    ProductExtraGroup?: ProductExtraGroupUpdateManyWithoutProductNestedInput
   }
 
   export type ProductUncheckedUpdateWithoutTransactionItemsInput = {
@@ -24370,7 +31277,141 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     kitchens?: ProductKitchenUncheckedUpdateManyWithoutProductNestedInput
+    productExtraGroups?: ProductOnExtraGroupUncheckedUpdateManyWithoutProductNestedInput
     recipes?: RecipeUncheckedUpdateManyWithoutProductNestedInput
+    ProductExtraGroup?: ProductExtraGroupUncheckedUpdateManyWithoutProductNestedInput
+  }
+
+  export type TransactionItemExtraUpsertWithWhereUniqueWithoutTransactionItemInput = {
+    where: TransactionItemExtraWhereUniqueInput
+    update: XOR<TransactionItemExtraUpdateWithoutTransactionItemInput, TransactionItemExtraUncheckedUpdateWithoutTransactionItemInput>
+    create: XOR<TransactionItemExtraCreateWithoutTransactionItemInput, TransactionItemExtraUncheckedCreateWithoutTransactionItemInput>
+  }
+
+  export type TransactionItemExtraUpdateWithWhereUniqueWithoutTransactionItemInput = {
+    where: TransactionItemExtraWhereUniqueInput
+    data: XOR<TransactionItemExtraUpdateWithoutTransactionItemInput, TransactionItemExtraUncheckedUpdateWithoutTransactionItemInput>
+  }
+
+  export type TransactionItemExtraUpdateManyWithWhereWithoutTransactionItemInput = {
+    where: TransactionItemExtraScalarWhereInput
+    data: XOR<TransactionItemExtraUpdateManyMutationInput, TransactionItemExtraUncheckedUpdateManyWithoutTransactionItemInput>
+  }
+
+  export type TransactionItemCreateWithoutSelectedExtrasInput = {
+    id?: string
+    quantity: number
+    status?: $Enums.OrderStatus
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    deletedAt?: Date | string | null
+    transaction: TransactionCreateNestedOneWithoutItemsInput
+    product: ProductCreateNestedOneWithoutTransactionItemsInput
+  }
+
+  export type TransactionItemUncheckedCreateWithoutSelectedExtrasInput = {
+    id?: string
+    quantity: number
+    status?: $Enums.OrderStatus
+    transactionId: string
+    productId: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    deletedAt?: Date | string | null
+  }
+
+  export type TransactionItemCreateOrConnectWithoutSelectedExtrasInput = {
+    where: TransactionItemWhereUniqueInput
+    create: XOR<TransactionItemCreateWithoutSelectedExtrasInput, TransactionItemUncheckedCreateWithoutSelectedExtrasInput>
+  }
+
+  export type ProductExtraOptionCreateWithoutTransactionItemExtrasInput = {
+    id?: string
+    name: string
+    priceAdjustment: Decimal | DecimalJsLike | number | string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    deletedAt?: Date | string | null
+    extraGroup: ProductExtraGroupCreateNestedOneWithoutOptionsInput
+  }
+
+  export type ProductExtraOptionUncheckedCreateWithoutTransactionItemExtrasInput = {
+    id?: string
+    name: string
+    priceAdjustment: Decimal | DecimalJsLike | number | string
+    extraGroupId: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    deletedAt?: Date | string | null
+  }
+
+  export type ProductExtraOptionCreateOrConnectWithoutTransactionItemExtrasInput = {
+    where: ProductExtraOptionWhereUniqueInput
+    create: XOR<ProductExtraOptionCreateWithoutTransactionItemExtrasInput, ProductExtraOptionUncheckedCreateWithoutTransactionItemExtrasInput>
+  }
+
+  export type TransactionItemUpsertWithoutSelectedExtrasInput = {
+    update: XOR<TransactionItemUpdateWithoutSelectedExtrasInput, TransactionItemUncheckedUpdateWithoutSelectedExtrasInput>
+    create: XOR<TransactionItemCreateWithoutSelectedExtrasInput, TransactionItemUncheckedCreateWithoutSelectedExtrasInput>
+    where?: TransactionItemWhereInput
+  }
+
+  export type TransactionItemUpdateToOneWithWhereWithoutSelectedExtrasInput = {
+    where?: TransactionItemWhereInput
+    data: XOR<TransactionItemUpdateWithoutSelectedExtrasInput, TransactionItemUncheckedUpdateWithoutSelectedExtrasInput>
+  }
+
+  export type TransactionItemUpdateWithoutSelectedExtrasInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    quantity?: IntFieldUpdateOperationsInput | number
+    status?: EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    transaction?: TransactionUpdateOneRequiredWithoutItemsNestedInput
+    product?: ProductUpdateOneRequiredWithoutTransactionItemsNestedInput
+  }
+
+  export type TransactionItemUncheckedUpdateWithoutSelectedExtrasInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    quantity?: IntFieldUpdateOperationsInput | number
+    status?: EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
+    transactionId?: StringFieldUpdateOperationsInput | string
+    productId?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type ProductExtraOptionUpsertWithoutTransactionItemExtrasInput = {
+    update: XOR<ProductExtraOptionUpdateWithoutTransactionItemExtrasInput, ProductExtraOptionUncheckedUpdateWithoutTransactionItemExtrasInput>
+    create: XOR<ProductExtraOptionCreateWithoutTransactionItemExtrasInput, ProductExtraOptionUncheckedCreateWithoutTransactionItemExtrasInput>
+    where?: ProductExtraOptionWhereInput
+  }
+
+  export type ProductExtraOptionUpdateToOneWithWhereWithoutTransactionItemExtrasInput = {
+    where?: ProductExtraOptionWhereInput
+    data: XOR<ProductExtraOptionUpdateWithoutTransactionItemExtrasInput, ProductExtraOptionUncheckedUpdateWithoutTransactionItemExtrasInput>
+  }
+
+  export type ProductExtraOptionUpdateWithoutTransactionItemExtrasInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    priceAdjustment?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    extraGroup?: ProductExtraGroupUpdateOneRequiredWithoutOptionsNestedInput
+  }
+
+  export type ProductExtraOptionUncheckedUpdateWithoutTransactionItemExtrasInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    priceAdjustment?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    extraGroupId?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type CompanyUserCreateManyCompanyInput = {
@@ -24406,6 +31447,7 @@ export namespace Prisma {
     customerName?: string | null
     userId?: string | null
     tableId?: string | null
+    type?: $Enums.TransactionType
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
@@ -24486,8 +31528,10 @@ export namespace Prisma {
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     transactionItems?: TransactionItemUpdateManyWithoutProductNestedInput
     kitchens?: ProductKitchenUpdateManyWithoutProductNestedInput
+    productExtraGroups?: ProductOnExtraGroupUpdateManyWithoutProductNestedInput
     recipes?: RecipeUpdateManyWithoutProductNestedInput
     category?: ProductCategoryUpdateOneWithoutProductsNestedInput
+    ProductExtraGroup?: ProductExtraGroupUpdateManyWithoutProductNestedInput
   }
 
   export type ProductUncheckedUpdateWithoutCompanyInput = {
@@ -24504,7 +31548,9 @@ export namespace Prisma {
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     transactionItems?: TransactionItemUncheckedUpdateManyWithoutProductNestedInput
     kitchens?: ProductKitchenUncheckedUpdateManyWithoutProductNestedInput
+    productExtraGroups?: ProductOnExtraGroupUncheckedUpdateManyWithoutProductNestedInput
     recipes?: RecipeUncheckedUpdateManyWithoutProductNestedInput
+    ProductExtraGroup?: ProductExtraGroupUncheckedUpdateManyWithoutProductNestedInput
   }
 
   export type ProductUncheckedUpdateManyWithoutCompanyInput = {
@@ -24529,6 +31575,7 @@ export namespace Prisma {
     midtransOrderId?: NullableStringFieldUpdateOperationsInput | string | null
     midtransPaymentData?: NullableJsonNullValueInput | InputJsonValue
     customerName?: NullableStringFieldUpdateOperationsInput | string | null
+    type?: EnumTransactionTypeFieldUpdateOperationsInput | $Enums.TransactionType
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -24547,6 +31594,7 @@ export namespace Prisma {
     customerName?: NullableStringFieldUpdateOperationsInput | string | null
     userId?: NullableStringFieldUpdateOperationsInput | string | null
     tableId?: NullableStringFieldUpdateOperationsInput | string | null
+    type?: EnumTransactionTypeFieldUpdateOperationsInput | $Enums.TransactionType
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -24563,6 +31611,7 @@ export namespace Prisma {
     customerName?: NullableStringFieldUpdateOperationsInput | string | null
     userId?: NullableStringFieldUpdateOperationsInput | string | null
     tableId?: NullableStringFieldUpdateOperationsInput | string | null
+    type?: EnumTransactionTypeFieldUpdateOperationsInput | $Enums.TransactionType
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -24709,6 +31758,7 @@ export namespace Prisma {
     customerName?: string | null
     companyId: string
     tableId?: string | null
+    type?: $Enums.TransactionType
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
@@ -24776,6 +31826,7 @@ export namespace Prisma {
     midtransOrderId?: NullableStringFieldUpdateOperationsInput | string | null
     midtransPaymentData?: NullableJsonNullValueInput | InputJsonValue
     customerName?: NullableStringFieldUpdateOperationsInput | string | null
+    type?: EnumTransactionTypeFieldUpdateOperationsInput | $Enums.TransactionType
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -24794,6 +31845,7 @@ export namespace Prisma {
     customerName?: NullableStringFieldUpdateOperationsInput | string | null
     companyId?: StringFieldUpdateOperationsInput | string
     tableId?: NullableStringFieldUpdateOperationsInput | string | null
+    type?: EnumTransactionTypeFieldUpdateOperationsInput | $Enums.TransactionType
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -24810,6 +31862,7 @@ export namespace Prisma {
     customerName?: NullableStringFieldUpdateOperationsInput | string | null
     companyId?: StringFieldUpdateOperationsInput | string
     tableId?: NullableStringFieldUpdateOperationsInput | string | null
+    type?: EnumTransactionTypeFieldUpdateOperationsInput | $Enums.TransactionType
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -24825,6 +31878,7 @@ export namespace Prisma {
     customerName?: string | null
     userId?: string | null
     companyId: string
+    type?: $Enums.TransactionType
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
@@ -24838,6 +31892,7 @@ export namespace Prisma {
     midtransOrderId?: NullableStringFieldUpdateOperationsInput | string | null
     midtransPaymentData?: NullableJsonNullValueInput | InputJsonValue
     customerName?: NullableStringFieldUpdateOperationsInput | string | null
+    type?: EnumTransactionTypeFieldUpdateOperationsInput | $Enums.TransactionType
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -24856,6 +31911,7 @@ export namespace Prisma {
     customerName?: NullableStringFieldUpdateOperationsInput | string | null
     userId?: NullableStringFieldUpdateOperationsInput | string | null
     companyId?: StringFieldUpdateOperationsInput | string
+    type?: EnumTransactionTypeFieldUpdateOperationsInput | $Enums.TransactionType
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -24872,6 +31928,7 @@ export namespace Prisma {
     customerName?: NullableStringFieldUpdateOperationsInput | string | null
     userId?: NullableStringFieldUpdateOperationsInput | string | null
     companyId?: StringFieldUpdateOperationsInput | string
+    type?: EnumTransactionTypeFieldUpdateOperationsInput | $Enums.TransactionType
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -24927,10 +31984,25 @@ export namespace Prisma {
     deletedAt?: Date | string | null
   }
 
+  export type ProductOnExtraGroupCreateManyProductInput = {
+    extraGroupId: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    deletedAt?: Date | string | null
+  }
+
   export type RecipeCreateManyProductInput = {
     id?: string
     quantity: Decimal | DecimalJsLike | number | string
     rawMaterialId: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    deletedAt?: Date | string | null
+  }
+
+  export type ProductExtraGroupCreateManyProductInput = {
+    id?: string
+    name: string
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
@@ -24944,6 +32016,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     transaction?: TransactionUpdateOneRequiredWithoutItemsNestedInput
+    selectedExtras?: TransactionItemExtraUpdateManyWithoutTransactionItemNestedInput
   }
 
   export type TransactionItemUncheckedUpdateWithoutProductInput = {
@@ -24954,6 +32027,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    selectedExtras?: TransactionItemExtraUncheckedUpdateManyWithoutTransactionItemNestedInput
   }
 
   export type TransactionItemUncheckedUpdateManyWithoutProductInput = {
@@ -24990,6 +32064,27 @@ export namespace Prisma {
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
+  export type ProductOnExtraGroupUpdateWithoutProductInput = {
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    extraGroup?: ProductExtraGroupUpdateOneRequiredWithoutProductExtraGroupsNestedInput
+  }
+
+  export type ProductOnExtraGroupUncheckedUpdateWithoutProductInput = {
+    extraGroupId?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type ProductOnExtraGroupUncheckedUpdateManyWithoutProductInput = {
+    extraGroupId?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
   export type RecipeUpdateWithoutProductInput = {
     id?: StringFieldUpdateOperationsInput | string
     quantity?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
@@ -25012,6 +32107,136 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     quantity?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     rawMaterialId?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type ProductExtraGroupUpdateWithoutProductInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    options?: ProductExtraOptionUpdateManyWithoutExtraGroupNestedInput
+    productExtraGroups?: ProductOnExtraGroupUpdateManyWithoutExtraGroupNestedInput
+  }
+
+  export type ProductExtraGroupUncheckedUpdateWithoutProductInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    options?: ProductExtraOptionUncheckedUpdateManyWithoutExtraGroupNestedInput
+    productExtraGroups?: ProductOnExtraGroupUncheckedUpdateManyWithoutExtraGroupNestedInput
+  }
+
+  export type ProductExtraGroupUncheckedUpdateManyWithoutProductInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type ProductExtraOptionCreateManyExtraGroupInput = {
+    id?: string
+    name: string
+    priceAdjustment: Decimal | DecimalJsLike | number | string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    deletedAt?: Date | string | null
+  }
+
+  export type ProductOnExtraGroupCreateManyExtraGroupInput = {
+    productId: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    deletedAt?: Date | string | null
+  }
+
+  export type ProductExtraOptionUpdateWithoutExtraGroupInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    priceAdjustment?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    transactionItemExtras?: TransactionItemExtraUpdateManyWithoutProductExtraOptionNestedInput
+  }
+
+  export type ProductExtraOptionUncheckedUpdateWithoutExtraGroupInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    priceAdjustment?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    transactionItemExtras?: TransactionItemExtraUncheckedUpdateManyWithoutProductExtraOptionNestedInput
+  }
+
+  export type ProductExtraOptionUncheckedUpdateManyWithoutExtraGroupInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    priceAdjustment?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type ProductOnExtraGroupUpdateWithoutExtraGroupInput = {
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    product?: ProductUpdateOneRequiredWithoutProductExtraGroupsNestedInput
+  }
+
+  export type ProductOnExtraGroupUncheckedUpdateWithoutExtraGroupInput = {
+    productId?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type ProductOnExtraGroupUncheckedUpdateManyWithoutExtraGroupInput = {
+    productId?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type TransactionItemExtraCreateManyProductExtraOptionInput = {
+    id?: string
+    transactionItemId: string
+    priceAdjustmentAtTime: Decimal | DecimalJsLike | number | string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    deletedAt?: Date | string | null
+  }
+
+  export type TransactionItemExtraUpdateWithoutProductExtraOptionInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    priceAdjustmentAtTime?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    transactionItem?: TransactionItemUpdateOneRequiredWithoutSelectedExtrasNestedInput
+  }
+
+  export type TransactionItemExtraUncheckedUpdateWithoutProductExtraOptionInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    transactionItemId?: StringFieldUpdateOperationsInput | string
+    priceAdjustmentAtTime?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type TransactionItemExtraUncheckedUpdateManyWithoutProductExtraOptionInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    transactionItemId?: StringFieldUpdateOperationsInput | string
+    priceAdjustmentAtTime?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -25045,7 +32270,9 @@ export namespace Prisma {
     company?: CompanyUpdateOneRequiredWithoutProductsNestedInput
     transactionItems?: TransactionItemUpdateManyWithoutProductNestedInput
     kitchens?: ProductKitchenUpdateManyWithoutProductNestedInput
+    productExtraGroups?: ProductOnExtraGroupUpdateManyWithoutProductNestedInput
     recipes?: RecipeUpdateManyWithoutProductNestedInput
+    ProductExtraGroup?: ProductExtraGroupUpdateManyWithoutProductNestedInput
   }
 
   export type ProductUncheckedUpdateWithoutCategoryInput = {
@@ -25062,7 +32289,9 @@ export namespace Prisma {
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     transactionItems?: TransactionItemUncheckedUpdateManyWithoutProductNestedInput
     kitchens?: ProductKitchenUncheckedUpdateManyWithoutProductNestedInput
+    productExtraGroups?: ProductOnExtraGroupUncheckedUpdateManyWithoutProductNestedInput
     recipes?: RecipeUncheckedUpdateManyWithoutProductNestedInput
+    ProductExtraGroup?: ProductExtraGroupUncheckedUpdateManyWithoutProductNestedInput
   }
 
   export type ProductUncheckedUpdateManyWithoutCategoryInput = {
@@ -25133,6 +32362,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     product?: ProductUpdateOneRequiredWithoutTransactionItemsNestedInput
+    selectedExtras?: TransactionItemExtraUpdateManyWithoutTransactionItemNestedInput
   }
 
   export type TransactionItemUncheckedUpdateWithoutTransactionInput = {
@@ -25143,6 +32373,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    selectedExtras?: TransactionItemExtraUncheckedUpdateManyWithoutTransactionItemNestedInput
   }
 
   export type TransactionItemUncheckedUpdateManyWithoutTransactionInput = {
@@ -25150,6 +32381,42 @@ export namespace Prisma {
     quantity?: IntFieldUpdateOperationsInput | number
     status?: EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
     productId?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type TransactionItemExtraCreateManyTransactionItemInput = {
+    id?: string
+    productExtraOptionId: string
+    priceAdjustmentAtTime: Decimal | DecimalJsLike | number | string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    deletedAt?: Date | string | null
+  }
+
+  export type TransactionItemExtraUpdateWithoutTransactionItemInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    priceAdjustmentAtTime?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    productExtraOption?: ProductExtraOptionUpdateOneRequiredWithoutTransactionItemExtrasNestedInput
+  }
+
+  export type TransactionItemExtraUncheckedUpdateWithoutTransactionItemInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    productExtraOptionId?: StringFieldUpdateOperationsInput | string
+    priceAdjustmentAtTime?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type TransactionItemExtraUncheckedUpdateManyWithoutTransactionItemInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    productExtraOptionId?: StringFieldUpdateOperationsInput | string
+    priceAdjustmentAtTime?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null

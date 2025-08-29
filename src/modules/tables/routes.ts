@@ -5,6 +5,8 @@ import {
   handleCreateTable,
   handleGetAllTable,
   handleGetTableById,
+  handleUpdateTable,
+  handleDeleteTable,
 } from "./controller";
 import { validateCreateTable } from "./validation";
 
@@ -39,4 +41,15 @@ router.get(
   handleGetTableById
 );
 
+router.patch(
+  "/:tableId",
+  authenticate(UserRole.OWNER, UserRole.MANAGER),
+  handleUpdateTable
+);
+
+router.delete(
+  "/:tableId",
+  authenticate(UserRole.OWNER, UserRole.MANAGER),
+  handleDeleteTable
+);
 export default router;

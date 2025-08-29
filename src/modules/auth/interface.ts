@@ -20,9 +20,11 @@ interface companyPayload {
   companyId: string;
   role: UserRole;
   isPro: boolean;
+  companyName: string;
 }
 
 export interface JWTPayload {
+  multiCompany: boolean;
   userId: string;
   email: string;
   company: companyPayload | companyPayload[];

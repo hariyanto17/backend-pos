@@ -43,6 +43,28 @@ const getProducts = async (companyId: string) => {
     include: {
       category: true,
       recipes: { include: { rawMaterial: true } },
+      productExtraGroups: {
+        where: {
+          deletedAt: null,
+          extraGroup: {
+            deletedAt: null,
+          },
+        },
+        include: {
+          extraGroup: {
+            include: {
+              options: {
+                where: {
+                  deletedAt: null,
+                },
+                orderBy: {
+                  name: "asc",
+                },
+              },
+            },
+          },
+        },
+      },
     },
   });
   return products;
@@ -53,6 +75,36 @@ const getProductById = async (companyId: string, productId: string) => {
     where: {
       id: productId,
       companyId,
+    },
+    include: {
+      category: true,
+      recipes: {
+        include: {
+          rawMaterial: true,
+        },
+      },
+      productExtraGroups: {
+        where: {
+          deletedAt: null,
+          extraGroup: {
+            deletedAt: null,
+          },
+        },
+        include: {
+          extraGroup: {
+            include: {
+              options: {
+                where: {
+                  deletedAt: null,
+                },
+                orderBy: {
+                  name: "asc",
+                },
+              },
+            },
+          },
+        },
+      },
     },
   });
   return product;

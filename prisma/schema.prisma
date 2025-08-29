@@ -22,6 +22,11 @@ enum UserRole {
   KITCHEN
 }
 
+enum TransactionType {
+  DINE_IN
+  TAKE_AWAY
+}
+
 enum PaymentMethodType {
   CASH
   E_WALLET
@@ -51,7 +56,7 @@ enum OrderStatus {
 
 // Model Company
 model Company {
-  id    String  @id @default(uuid())
+  id    String  @id @unique @default(uuid())
   name  String
   isPro Boolean @default(false) @map("is_pro")
 
@@ -71,7 +76,7 @@ model Company {
 }
 
 model User {
-  id       String @id @default(uuid())
+  id       String @id @unique @default(uuid())
   email    String @unique
   password String
   name     String
@@ -88,7 +93,7 @@ model User {
 }
 
 model RefreshToken {
-  id        String   @id @default(uuid())
+  id        String   @id @unique @default(uuid())
   token     String   @unique
   userId    String   @map("user_id")
   user      User     @relation(fields: [userId], references: [id])
@@ -102,7 +107,7 @@ model RefreshToken {
 }
 
 model CompanyUser {
-  id   String   @id @default(uuid())
+  id   String   @id @unique @default(uuid())
   role UserRole @default(EMPLOYEE)
 
   userId String @map("user_id")
@@ -120,9 +125,9 @@ model CompanyUser {
 }
 
 model Table {
-  id           String        @id @default(uuid())
+  id           String        @id @unique @default(uuid())
   number       String
-  token        String?       @unique @map("token")
+  token        String?
   company      Company       @relation(fields: [companyId], references: [id])
   companyId    String        @map("company_id")
   transactions Transaction[]
@@ -136,7 +141,7 @@ model Table {
 }
 
 model Kitchen {
-  id   String @id @default(uuid())
+  id   String @id @unique @default(uuid())
   name String @unique
 
   companyId String           @map("company_id")
@@ -151,7 +156,7 @@ model Kitchen {
 }
 
 model Product {
-  id          String  @id @default(uuid())
+  id          String  @id @unique @default(uuid())
   name        String
   price       Decimal
   image       String? @map("product_image")
@@ -163,20 +168,71 @@ model Product {
   companyId String  @map("company_id")
   company   Company @relation(fields: [companyId], references: [id])
 
-  transactionItems TransactionItem[]
-  kitchens         ProductKitchen[]
+  transactionItems   TransactionItem[]
+  kitchens           ProductKitchen[]
+  productExtraGroups ProductOnExtraGroup[]
 
-  createdAt DateTime         @default(now()) @map("created_at")
-  updatedAt DateTime         @updatedAt @map("updated_at")
-  deletedAt DateTime?        @map("deleted_at")
-  recipes   Recipe[]
-  category  ProductCategory? @relation(fields: [categoryId], references: [id])
+  createdAt         DateTime            @default(now()) @map("created_at")
+  updatedAt         DateTime            @updatedAt @map("updated_at")
+  deletedAt         DateTime?           @map("deleted_at")
+  recipes           Recipe[]
+  category          ProductCategory?    @relation(fields: [categoryId], references: [id])
+  ProductExtraGroup ProductExtraGroup[]
 
   @@map("products")
 }
 
+model ProductExtraGroup {
+  id        String  @id @unique @default(uuid())
+  name      String
+  companyId String  @map("company_id")
+  product   Product @relation(fields: [companyId], references: [id])
+
+  options            ProductExtraOption[]
+  productExtraGroups ProductOnExtraGroup[]
+
+  createdAt DateTime  @default(now()) @map("created_at")
+  updatedAt DateTime  @updatedAt @map("updated_at")
+  deletedAt DateTime? @map("deleted_at")
+
+  @@unique([companyId, name])
+  @@map("product_extra_groups")
+}
+
+model ProductExtraOption {
+  id              String            @id @unique @default(uuid())
+  name            String
+  priceAdjustment Decimal           @map("price_adjustment") @db.Decimal(10, 2)
+  extraGroupId    String            @map("extra_group_id")
+  extraGroup      ProductExtraGroup @relation(fields: [extraGroupId], references: [id])
+
+  transactionItemExtras TransactionItemExtra[]
+
+  createdAt DateTime  @default(now()) @map("created_at")
+  updatedAt DateTime  @updatedAt @map("updated_at")
+  deletedAt DateTime? @map("deleted_at")
+
+  @@unique([extraGroupId, name])
+  @@map("product_extra_options")
+}
+
+model ProductOnExtraGroup {
+  productId String  @map("product_id")
+  product   Product @relation(fields: [productId], references: [id])
+
+  extraGroupId String            @map("extra_group_id")
+  extraGroup   ProductExtraGroup @relation(fields: [extraGroupId], references: [id])
+
+  createdAt DateTime  @default(now()) @map("created_at")
+  updatedAt DateTime  @updatedAt @map("updated_at")
+  deletedAt DateTime? @map("deleted_at")
+
+  @@id([productId, extraGroupId])
+  @@map("product_on_extra_groups")
+}
+
 model ProductCategory {
-  id   String @id @default(uuid())
+  id   String @id @unique @default(uuid())
   name String
 
   company   Company   @relation(fields: [companyId], references: [id])
@@ -191,7 +247,7 @@ model ProductCategory {
 }
 
 model RawMaterial {
-  id    String  @id @default(uuid())
+  id    String  @id @unique @default(uuid())
   name  String
   stock Decimal
   unit  String
@@ -208,7 +264,7 @@ model RawMaterial {
 }
 
 model Recipe {
-  id       String  @id @default(uuid())
+  id       String  @id @unique @default(uuid())
   quantity Decimal
 
   product   Product @relation(fields: [productId], references: [id])
@@ -226,7 +282,7 @@ model Recipe {
 }
 
 model ProductKitchen {
-  id String @id @default(uuid())
+  id String @id @unique @default(uuid())
 
   productId String  @map("product_id")
   product   Product @relation(fields: [productId], references: [id])
@@ -243,7 +299,7 @@ model ProductKitchen {
 }
 
 model Transaction {
-  id                  String            @id @default(uuid())
+  id                  String            @id @unique @default(uuid())
   totalAmount         Decimal           @db.Decimal(10, 2)
   paymentMethodType   PaymentMethodType
   paymentStatus       PaymentStatus     @default(PENDING)
@@ -257,6 +313,7 @@ model Transaction {
   companyId           String            @map("company_id")
   table               Table?            @relation(fields: [tableId], references: [id])
   tableId             String?           @map("table_id")
+  type                TransactionType   @default(DINE_IN)
 
   createdAt DateTime  @default(now()) @map("created_at")
   updatedAt DateTime  @updatedAt @map("updated_at")
@@ -266,17 +323,35 @@ model Transaction {
 }
 
 model TransactionItem {
-  id            String      @id @default(uuid())
-  quantity      Int
-  status        OrderStatus @default(IN_QUEUE)
-  transaction   Transaction @relation(fields: [transactionId], references: [id])
-  transactionId String      @map("transaction_id")
-  product       Product     @relation(fields: [productId], references: [id])
-  productId     String      @map("product_id")
+  id             String                 @id @unique @default(uuid())
+  quantity       Int
+  status         OrderStatus            @default(IN_QUEUE)
+  transaction    Transaction            @relation(fields: [transactionId], references: [id])
+  transactionId  String                 @map("transaction_id")
+  product        Product                @relation(fields: [productId], references: [id])
+  productId      String                 @map("product_id")
+  selectedExtras TransactionItemExtra[]
 
   createdAt DateTime  @default(now()) @map("created_at")
   updatedAt DateTime  @updatedAt @map("updated_at")
   deletedAt DateTime? @map("deleted_at")
 
   @@map("transaction_items")
+}
+
+model TransactionItemExtra {
+  id                   String             @id @unique @default(uuid())
+  transactionItemId    String             @map("transaction_item_id")
+  transactionItem      TransactionItem    @relation(fields: [transactionItemId], references: [id])
+  productExtraOptionId String             @map("product_extra_option_id")
+  productExtraOption   ProductExtraOption @relation(fields: [productExtraOptionId], references: [id])
+
+  priceAdjustmentAtTime Decimal @map("price_adjustment_at_time") @db.Decimal(10, 2)
+
+  createdAt DateTime  @default(now()) @map("created_at")
+  updatedAt DateTime  @updatedAt @map("updated_at")
+  deletedAt DateTime? @map("deleted_at")
+
+  @@unique([transactionItemId, productExtraOptionId])
+  @@map("transaction_item_extras")
 }
