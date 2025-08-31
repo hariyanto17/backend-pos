@@ -1,4 +1,5 @@
 import { prisma } from "../../shared";
+import { AppError, ERROR_CODE } from "../../utils";
 
 export const createNewTable = async (number: string, companyId: string) => {
   const existingTable = await prisma.table.findUnique({
@@ -11,7 +12,10 @@ export const createNewTable = async (number: string, companyId: string) => {
   });
 
   if (existingTable) {
-    throw new Error("Nomor meja sudah ada di perusahaan ini.");
+    return new AppError(
+      ERROR_CODE.CONFLICT.code,
+      "Nomor meja sudah ada di perusahaan ini."
+    );
   }
 
   return prisma.table.create({
@@ -53,7 +57,10 @@ export const getTableById = async (companyId: string, tableId: string) => {
   });
 
   if (!table) {
-    throw new Error("Meja tidak ditemukan atau sudah dihapus.");
+    return new AppError(
+      ERROR_CODE.NOT_FOUND.code,
+      "Meja tidak ditemukan atau sudah dihapus."
+    );
   }
 
   return table;
@@ -75,7 +82,10 @@ export const updateTable = async (
   console.log("existingTable", existingTable);
 
   if (!existingTable) {
-    throw new Error("Meja tidak ditemukan atau sudah dihapus.");
+    return new AppError(
+      ERROR_CODE.NOT_FOUND.code,
+      "Meja tidak ditemukan atau sudah dihapus."
+    );
   }
 
   if (number && number !== existingTable.number) {
@@ -90,12 +100,13 @@ export const updateTable = async (
     });
 
     if (tableWithNewNumber) {
-      throw new Error(
+      return new AppError(
+        ERROR_CODE.CONFLICT.code,
         `Nomor meja '${number}' sudah digunakan di perusahaan ini.`
       );
     }
   }
-  console.log("existingTable", existingTable);
+
   const updatedTable = await prisma.table.update({
     where: { id: tableId },
     data: {

@@ -1,30 +1,33 @@
 import { Prisma } from "../../generated/prisma";
 import { prisma } from "../../shared";
+import { AppError, ERROR_CODE } from "../../utils";
 
 export const createProductExtraOption = async (
   extraGroupId: string,
   name: string,
   priceAdjustment: Prisma.Decimal
 ) => {
-  console.log("create");
   const group = await prisma.productExtraGroup.findUnique({
     where: { id: extraGroupId, deletedAt: null },
   });
 
   if (!group) {
-    throw new Error("Grup extra tidak ditemukan.");
+    return new AppError(
+      ERROR_CODE.NOT_FOUND.code,
+      "Grup extra tidak ditemukan."
+    );
   }
+  console.log({ name, extraGroupId });
 
-  console.log({ extraGroupId, name });
-
-  const existingOption = await prisma.productExtraOption.findFirst({
+  const existingOption = await prisma.productExtraOption.findUnique({
     where: {
-      name,
-      extraGroupId,
-      deletedAt: null,
+      extraGroupId_name: {
+        extraGroupId,
+        name,
+      },
     },
   });
-
+  console.log("existingOption", existingOption);
   if (existingOption) {
     if (existingOption.deletedAt !== null) {
       return prisma.productExtraOption.update({
@@ -32,7 +35,10 @@ export const createProductExtraOption = async (
         data: { deletedAt: null },
       });
     }
-    throw new Error(`Opsi extra dengan nama '${name}' sudah ada di grup ini.`);
+    return new AppError(
+      ERROR_CODE.NOT_FOUND.code,
+      `Opsi extra dengan nama '${name}' sudah ada di grup ini.`
+    );
   }
 
   return prisma.productExtraOption.create({
@@ -51,7 +57,10 @@ export const updateProductExtraOption = async (
   });
 
   if (!option) {
-    throw new Error("Opsi extra tidak ditemukan.");
+    return new AppError(
+      ERROR_CODE.NOT_FOUND.code,
+      `Opsi extra tidak ditemukan.`
+    );
   }
 
   if (name && name !== option?.name) {
@@ -66,8 +75,9 @@ export const updateProductExtraOption = async (
       },
     });
     if (existingOption) {
-      throw new Error(
-        `Opsi extra dengan nama '${name}' sudah ada di grup ini.`
+      return new AppError(
+        ERROR_CODE.NOT_FOUND.code,
+        `Opsi extra tidak ditemukan.`
       );
     }
   }
@@ -84,7 +94,10 @@ export const deleteProductExtraOption = async (optionId: string) => {
   });
 
   if (!option) {
-    throw new Error("Opsi extra tidak ditemukan.");
+    return new AppError(
+      ERROR_CODE.NOT_FOUND.code,
+      "Opsi extra tidak ditemukan."
+    );
   }
 
   return prisma.productExtraOption.update({

@@ -1,4 +1,5 @@
 import { prisma } from "../../shared";
+import { AppError, ERROR_CODE } from "../../utils";
 
 export const createProductExtraGroup = async (
   companyId: string,
@@ -33,7 +34,8 @@ export const updateProductExtraGroup = async (
   });
 
   if (name === group?.name) {
-    throw new Error(
+    return new AppError(
+      ERROR_CODE.CONFLICT.code,
       `Grup extra dengan nama '${name}' sudah ada untuk produk ini.`
     );
   }
@@ -73,14 +75,20 @@ export const linkExtraGroupToProduct = async (
     where: { id: productId, companyId, deletedAt: null },
   });
   if (!product) {
-    throw new Error("Produk tidak ditemukan atau tidak memiliki izin.");
+    return new AppError(
+      ERROR_CODE.NOT_FOUND.code,
+      "Produk tidak ditemukan atau tidak memiliki izin."
+    );
   }
 
   const extraGroup = await prisma.productExtraGroup.findUnique({
     where: { id: extraGroupId, companyId, deletedAt: null }, // Grup extra juga milik perusahaan
   });
   if (!extraGroup) {
-    throw new Error("Grup extra tidak ditemukan atau tidak memiliki izin.");
+    return new AppError(
+      ERROR_CODE.NOT_FOUND.code,
+      "Grup extra tidak ditemukan atau tidak memiliki izin."
+    );
   }
 
   const existingLink = await prisma.productOnExtraGroup.findUnique({
@@ -90,7 +98,10 @@ export const linkExtraGroupToProduct = async (
     },
   });
   if (existingLink) {
-    throw new Error("Produk sudah ditautkan dengan grup extra ini.");
+    return new AppError(
+      ERROR_CODE.CONFLICT.code,
+      "Produk sudah ditautkan dengan grup extra ini."
+    );
   }
 
   return prisma.productOnExtraGroup.create({
@@ -107,14 +118,20 @@ export const unlinkExtraGroupFromProduct = async (
     where: { id: productId, companyId, deletedAt: null },
   });
   if (!product) {
-    throw new Error("Produk tidak ditemukan atau tidak memiliki izin.");
+    return new AppError(
+      ERROR_CODE.NOT_FOUND.code,
+      "Produk tidak ditemukan atau tidak memiliki izin."
+    );
   }
 
   const extraGroup = await prisma.productExtraGroup.findUnique({
     where: { id: extraGroupId, companyId, deletedAt: null },
   });
   if (!extraGroup) {
-    throw new Error("Grup extra tidak ditemukan atau tidak memiliki izin.");
+    return new AppError(
+      ERROR_CODE.NOT_FOUND.code,
+      "Grup extra tidak ditemukan atau tidak memiliki izin."
+    );
   }
 
   const existingLink = await prisma.productOnExtraGroup.findUnique({
@@ -124,7 +141,10 @@ export const unlinkExtraGroupFromProduct = async (
     },
   });
   if (!existingLink) {
-    throw new Error("Produk tidak ditautkan dengan grup extra ini.");
+    return new AppError(
+      ERROR_CODE.NOT_FOUND.code,
+      "Produk tidak ditautkan dengan grup extra ini."
+    );
   }
 
   return prisma.productOnExtraGroup.update({

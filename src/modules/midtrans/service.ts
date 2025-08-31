@@ -2,6 +2,7 @@ import crypto from "crypto";
 import { PaymentStatus } from "../../generated/prisma";
 import { prisma } from "../../shared";
 import { envConfig } from "../../config";
+import { AppError, ERROR_CODE } from "../../utils";
 
 export const handleMidtransWebhook = async (notificationPayload: any) => {
   const serverKey = envConfig.midtrans.serverKey;
@@ -14,7 +15,8 @@ export const handleMidtransWebhook = async (notificationPayload: any) => {
     .digest("hex");
 
   if (hash !== signature_key) {
-    throw new Error(
+    return new AppError(
+      ERROR_CODE.UNAUTHORIZED.code,
       "Signature key tidak valid. Permintaan bukan dari Midtrans."
     );
   }
@@ -24,7 +26,8 @@ export const handleMidtransWebhook = async (notificationPayload: any) => {
   });
 
   if (!transaction) {
-    throw new Error(
+    return new AppError(
+      ERROR_CODE.NOT_FOUND.code,
       `Transaksi dengan Midtrans Order ID ${order_id} tidak ditemukan.`
     );
   }

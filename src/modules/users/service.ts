@@ -1,6 +1,6 @@
 import { UserRole } from "../../generated/prisma";
 import { prisma } from "../../shared";
-import { hashPassword } from "../../utils";
+import { AppError, ERROR_CODE, hashPassword } from "../../utils";
 import { RegisterRequest } from "./interface";
 
 interface Employe {
@@ -45,7 +45,10 @@ export const registerEmployee = async (
   console.log("existingCompanyUser", existingCompanyUser);
 
   if (existingCompanyUser) {
-    throw new Error("Pengguna ini sudah terdaftar di perusahaan ini.");
+    return new AppError(
+      ERROR_CODE.CONFLICT.code,
+      "Pengguna ini sudah terdaftar di perusahaan ini."
+    );
   }
 
   const newCompanyUser = await prisma.companyUser.create({
