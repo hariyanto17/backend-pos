@@ -172,21 +172,19 @@ model Product {
   kitchens           ProductKitchen[]
   productExtraGroups ProductOnExtraGroup[]
 
-  createdAt         DateTime            @default(now()) @map("created_at")
-  updatedAt         DateTime            @updatedAt @map("updated_at")
-  deletedAt         DateTime?           @map("deleted_at")
-  recipes           Recipe[]
-  category          ProductCategory?    @relation(fields: [categoryId], references: [id])
-  ProductExtraGroup ProductExtraGroup[]
+  createdAt DateTime         @default(now()) @map("created_at")
+  updatedAt DateTime         @updatedAt @map("updated_at")
+  deletedAt DateTime?        @map("deleted_at")
+  recipes   Recipe[]
+  category  ProductCategory? @relation(fields: [categoryId], references: [id])
 
   @@map("products")
 }
 
 model ProductExtraGroup {
-  id        String  @id @unique @default(uuid())
+  id        String @id @unique @default(uuid())
   name      String
-  companyId String  @map("company_id")
-  product   Product @relation(fields: [companyId], references: [id])
+  companyId String @map("company_id")
 
   options            ProductExtraOption[]
   productExtraGroups ProductOnExtraGroup[]

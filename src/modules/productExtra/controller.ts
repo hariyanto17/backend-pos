@@ -36,6 +36,7 @@ export const handleGetProductExtraGroups = async (
   next: NextFunction
 ) => {
   const { companyId } = request.user.company;
+  console.log("companyId controller", companyId);
   const resault = await getProductExtraGroups(companyId);
   if (resault instanceof AppError) {
     next(resault);

@@ -436,7 +436,6 @@ export const getAllTransactions = async (
   customerName?: string,
   type?: TransactionType
 ) => {
-  console.log({ companyId, paymentMethodType, customerName });
   const whereClause: Prisma.TransactionWhereInput = {
     companyId,
   };

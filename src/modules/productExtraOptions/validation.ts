@@ -12,9 +12,9 @@ const updateProductExtraOption = Joi.object({
   priceAdjustment: Joi.number().messages(generalJoiMessage),
 });
 
-export const validateCreateProductExtraGroup = validateRequest(
+export const validateCreateProductExtraOption = validateRequest(
   createProductExtraOption
 );
-export const validateUpdateProductExtraGroup = validateRequest(
+export const validateUpdateProductExtraOption = validateRequest(
   updateProductExtraOption
 );

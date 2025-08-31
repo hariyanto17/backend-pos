@@ -3,8 +3,8 @@ import { UserRole } from "../../generated/prisma";
 import { authenticate } from "../../shared";
 
 import {
-  validateCreateProductExtraGroup,
-  validateUpdateProductExtraGroup,
+  validateCreateProductExtraOption,
+  validateUpdateProductExtraOption,
 } from "./validation";
 import {
   handleCreateProductExtraOption,
@@ -15,19 +15,20 @@ import {
 const router = Router();
 
 router.post(
-  "/:extraGroupId/options",
-  validateCreateProductExtraGroup,
+  "/:extraGroupId",
+  validateCreateProductExtraOption,
   authenticate(UserRole.DEVELOPER, UserRole.OWNER, UserRole.MANAGER),
   handleCreateProductExtraOption
 );
+
 router.patch(
-  "/extra-options/:optionId",
-  validateUpdateProductExtraGroup,
+  "/:optionId",
+  validateUpdateProductExtraOption,
   authenticate(UserRole.DEVELOPER, UserRole.OWNER, UserRole.MANAGER),
   handleUpdateProductExtraOption
 );
 router.delete(
-  "/extra-options/:optionId",
+  "/:optionId",
   authenticate(UserRole.DEVELOPER, UserRole.OWNER, UserRole.MANAGER),
   handleDeleteProductExtraOption
 );

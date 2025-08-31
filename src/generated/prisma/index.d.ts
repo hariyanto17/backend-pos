@@ -2590,7 +2590,6 @@ export namespace Prisma {
     kitchens: number
     productExtraGroups: number
     recipes: number
-    ProductExtraGroup: number
   }
 
   export type ProductCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -2598,7 +2597,6 @@ export namespace Prisma {
     kitchens?: boolean | ProductCountOutputTypeCountKitchensArgs
     productExtraGroups?: boolean | ProductCountOutputTypeCountProductExtraGroupsArgs
     recipes?: boolean | ProductCountOutputTypeCountRecipesArgs
-    ProductExtraGroup?: boolean | ProductCountOutputTypeCountProductExtraGroupArgs
   }
 
   // Custom InputTypes
@@ -2638,13 +2636,6 @@ export namespace Prisma {
    */
   export type ProductCountOutputTypeCountRecipesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: RecipeWhereInput
-  }
-
-  /**
-   * ProductCountOutputType without action
-   */
-  export type ProductCountOutputTypeCountProductExtraGroupArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: ProductExtraGroupWhereInput
   }
 
 
@@ -9905,7 +9896,6 @@ export namespace Prisma {
     productExtraGroups?: boolean | Product$productExtraGroupsArgs<ExtArgs>
     recipes?: boolean | Product$recipesArgs<ExtArgs>
     category?: boolean | Product$categoryArgs<ExtArgs>
-    ProductExtraGroup?: boolean | Product$ProductExtraGroupArgs<ExtArgs>
     _count?: boolean | ProductCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["product"]>
 
@@ -9966,7 +9956,6 @@ export namespace Prisma {
     productExtraGroups?: boolean | Product$productExtraGroupsArgs<ExtArgs>
     recipes?: boolean | Product$recipesArgs<ExtArgs>
     category?: boolean | Product$categoryArgs<ExtArgs>
-    ProductExtraGroup?: boolean | Product$ProductExtraGroupArgs<ExtArgs>
     _count?: boolean | ProductCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type ProductIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -9987,7 +9976,6 @@ export namespace Prisma {
       productExtraGroups: Prisma.$ProductOnExtraGroupPayload<ExtArgs>[]
       recipes: Prisma.$RecipePayload<ExtArgs>[]
       category: Prisma.$ProductCategoryPayload<ExtArgs> | null
-      ProductExtraGroup: Prisma.$ProductExtraGroupPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -10402,7 +10390,6 @@ export namespace Prisma {
     productExtraGroups<T extends Product$productExtraGroupsArgs<ExtArgs> = {}>(args?: Subset<T, Product$productExtraGroupsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProductOnExtraGroupPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     recipes<T extends Product$recipesArgs<ExtArgs> = {}>(args?: Subset<T, Product$recipesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RecipePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     category<T extends Product$categoryArgs<ExtArgs> = {}>(args?: Subset<T, Product$categoryArgs<ExtArgs>>): Prisma__ProductCategoryClient<$Result.GetResult<Prisma.$ProductCategoryPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
-    ProductExtraGroup<T extends Product$ProductExtraGroupArgs<ExtArgs> = {}>(args?: Subset<T, Product$ProductExtraGroupArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProductExtraGroupPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -10955,30 +10942,6 @@ export namespace Prisma {
   }
 
   /**
-   * Product.ProductExtraGroup
-   */
-  export type Product$ProductExtraGroupArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the ProductExtraGroup
-     */
-    select?: ProductExtraGroupSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the ProductExtraGroup
-     */
-    omit?: ProductExtraGroupOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: ProductExtraGroupInclude<ExtArgs> | null
-    where?: ProductExtraGroupWhereInput
-    orderBy?: ProductExtraGroupOrderByWithRelationInput | ProductExtraGroupOrderByWithRelationInput[]
-    cursor?: ProductExtraGroupWhereUniqueInput
-    take?: number
-    skip?: number
-    distinct?: ProductExtraGroupScalarFieldEnum | ProductExtraGroupScalarFieldEnum[]
-  }
-
-  /**
    * Product without action
    */
   export type ProductDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -11169,7 +11132,6 @@ export namespace Prisma {
     createdAt?: boolean
     updatedAt?: boolean
     deletedAt?: boolean
-    product?: boolean | ProductDefaultArgs<ExtArgs>
     options?: boolean | ProductExtraGroup$optionsArgs<ExtArgs>
     productExtraGroups?: boolean | ProductExtraGroup$productExtraGroupsArgs<ExtArgs>
     _count?: boolean | ProductExtraGroupCountOutputTypeDefaultArgs<ExtArgs>
@@ -11182,7 +11144,6 @@ export namespace Prisma {
     createdAt?: boolean
     updatedAt?: boolean
     deletedAt?: boolean
-    product?: boolean | ProductDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["productExtraGroup"]>
 
   export type ProductExtraGroupSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -11192,7 +11153,6 @@ export namespace Prisma {
     createdAt?: boolean
     updatedAt?: boolean
     deletedAt?: boolean
-    product?: boolean | ProductDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["productExtraGroup"]>
 
   export type ProductExtraGroupSelectScalar = {
@@ -11206,22 +11166,16 @@ export namespace Prisma {
 
   export type ProductExtraGroupOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "companyId" | "createdAt" | "updatedAt" | "deletedAt", ExtArgs["result"]["productExtraGroup"]>
   export type ProductExtraGroupInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    product?: boolean | ProductDefaultArgs<ExtArgs>
     options?: boolean | ProductExtraGroup$optionsArgs<ExtArgs>
     productExtraGroups?: boolean | ProductExtraGroup$productExtraGroupsArgs<ExtArgs>
     _count?: boolean | ProductExtraGroupCountOutputTypeDefaultArgs<ExtArgs>
   }
-  export type ProductExtraGroupIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    product?: boolean | ProductDefaultArgs<ExtArgs>
-  }
-  export type ProductExtraGroupIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    product?: boolean | ProductDefaultArgs<ExtArgs>
-  }
+  export type ProductExtraGroupIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
+  export type ProductExtraGroupIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
 
   export type $ProductExtraGroupPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "ProductExtraGroup"
     objects: {
-      product: Prisma.$ProductPayload<ExtArgs>
       options: Prisma.$ProductExtraOptionPayload<ExtArgs>[]
       productExtraGroups: Prisma.$ProductOnExtraGroupPayload<ExtArgs>[]
     }
@@ -11626,7 +11580,6 @@ export namespace Prisma {
    */
   export interface Prisma__ProductExtraGroupClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
-    product<T extends ProductDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ProductDefaultArgs<ExtArgs>>): Prisma__ProductClient<$Result.GetResult<Prisma.$ProductPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     options<T extends ProductExtraGroup$optionsArgs<ExtArgs> = {}>(args?: Subset<T, ProductExtraGroup$optionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProductExtraOptionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     productExtraGroups<T extends ProductExtraGroup$productExtraGroupsArgs<ExtArgs> = {}>(args?: Subset<T, ProductExtraGroup$productExtraGroupsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProductOnExtraGroupPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
@@ -11913,10 +11866,6 @@ export namespace Prisma {
      */
     data: ProductExtraGroupCreateManyInput | ProductExtraGroupCreateManyInput[]
     skipDuplicates?: boolean
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: ProductExtraGroupIncludeCreateManyAndReturn<ExtArgs> | null
   }
 
   /**
@@ -11987,10 +11936,6 @@ export namespace Prisma {
      * Limit how many ProductExtraGroups to update.
      */
     limit?: number
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: ProductExtraGroupIncludeUpdateManyAndReturn<ExtArgs> | null
   }
 
   /**
@@ -23280,7 +23225,6 @@ export namespace Prisma {
     productExtraGroups?: ProductOnExtraGroupListRelationFilter
     recipes?: RecipeListRelationFilter
     category?: XOR<ProductCategoryNullableScalarRelationFilter, ProductCategoryWhereInput> | null
-    ProductExtraGroup?: ProductExtraGroupListRelationFilter
   }
 
   export type ProductOrderByWithRelationInput = {
@@ -23302,7 +23246,6 @@ export namespace Prisma {
     productExtraGroups?: ProductOnExtraGroupOrderByRelationAggregateInput
     recipes?: RecipeOrderByRelationAggregateInput
     category?: ProductCategoryOrderByWithRelationInput
-    ProductExtraGroup?: ProductExtraGroupOrderByRelationAggregateInput
   }
 
   export type ProductWhereUniqueInput = Prisma.AtLeast<{
@@ -23327,7 +23270,6 @@ export namespace Prisma {
     productExtraGroups?: ProductOnExtraGroupListRelationFilter
     recipes?: RecipeListRelationFilter
     category?: XOR<ProductCategoryNullableScalarRelationFilter, ProductCategoryWhereInput> | null
-    ProductExtraGroup?: ProductExtraGroupListRelationFilter
   }, "id" | "id">
 
   export type ProductOrderByWithAggregationInput = {
@@ -23378,7 +23320,6 @@ export namespace Prisma {
     createdAt?: DateTimeFilter<"ProductExtraGroup"> | Date | string
     updatedAt?: DateTimeFilter<"ProductExtraGroup"> | Date | string
     deletedAt?: DateTimeNullableFilter<"ProductExtraGroup"> | Date | string | null
-    product?: XOR<ProductScalarRelationFilter, ProductWhereInput>
     options?: ProductExtraOptionListRelationFilter
     productExtraGroups?: ProductOnExtraGroupListRelationFilter
   }
@@ -23390,7 +23331,6 @@ export namespace Prisma {
     createdAt?: SortOrder
     updatedAt?: SortOrder
     deletedAt?: SortOrderInput | SortOrder
-    product?: ProductOrderByWithRelationInput
     options?: ProductExtraOptionOrderByRelationAggregateInput
     productExtraGroups?: ProductOnExtraGroupOrderByRelationAggregateInput
   }
@@ -23406,7 +23346,6 @@ export namespace Prisma {
     createdAt?: DateTimeFilter<"ProductExtraGroup"> | Date | string
     updatedAt?: DateTimeFilter<"ProductExtraGroup"> | Date | string
     deletedAt?: DateTimeNullableFilter<"ProductExtraGroup"> | Date | string | null
-    product?: XOR<ProductScalarRelationFilter, ProductWhereInput>
     options?: ProductExtraOptionListRelationFilter
     productExtraGroups?: ProductOnExtraGroupListRelationFilter
   }, "id" | "id" | "companyId_name">
@@ -24564,7 +24503,6 @@ export namespace Prisma {
     productExtraGroups?: ProductOnExtraGroupCreateNestedManyWithoutProductInput
     recipes?: RecipeCreateNestedManyWithoutProductInput
     category?: ProductCategoryCreateNestedOneWithoutProductsInput
-    ProductExtraGroup?: ProductExtraGroupCreateNestedManyWithoutProductInput
   }
 
   export type ProductUncheckedCreateInput = {
@@ -24584,7 +24522,6 @@ export namespace Prisma {
     kitchens?: ProductKitchenUncheckedCreateNestedManyWithoutProductInput
     productExtraGroups?: ProductOnExtraGroupUncheckedCreateNestedManyWithoutProductInput
     recipes?: RecipeUncheckedCreateNestedManyWithoutProductInput
-    ProductExtraGroup?: ProductExtraGroupUncheckedCreateNestedManyWithoutProductInput
   }
 
   export type ProductUpdateInput = {
@@ -24604,7 +24541,6 @@ export namespace Prisma {
     productExtraGroups?: ProductOnExtraGroupUpdateManyWithoutProductNestedInput
     recipes?: RecipeUpdateManyWithoutProductNestedInput
     category?: ProductCategoryUpdateOneWithoutProductsNestedInput
-    ProductExtraGroup?: ProductExtraGroupUpdateManyWithoutProductNestedInput
   }
 
   export type ProductUncheckedUpdateInput = {
@@ -24624,7 +24560,6 @@ export namespace Prisma {
     kitchens?: ProductKitchenUncheckedUpdateManyWithoutProductNestedInput
     productExtraGroups?: ProductOnExtraGroupUncheckedUpdateManyWithoutProductNestedInput
     recipes?: RecipeUncheckedUpdateManyWithoutProductNestedInput
-    ProductExtraGroup?: ProductExtraGroupUncheckedUpdateManyWithoutProductNestedInput
   }
 
   export type ProductCreateManyInput = {
@@ -24673,10 +24608,10 @@ export namespace Prisma {
   export type ProductExtraGroupCreateInput = {
     id?: string
     name: string
+    companyId: string
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
-    product: ProductCreateNestedOneWithoutProductExtraGroupInput
     options?: ProductExtraOptionCreateNestedManyWithoutExtraGroupInput
     productExtraGroups?: ProductOnExtraGroupCreateNestedManyWithoutExtraGroupInput
   }
@@ -24695,10 +24630,10 @@ export namespace Prisma {
   export type ProductExtraGroupUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
+    companyId?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    product?: ProductUpdateOneRequiredWithoutProductExtraGroupNestedInput
     options?: ProductExtraOptionUpdateManyWithoutExtraGroupNestedInput
     productExtraGroups?: ProductOnExtraGroupUpdateManyWithoutExtraGroupNestedInput
   }
@@ -24726,6 +24661,7 @@ export namespace Prisma {
   export type ProductExtraGroupUpdateManyMutationInput = {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
+    companyId?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -25889,12 +25825,6 @@ export namespace Prisma {
     isNot?: ProductCategoryWhereInput | null
   }
 
-  export type ProductExtraGroupListRelationFilter = {
-    every?: ProductExtraGroupWhereInput
-    some?: ProductExtraGroupWhereInput
-    none?: ProductExtraGroupWhereInput
-  }
-
   export type TransactionItemOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
@@ -25904,10 +25834,6 @@ export namespace Prisma {
   }
 
   export type RecipeOrderByRelationAggregateInput = {
-    _count?: SortOrder
-  }
-
-  export type ProductExtraGroupOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -25996,11 +25922,6 @@ export namespace Prisma {
     _sum?: NestedIntNullableFilter<$PrismaModel>
     _min?: NestedIntNullableFilter<$PrismaModel>
     _max?: NestedIntNullableFilter<$PrismaModel>
-  }
-
-  export type ProductScalarRelationFilter = {
-    is?: ProductWhereInput
-    isNot?: ProductWhereInput
   }
 
   export type ProductExtraOptionListRelationFilter = {
@@ -26101,6 +26022,11 @@ export namespace Prisma {
 
   export type ProductExtraOptionSumOrderByAggregateInput = {
     priceAdjustment?: SortOrder
+  }
+
+  export type ProductScalarRelationFilter = {
+    is?: ProductWhereInput
+    isNot?: ProductWhereInput
   }
 
   export type ProductOnExtraGroupProductIdExtraGroupIdCompoundUniqueInput = {
@@ -27233,13 +27159,6 @@ export namespace Prisma {
     connect?: ProductCategoryWhereUniqueInput
   }
 
-  export type ProductExtraGroupCreateNestedManyWithoutProductInput = {
-    create?: XOR<ProductExtraGroupCreateWithoutProductInput, ProductExtraGroupUncheckedCreateWithoutProductInput> | ProductExtraGroupCreateWithoutProductInput[] | ProductExtraGroupUncheckedCreateWithoutProductInput[]
-    connectOrCreate?: ProductExtraGroupCreateOrConnectWithoutProductInput | ProductExtraGroupCreateOrConnectWithoutProductInput[]
-    createMany?: ProductExtraGroupCreateManyProductInputEnvelope
-    connect?: ProductExtraGroupWhereUniqueInput | ProductExtraGroupWhereUniqueInput[]
-  }
-
   export type TransactionItemUncheckedCreateNestedManyWithoutProductInput = {
     create?: XOR<TransactionItemCreateWithoutProductInput, TransactionItemUncheckedCreateWithoutProductInput> | TransactionItemCreateWithoutProductInput[] | TransactionItemUncheckedCreateWithoutProductInput[]
     connectOrCreate?: TransactionItemCreateOrConnectWithoutProductInput | TransactionItemCreateOrConnectWithoutProductInput[]
@@ -27266,13 +27185,6 @@ export namespace Prisma {
     connectOrCreate?: RecipeCreateOrConnectWithoutProductInput | RecipeCreateOrConnectWithoutProductInput[]
     createMany?: RecipeCreateManyProductInputEnvelope
     connect?: RecipeWhereUniqueInput | RecipeWhereUniqueInput[]
-  }
-
-  export type ProductExtraGroupUncheckedCreateNestedManyWithoutProductInput = {
-    create?: XOR<ProductExtraGroupCreateWithoutProductInput, ProductExtraGroupUncheckedCreateWithoutProductInput> | ProductExtraGroupCreateWithoutProductInput[] | ProductExtraGroupUncheckedCreateWithoutProductInput[]
-    connectOrCreate?: ProductExtraGroupCreateOrConnectWithoutProductInput | ProductExtraGroupCreateOrConnectWithoutProductInput[]
-    createMany?: ProductExtraGroupCreateManyProductInputEnvelope
-    connect?: ProductExtraGroupWhereUniqueInput | ProductExtraGroupWhereUniqueInput[]
   }
 
   export type DecimalFieldUpdateOperationsInput = {
@@ -27365,20 +27277,6 @@ export namespace Prisma {
     update?: XOR<XOR<ProductCategoryUpdateToOneWithWhereWithoutProductsInput, ProductCategoryUpdateWithoutProductsInput>, ProductCategoryUncheckedUpdateWithoutProductsInput>
   }
 
-  export type ProductExtraGroupUpdateManyWithoutProductNestedInput = {
-    create?: XOR<ProductExtraGroupCreateWithoutProductInput, ProductExtraGroupUncheckedCreateWithoutProductInput> | ProductExtraGroupCreateWithoutProductInput[] | ProductExtraGroupUncheckedCreateWithoutProductInput[]
-    connectOrCreate?: ProductExtraGroupCreateOrConnectWithoutProductInput | ProductExtraGroupCreateOrConnectWithoutProductInput[]
-    upsert?: ProductExtraGroupUpsertWithWhereUniqueWithoutProductInput | ProductExtraGroupUpsertWithWhereUniqueWithoutProductInput[]
-    createMany?: ProductExtraGroupCreateManyProductInputEnvelope
-    set?: ProductExtraGroupWhereUniqueInput | ProductExtraGroupWhereUniqueInput[]
-    disconnect?: ProductExtraGroupWhereUniqueInput | ProductExtraGroupWhereUniqueInput[]
-    delete?: ProductExtraGroupWhereUniqueInput | ProductExtraGroupWhereUniqueInput[]
-    connect?: ProductExtraGroupWhereUniqueInput | ProductExtraGroupWhereUniqueInput[]
-    update?: ProductExtraGroupUpdateWithWhereUniqueWithoutProductInput | ProductExtraGroupUpdateWithWhereUniqueWithoutProductInput[]
-    updateMany?: ProductExtraGroupUpdateManyWithWhereWithoutProductInput | ProductExtraGroupUpdateManyWithWhereWithoutProductInput[]
-    deleteMany?: ProductExtraGroupScalarWhereInput | ProductExtraGroupScalarWhereInput[]
-  }
-
   export type TransactionItemUncheckedUpdateManyWithoutProductNestedInput = {
     create?: XOR<TransactionItemCreateWithoutProductInput, TransactionItemUncheckedCreateWithoutProductInput> | TransactionItemCreateWithoutProductInput[] | TransactionItemUncheckedCreateWithoutProductInput[]
     connectOrCreate?: TransactionItemCreateOrConnectWithoutProductInput | TransactionItemCreateOrConnectWithoutProductInput[]
@@ -27435,26 +27333,6 @@ export namespace Prisma {
     deleteMany?: RecipeScalarWhereInput | RecipeScalarWhereInput[]
   }
 
-  export type ProductExtraGroupUncheckedUpdateManyWithoutProductNestedInput = {
-    create?: XOR<ProductExtraGroupCreateWithoutProductInput, ProductExtraGroupUncheckedCreateWithoutProductInput> | ProductExtraGroupCreateWithoutProductInput[] | ProductExtraGroupUncheckedCreateWithoutProductInput[]
-    connectOrCreate?: ProductExtraGroupCreateOrConnectWithoutProductInput | ProductExtraGroupCreateOrConnectWithoutProductInput[]
-    upsert?: ProductExtraGroupUpsertWithWhereUniqueWithoutProductInput | ProductExtraGroupUpsertWithWhereUniqueWithoutProductInput[]
-    createMany?: ProductExtraGroupCreateManyProductInputEnvelope
-    set?: ProductExtraGroupWhereUniqueInput | ProductExtraGroupWhereUniqueInput[]
-    disconnect?: ProductExtraGroupWhereUniqueInput | ProductExtraGroupWhereUniqueInput[]
-    delete?: ProductExtraGroupWhereUniqueInput | ProductExtraGroupWhereUniqueInput[]
-    connect?: ProductExtraGroupWhereUniqueInput | ProductExtraGroupWhereUniqueInput[]
-    update?: ProductExtraGroupUpdateWithWhereUniqueWithoutProductInput | ProductExtraGroupUpdateWithWhereUniqueWithoutProductInput[]
-    updateMany?: ProductExtraGroupUpdateManyWithWhereWithoutProductInput | ProductExtraGroupUpdateManyWithWhereWithoutProductInput[]
-    deleteMany?: ProductExtraGroupScalarWhereInput | ProductExtraGroupScalarWhereInput[]
-  }
-
-  export type ProductCreateNestedOneWithoutProductExtraGroupInput = {
-    create?: XOR<ProductCreateWithoutProductExtraGroupInput, ProductUncheckedCreateWithoutProductExtraGroupInput>
-    connectOrCreate?: ProductCreateOrConnectWithoutProductExtraGroupInput
-    connect?: ProductWhereUniqueInput
-  }
-
   export type ProductExtraOptionCreateNestedManyWithoutExtraGroupInput = {
     create?: XOR<ProductExtraOptionCreateWithoutExtraGroupInput, ProductExtraOptionUncheckedCreateWithoutExtraGroupInput> | ProductExtraOptionCreateWithoutExtraGroupInput[] | ProductExtraOptionUncheckedCreateWithoutExtraGroupInput[]
     connectOrCreate?: ProductExtraOptionCreateOrConnectWithoutExtraGroupInput | ProductExtraOptionCreateOrConnectWithoutExtraGroupInput[]
@@ -27481,14 +27359,6 @@ export namespace Prisma {
     connectOrCreate?: ProductOnExtraGroupCreateOrConnectWithoutExtraGroupInput | ProductOnExtraGroupCreateOrConnectWithoutExtraGroupInput[]
     createMany?: ProductOnExtraGroupCreateManyExtraGroupInputEnvelope
     connect?: ProductOnExtraGroupWhereUniqueInput | ProductOnExtraGroupWhereUniqueInput[]
-  }
-
-  export type ProductUpdateOneRequiredWithoutProductExtraGroupNestedInput = {
-    create?: XOR<ProductCreateWithoutProductExtraGroupInput, ProductUncheckedCreateWithoutProductExtraGroupInput>
-    connectOrCreate?: ProductCreateOrConnectWithoutProductExtraGroupInput
-    upsert?: ProductUpsertWithoutProductExtraGroupInput
-    connect?: ProductWhereUniqueInput
-    update?: XOR<XOR<ProductUpdateToOneWithWhereWithoutProductExtraGroupInput, ProductUpdateWithoutProductExtraGroupInput>, ProductUncheckedUpdateWithoutProductExtraGroupInput>
   }
 
   export type ProductExtraOptionUpdateManyWithoutExtraGroupNestedInput = {
@@ -28389,7 +28259,6 @@ export namespace Prisma {
     productExtraGroups?: ProductOnExtraGroupCreateNestedManyWithoutProductInput
     recipes?: RecipeCreateNestedManyWithoutProductInput
     category?: ProductCategoryCreateNestedOneWithoutProductsInput
-    ProductExtraGroup?: ProductExtraGroupCreateNestedManyWithoutProductInput
   }
 
   export type ProductUncheckedCreateWithoutCompanyInput = {
@@ -28408,7 +28277,6 @@ export namespace Prisma {
     kitchens?: ProductKitchenUncheckedCreateNestedManyWithoutProductInput
     productExtraGroups?: ProductOnExtraGroupUncheckedCreateNestedManyWithoutProductInput
     recipes?: RecipeUncheckedCreateNestedManyWithoutProductInput
-    ProductExtraGroup?: ProductExtraGroupUncheckedCreateNestedManyWithoutProductInput
   }
 
   export type ProductCreateOrConnectWithoutCompanyInput = {
@@ -29596,36 +29464,6 @@ export namespace Prisma {
     create: XOR<ProductCategoryCreateWithoutProductsInput, ProductCategoryUncheckedCreateWithoutProductsInput>
   }
 
-  export type ProductExtraGroupCreateWithoutProductInput = {
-    id?: string
-    name: string
-    createdAt?: Date | string
-    updatedAt?: Date | string
-    deletedAt?: Date | string | null
-    options?: ProductExtraOptionCreateNestedManyWithoutExtraGroupInput
-    productExtraGroups?: ProductOnExtraGroupCreateNestedManyWithoutExtraGroupInput
-  }
-
-  export type ProductExtraGroupUncheckedCreateWithoutProductInput = {
-    id?: string
-    name: string
-    createdAt?: Date | string
-    updatedAt?: Date | string
-    deletedAt?: Date | string | null
-    options?: ProductExtraOptionUncheckedCreateNestedManyWithoutExtraGroupInput
-    productExtraGroups?: ProductOnExtraGroupUncheckedCreateNestedManyWithoutExtraGroupInput
-  }
-
-  export type ProductExtraGroupCreateOrConnectWithoutProductInput = {
-    where: ProductExtraGroupWhereUniqueInput
-    create: XOR<ProductExtraGroupCreateWithoutProductInput, ProductExtraGroupUncheckedCreateWithoutProductInput>
-  }
-
-  export type ProductExtraGroupCreateManyProductInputEnvelope = {
-    data: ProductExtraGroupCreateManyProductInput | ProductExtraGroupCreateManyProductInput[]
-    skipDuplicates?: boolean
-  }
-
   export type CompanyUpsertWithoutProductsInput = {
     update: XOR<CompanyUpdateWithoutProductsInput, CompanyUncheckedUpdateWithoutProductsInput>
     create: XOR<CompanyCreateWithoutProductsInput, CompanyUncheckedCreateWithoutProductsInput>
@@ -29798,77 +29636,6 @@ export namespace Prisma {
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
-  export type ProductExtraGroupUpsertWithWhereUniqueWithoutProductInput = {
-    where: ProductExtraGroupWhereUniqueInput
-    update: XOR<ProductExtraGroupUpdateWithoutProductInput, ProductExtraGroupUncheckedUpdateWithoutProductInput>
-    create: XOR<ProductExtraGroupCreateWithoutProductInput, ProductExtraGroupUncheckedCreateWithoutProductInput>
-  }
-
-  export type ProductExtraGroupUpdateWithWhereUniqueWithoutProductInput = {
-    where: ProductExtraGroupWhereUniqueInput
-    data: XOR<ProductExtraGroupUpdateWithoutProductInput, ProductExtraGroupUncheckedUpdateWithoutProductInput>
-  }
-
-  export type ProductExtraGroupUpdateManyWithWhereWithoutProductInput = {
-    where: ProductExtraGroupScalarWhereInput
-    data: XOR<ProductExtraGroupUpdateManyMutationInput, ProductExtraGroupUncheckedUpdateManyWithoutProductInput>
-  }
-
-  export type ProductExtraGroupScalarWhereInput = {
-    AND?: ProductExtraGroupScalarWhereInput | ProductExtraGroupScalarWhereInput[]
-    OR?: ProductExtraGroupScalarWhereInput[]
-    NOT?: ProductExtraGroupScalarWhereInput | ProductExtraGroupScalarWhereInput[]
-    id?: StringFilter<"ProductExtraGroup"> | string
-    name?: StringFilter<"ProductExtraGroup"> | string
-    companyId?: StringFilter<"ProductExtraGroup"> | string
-    createdAt?: DateTimeFilter<"ProductExtraGroup"> | Date | string
-    updatedAt?: DateTimeFilter<"ProductExtraGroup"> | Date | string
-    deletedAt?: DateTimeNullableFilter<"ProductExtraGroup"> | Date | string | null
-  }
-
-  export type ProductCreateWithoutProductExtraGroupInput = {
-    id?: string
-    name: string
-    price: Decimal | DecimalJsLike | number | string
-    image?: string | null
-    description?: string | null
-    closeOrder?: boolean
-    stock?: number | null
-    createdAt?: Date | string
-    updatedAt?: Date | string
-    deletedAt?: Date | string | null
-    company: CompanyCreateNestedOneWithoutProductsInput
-    transactionItems?: TransactionItemCreateNestedManyWithoutProductInput
-    kitchens?: ProductKitchenCreateNestedManyWithoutProductInput
-    productExtraGroups?: ProductOnExtraGroupCreateNestedManyWithoutProductInput
-    recipes?: RecipeCreateNestedManyWithoutProductInput
-    category?: ProductCategoryCreateNestedOneWithoutProductsInput
-  }
-
-  export type ProductUncheckedCreateWithoutProductExtraGroupInput = {
-    id?: string
-    name: string
-    price: Decimal | DecimalJsLike | number | string
-    image?: string | null
-    description?: string | null
-    closeOrder?: boolean
-    stock?: number | null
-    categoryId: string
-    companyId: string
-    createdAt?: Date | string
-    updatedAt?: Date | string
-    deletedAt?: Date | string | null
-    transactionItems?: TransactionItemUncheckedCreateNestedManyWithoutProductInput
-    kitchens?: ProductKitchenUncheckedCreateNestedManyWithoutProductInput
-    productExtraGroups?: ProductOnExtraGroupUncheckedCreateNestedManyWithoutProductInput
-    recipes?: RecipeUncheckedCreateNestedManyWithoutProductInput
-  }
-
-  export type ProductCreateOrConnectWithoutProductExtraGroupInput = {
-    where: ProductWhereUniqueInput
-    create: XOR<ProductCreateWithoutProductExtraGroupInput, ProductUncheckedCreateWithoutProductExtraGroupInput>
-  }
-
   export type ProductExtraOptionCreateWithoutExtraGroupInput = {
     id?: string
     name: string
@@ -29923,55 +29690,6 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
-  export type ProductUpsertWithoutProductExtraGroupInput = {
-    update: XOR<ProductUpdateWithoutProductExtraGroupInput, ProductUncheckedUpdateWithoutProductExtraGroupInput>
-    create: XOR<ProductCreateWithoutProductExtraGroupInput, ProductUncheckedCreateWithoutProductExtraGroupInput>
-    where?: ProductWhereInput
-  }
-
-  export type ProductUpdateToOneWithWhereWithoutProductExtraGroupInput = {
-    where?: ProductWhereInput
-    data: XOR<ProductUpdateWithoutProductExtraGroupInput, ProductUncheckedUpdateWithoutProductExtraGroupInput>
-  }
-
-  export type ProductUpdateWithoutProductExtraGroupInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    name?: StringFieldUpdateOperationsInput | string
-    price?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    image?: NullableStringFieldUpdateOperationsInput | string | null
-    description?: NullableStringFieldUpdateOperationsInput | string | null
-    closeOrder?: BoolFieldUpdateOperationsInput | boolean
-    stock?: NullableIntFieldUpdateOperationsInput | number | null
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    company?: CompanyUpdateOneRequiredWithoutProductsNestedInput
-    transactionItems?: TransactionItemUpdateManyWithoutProductNestedInput
-    kitchens?: ProductKitchenUpdateManyWithoutProductNestedInput
-    productExtraGroups?: ProductOnExtraGroupUpdateManyWithoutProductNestedInput
-    recipes?: RecipeUpdateManyWithoutProductNestedInput
-    category?: ProductCategoryUpdateOneWithoutProductsNestedInput
-  }
-
-  export type ProductUncheckedUpdateWithoutProductExtraGroupInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    name?: StringFieldUpdateOperationsInput | string
-    price?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    image?: NullableStringFieldUpdateOperationsInput | string | null
-    description?: NullableStringFieldUpdateOperationsInput | string | null
-    closeOrder?: BoolFieldUpdateOperationsInput | boolean
-    stock?: NullableIntFieldUpdateOperationsInput | number | null
-    categoryId?: StringFieldUpdateOperationsInput | string
-    companyId?: StringFieldUpdateOperationsInput | string
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    transactionItems?: TransactionItemUncheckedUpdateManyWithoutProductNestedInput
-    kitchens?: ProductKitchenUncheckedUpdateManyWithoutProductNestedInput
-    productExtraGroups?: ProductOnExtraGroupUncheckedUpdateManyWithoutProductNestedInput
-    recipes?: RecipeUncheckedUpdateManyWithoutProductNestedInput
-  }
-
   export type ProductExtraOptionUpsertWithWhereUniqueWithoutExtraGroupInput = {
     where: ProductExtraOptionWhereUniqueInput
     update: XOR<ProductExtraOptionUpdateWithoutExtraGroupInput, ProductExtraOptionUncheckedUpdateWithoutExtraGroupInput>
@@ -30020,10 +29738,10 @@ export namespace Prisma {
   export type ProductExtraGroupCreateWithoutOptionsInput = {
     id?: string
     name: string
+    companyId: string
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
-    product: ProductCreateNestedOneWithoutProductExtraGroupInput
     productExtraGroups?: ProductOnExtraGroupCreateNestedManyWithoutExtraGroupInput
   }
 
@@ -30084,10 +29802,10 @@ export namespace Prisma {
   export type ProductExtraGroupUpdateWithoutOptionsInput = {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
+    companyId?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    product?: ProductUpdateOneRequiredWithoutProductExtraGroupNestedInput
     productExtraGroups?: ProductOnExtraGroupUpdateManyWithoutExtraGroupNestedInput
   }
 
@@ -30146,7 +29864,6 @@ export namespace Prisma {
     kitchens?: ProductKitchenCreateNestedManyWithoutProductInput
     recipes?: RecipeCreateNestedManyWithoutProductInput
     category?: ProductCategoryCreateNestedOneWithoutProductsInput
-    ProductExtraGroup?: ProductExtraGroupCreateNestedManyWithoutProductInput
   }
 
   export type ProductUncheckedCreateWithoutProductExtraGroupsInput = {
@@ -30165,7 +29882,6 @@ export namespace Prisma {
     transactionItems?: TransactionItemUncheckedCreateNestedManyWithoutProductInput
     kitchens?: ProductKitchenUncheckedCreateNestedManyWithoutProductInput
     recipes?: RecipeUncheckedCreateNestedManyWithoutProductInput
-    ProductExtraGroup?: ProductExtraGroupUncheckedCreateNestedManyWithoutProductInput
   }
 
   export type ProductCreateOrConnectWithoutProductExtraGroupsInput = {
@@ -30176,10 +29892,10 @@ export namespace Prisma {
   export type ProductExtraGroupCreateWithoutProductExtraGroupsInput = {
     id?: string
     name: string
+    companyId: string
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
-    product: ProductCreateNestedOneWithoutProductExtraGroupInput
     options?: ProductExtraOptionCreateNestedManyWithoutExtraGroupInput
   }
 
@@ -30225,7 +29941,6 @@ export namespace Prisma {
     kitchens?: ProductKitchenUpdateManyWithoutProductNestedInput
     recipes?: RecipeUpdateManyWithoutProductNestedInput
     category?: ProductCategoryUpdateOneWithoutProductsNestedInput
-    ProductExtraGroup?: ProductExtraGroupUpdateManyWithoutProductNestedInput
   }
 
   export type ProductUncheckedUpdateWithoutProductExtraGroupsInput = {
@@ -30244,7 +29959,6 @@ export namespace Prisma {
     transactionItems?: TransactionItemUncheckedUpdateManyWithoutProductNestedInput
     kitchens?: ProductKitchenUncheckedUpdateManyWithoutProductNestedInput
     recipes?: RecipeUncheckedUpdateManyWithoutProductNestedInput
-    ProductExtraGroup?: ProductExtraGroupUncheckedUpdateManyWithoutProductNestedInput
   }
 
   export type ProductExtraGroupUpsertWithoutProductExtraGroupsInput = {
@@ -30261,10 +29975,10 @@ export namespace Prisma {
   export type ProductExtraGroupUpdateWithoutProductExtraGroupsInput = {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
+    companyId?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    product?: ProductUpdateOneRequiredWithoutProductExtraGroupNestedInput
     options?: ProductExtraOptionUpdateManyWithoutExtraGroupNestedInput
   }
 
@@ -30329,7 +30043,6 @@ export namespace Prisma {
     kitchens?: ProductKitchenCreateNestedManyWithoutProductInput
     productExtraGroups?: ProductOnExtraGroupCreateNestedManyWithoutProductInput
     recipes?: RecipeCreateNestedManyWithoutProductInput
-    ProductExtraGroup?: ProductExtraGroupCreateNestedManyWithoutProductInput
   }
 
   export type ProductUncheckedCreateWithoutCategoryInput = {
@@ -30348,7 +30061,6 @@ export namespace Prisma {
     kitchens?: ProductKitchenUncheckedCreateNestedManyWithoutProductInput
     productExtraGroups?: ProductOnExtraGroupUncheckedCreateNestedManyWithoutProductInput
     recipes?: RecipeUncheckedCreateNestedManyWithoutProductInput
-    ProductExtraGroup?: ProductExtraGroupUncheckedCreateNestedManyWithoutProductInput
   }
 
   export type ProductCreateOrConnectWithoutCategoryInput = {
@@ -30554,7 +30266,6 @@ export namespace Prisma {
     kitchens?: ProductKitchenCreateNestedManyWithoutProductInput
     productExtraGroups?: ProductOnExtraGroupCreateNestedManyWithoutProductInput
     category?: ProductCategoryCreateNestedOneWithoutProductsInput
-    ProductExtraGroup?: ProductExtraGroupCreateNestedManyWithoutProductInput
   }
 
   export type ProductUncheckedCreateWithoutRecipesInput = {
@@ -30573,7 +30284,6 @@ export namespace Prisma {
     transactionItems?: TransactionItemUncheckedCreateNestedManyWithoutProductInput
     kitchens?: ProductKitchenUncheckedCreateNestedManyWithoutProductInput
     productExtraGroups?: ProductOnExtraGroupUncheckedCreateNestedManyWithoutProductInput
-    ProductExtraGroup?: ProductExtraGroupUncheckedCreateNestedManyWithoutProductInput
   }
 
   export type ProductCreateOrConnectWithoutRecipesInput = {
@@ -30635,7 +30345,6 @@ export namespace Prisma {
     kitchens?: ProductKitchenUpdateManyWithoutProductNestedInput
     productExtraGroups?: ProductOnExtraGroupUpdateManyWithoutProductNestedInput
     category?: ProductCategoryUpdateOneWithoutProductsNestedInput
-    ProductExtraGroup?: ProductExtraGroupUpdateManyWithoutProductNestedInput
   }
 
   export type ProductUncheckedUpdateWithoutRecipesInput = {
@@ -30654,7 +30363,6 @@ export namespace Prisma {
     transactionItems?: TransactionItemUncheckedUpdateManyWithoutProductNestedInput
     kitchens?: ProductKitchenUncheckedUpdateManyWithoutProductNestedInput
     productExtraGroups?: ProductOnExtraGroupUncheckedUpdateManyWithoutProductNestedInput
-    ProductExtraGroup?: ProductExtraGroupUncheckedUpdateManyWithoutProductNestedInput
   }
 
   export type RawMaterialUpsertWithoutRecipesInput = {
@@ -30706,7 +30414,6 @@ export namespace Prisma {
     productExtraGroups?: ProductOnExtraGroupCreateNestedManyWithoutProductInput
     recipes?: RecipeCreateNestedManyWithoutProductInput
     category?: ProductCategoryCreateNestedOneWithoutProductsInput
-    ProductExtraGroup?: ProductExtraGroupCreateNestedManyWithoutProductInput
   }
 
   export type ProductUncheckedCreateWithoutKitchensInput = {
@@ -30725,7 +30432,6 @@ export namespace Prisma {
     transactionItems?: TransactionItemUncheckedCreateNestedManyWithoutProductInput
     productExtraGroups?: ProductOnExtraGroupUncheckedCreateNestedManyWithoutProductInput
     recipes?: RecipeUncheckedCreateNestedManyWithoutProductInput
-    ProductExtraGroup?: ProductExtraGroupUncheckedCreateNestedManyWithoutProductInput
   }
 
   export type ProductCreateOrConnectWithoutKitchensInput = {
@@ -30783,7 +30489,6 @@ export namespace Prisma {
     productExtraGroups?: ProductOnExtraGroupUpdateManyWithoutProductNestedInput
     recipes?: RecipeUpdateManyWithoutProductNestedInput
     category?: ProductCategoryUpdateOneWithoutProductsNestedInput
-    ProductExtraGroup?: ProductExtraGroupUpdateManyWithoutProductNestedInput
   }
 
   export type ProductUncheckedUpdateWithoutKitchensInput = {
@@ -30802,7 +30507,6 @@ export namespace Prisma {
     transactionItems?: TransactionItemUncheckedUpdateManyWithoutProductNestedInput
     productExtraGroups?: ProductOnExtraGroupUncheckedUpdateManyWithoutProductNestedInput
     recipes?: RecipeUncheckedUpdateManyWithoutProductNestedInput
-    ProductExtraGroup?: ProductExtraGroupUncheckedUpdateManyWithoutProductNestedInput
   }
 
   export type KitchenUpsertWithoutProductsInput = {
@@ -31133,7 +30837,6 @@ export namespace Prisma {
     productExtraGroups?: ProductOnExtraGroupCreateNestedManyWithoutProductInput
     recipes?: RecipeCreateNestedManyWithoutProductInput
     category?: ProductCategoryCreateNestedOneWithoutProductsInput
-    ProductExtraGroup?: ProductExtraGroupCreateNestedManyWithoutProductInput
   }
 
   export type ProductUncheckedCreateWithoutTransactionItemsInput = {
@@ -31152,7 +30855,6 @@ export namespace Prisma {
     kitchens?: ProductKitchenUncheckedCreateNestedManyWithoutProductInput
     productExtraGroups?: ProductOnExtraGroupUncheckedCreateNestedManyWithoutProductInput
     recipes?: RecipeUncheckedCreateNestedManyWithoutProductInput
-    ProductExtraGroup?: ProductExtraGroupUncheckedCreateNestedManyWithoutProductInput
   }
 
   export type ProductCreateOrConnectWithoutTransactionItemsInput = {
@@ -31260,7 +30962,6 @@ export namespace Prisma {
     productExtraGroups?: ProductOnExtraGroupUpdateManyWithoutProductNestedInput
     recipes?: RecipeUpdateManyWithoutProductNestedInput
     category?: ProductCategoryUpdateOneWithoutProductsNestedInput
-    ProductExtraGroup?: ProductExtraGroupUpdateManyWithoutProductNestedInput
   }
 
   export type ProductUncheckedUpdateWithoutTransactionItemsInput = {
@@ -31279,7 +30980,6 @@ export namespace Prisma {
     kitchens?: ProductKitchenUncheckedUpdateManyWithoutProductNestedInput
     productExtraGroups?: ProductOnExtraGroupUncheckedUpdateManyWithoutProductNestedInput
     recipes?: RecipeUncheckedUpdateManyWithoutProductNestedInput
-    ProductExtraGroup?: ProductExtraGroupUncheckedUpdateManyWithoutProductNestedInput
   }
 
   export type TransactionItemExtraUpsertWithWhereUniqueWithoutTransactionItemInput = {
@@ -31531,7 +31231,6 @@ export namespace Prisma {
     productExtraGroups?: ProductOnExtraGroupUpdateManyWithoutProductNestedInput
     recipes?: RecipeUpdateManyWithoutProductNestedInput
     category?: ProductCategoryUpdateOneWithoutProductsNestedInput
-    ProductExtraGroup?: ProductExtraGroupUpdateManyWithoutProductNestedInput
   }
 
   export type ProductUncheckedUpdateWithoutCompanyInput = {
@@ -31550,7 +31249,6 @@ export namespace Prisma {
     kitchens?: ProductKitchenUncheckedUpdateManyWithoutProductNestedInput
     productExtraGroups?: ProductOnExtraGroupUncheckedUpdateManyWithoutProductNestedInput
     recipes?: RecipeUncheckedUpdateManyWithoutProductNestedInput
-    ProductExtraGroup?: ProductExtraGroupUncheckedUpdateManyWithoutProductNestedInput
   }
 
   export type ProductUncheckedUpdateManyWithoutCompanyInput = {
@@ -32000,14 +31698,6 @@ export namespace Prisma {
     deletedAt?: Date | string | null
   }
 
-  export type ProductExtraGroupCreateManyProductInput = {
-    id?: string
-    name: string
-    createdAt?: Date | string
-    updatedAt?: Date | string
-    deletedAt?: Date | string | null
-  }
-
   export type TransactionItemUpdateWithoutProductInput = {
     id?: StringFieldUpdateOperationsInput | string
     quantity?: IntFieldUpdateOperationsInput | number
@@ -32107,34 +31797,6 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     quantity?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     rawMaterialId?: StringFieldUpdateOperationsInput | string
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  }
-
-  export type ProductExtraGroupUpdateWithoutProductInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    name?: StringFieldUpdateOperationsInput | string
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    options?: ProductExtraOptionUpdateManyWithoutExtraGroupNestedInput
-    productExtraGroups?: ProductOnExtraGroupUpdateManyWithoutExtraGroupNestedInput
-  }
-
-  export type ProductExtraGroupUncheckedUpdateWithoutProductInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    name?: StringFieldUpdateOperationsInput | string
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    options?: ProductExtraOptionUncheckedUpdateManyWithoutExtraGroupNestedInput
-    productExtraGroups?: ProductOnExtraGroupUncheckedUpdateManyWithoutExtraGroupNestedInput
-  }
-
-  export type ProductExtraGroupUncheckedUpdateManyWithoutProductInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    name?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -32272,7 +31934,6 @@ export namespace Prisma {
     kitchens?: ProductKitchenUpdateManyWithoutProductNestedInput
     productExtraGroups?: ProductOnExtraGroupUpdateManyWithoutProductNestedInput
     recipes?: RecipeUpdateManyWithoutProductNestedInput
-    ProductExtraGroup?: ProductExtraGroupUpdateManyWithoutProductNestedInput
   }
 
   export type ProductUncheckedUpdateWithoutCategoryInput = {
@@ -32291,7 +31952,6 @@ export namespace Prisma {
     kitchens?: ProductKitchenUncheckedUpdateManyWithoutProductNestedInput
     productExtraGroups?: ProductOnExtraGroupUncheckedUpdateManyWithoutProductNestedInput
     recipes?: RecipeUncheckedUpdateManyWithoutProductNestedInput
-    ProductExtraGroup?: ProductExtraGroupUncheckedUpdateManyWithoutProductNestedInput
   }
 
   export type ProductUncheckedUpdateManyWithoutCategoryInput = {

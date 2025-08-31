@@ -2,13 +2,18 @@ import Joi from "joi";
 import { generalJoiMessage } from "../../utils";
 import { validateRequest } from "../../shared";
 
+const paymentMethodTypeEnum = [
+  "CASH",
+  "E_WALLET",
+  "QRIS",
+  "BANK_TRANSFER",
+  "ON_HOLD",
+];
+
 const productSchema = Joi.object({
   productId: Joi.string().required().messages(generalJoiMessage),
-  quantity: Joi.number()
-    .integer()
-    .min(1)
-    .required()
-    .messages(generalJoiMessage),
+  quantity: Joi.number().positive().required().messages(generalJoiMessage),
+  selectedExtraOptionIds: Joi.array().items(Joi.string()).optional(),
 });
 
 const createTransaction = Joi.object({
@@ -18,7 +23,7 @@ const createTransaction = Joi.object({
     .required()
     .messages(generalJoiMessage),
   paymentMethodType: Joi.string()
-    .valid("CASH", "E_WALLET", "QRIS", "BANK_TRANSFER", "ON_HOLD")
+    .valid(...paymentMethodTypeEnum)
     .required()
     .messages(generalJoiMessage),
   customerName: Joi.string()

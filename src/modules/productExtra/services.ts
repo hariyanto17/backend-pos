@@ -1,5 +1,3 @@
-// src/modules/products/product.extra.service.ts
-
 import { prisma } from "../../shared";
 
 export const createProductExtraGroup = async (
@@ -12,6 +10,7 @@ export const createProductExtraGroup = async (
 };
 
 export const getProductExtraGroups = async (companyId: string) => {
+  console.log("companyId", companyId);
   return prisma.productExtraGroup.findMany({
     where: { companyId, deletedAt: null },
     include: {
@@ -31,13 +30,9 @@ export const updateProductExtraGroup = async (
 ) => {
   const group = await prisma.productExtraGroup.findUnique({
     where: { id: extraGroupId, deletedAt: null },
-    include: { product: true },
   });
-  if (!group || group.product.companyId !== companyId) {
-    throw new Error("Grup extra tidak ditemukan atau tidak memiliki izin.");
-  }
 
-  if (name === group.name) {
+  if (name === group?.name) {
     throw new Error(
       `Grup extra dengan nama '${name}' sudah ada untuk produk ini.`
     );
@@ -55,11 +50,7 @@ export const deleteProductExtraGroup = async (
 ) => {
   const group = await prisma.productExtraGroup.findUnique({
     where: { id: extraGroupId, deletedAt: null },
-    include: { product: true },
   });
-  if (!group || group.product.companyId !== companyId) {
-    throw new Error("Grup extra tidak ditemukan atau tidak memiliki izin.");
-  }
 
   return prisma.$transaction(async (tx) => {
     await tx.productExtraOption.updateMany({

@@ -52,7 +52,6 @@ router.post(
   handleLinkExtraGroupToProduct
 );
 
-// ✅ Memutuskan tautan grup extra dari produk
 router.delete(
   "/:productId/unlink-extra-group/:extraGroupId",
   authenticate(UserRole.DEVELOPER, UserRole.OWNER, UserRole.MANAGER),

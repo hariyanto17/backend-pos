@@ -12,11 +12,9 @@ export const handleCreateProductExtraOption = async (
   response: Response,
   next: NextFunction
 ) => {
-  const { companyId } = request.user.company;
   const { name, priceAdjustment } = request.body;
   const { extraGroupId } = request.params;
   const resault = await createProductExtraOption(
-    companyId,
     extraGroupId,
     name,
     new Prisma.Decimal(priceAdjustment)
@@ -36,10 +34,8 @@ export const handleUpdateProductExtraOption = async (
   next: NextFunction
 ) => {
   const { optionId } = request.params;
-  const { companyId } = request.user.company;
   const { name, priceAdjustment } = request.body;
-  const resault = await await updateProductExtraOption(
-    companyId,
+  const resault = await updateProductExtraOption(
     optionId,
     name,
     priceAdjustment !== undefined
@@ -50,7 +46,7 @@ export const handleUpdateProductExtraOption = async (
     next(resault);
     return;
   }
-  responseHandler.ok(response, resault, "berhasil membuat produk");
+  responseHandler.ok(response, resault, "memperbarui produk");
 };
 
 export const handleDeleteProductExtraOption = async (
@@ -58,12 +54,11 @@ export const handleDeleteProductExtraOption = async (
   response: Response,
   next: NextFunction
 ) => {
-  const { companyId } = request.user.company;
   const { optionId } = request.params;
-  const resault = await deleteProductExtraOption(companyId, optionId);
+  const resault = await deleteProductExtraOption(optionId);
   if (resault instanceof AppError) {
     next(resault);
     return;
   }
-  responseHandler.ok(response, resault, "berhasil mengambil data produk");
+  responseHandler.ok(response, resault, "berhasil menhapus data produk option");
 };

@@ -22,9 +22,9 @@ app.use(express.static(path.join(__dirname, "..", "public")));
 
 app.use("/api/auth", authRoutes);
 app.use("/api/category", productCategory);
+app.use("/api/extra-groups/products", productExtraRoutes);
+app.use("/api/options/extra-groups/products", productExtraOptionsRoutes);
 app.use("/api/products", productRoutes);
-app.use("/api/products/extra-groups", productExtraRoutes);
-app.use("/api/products/extra-groups/options", productExtraOptionsRoutes);
 app.use("/api/transactions", transactionRoutes);
 app.use("/api/company/employe", userRoutes);
 app.use("/api/tables", tableRoutes);
