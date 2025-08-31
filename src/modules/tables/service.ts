@@ -8,6 +8,7 @@ export const createNewTable = async (number: string, companyId: string) => {
         companyId,
         number,
       },
+      deletedAt: null,
     },
   });
 
@@ -78,8 +79,6 @@ export const updateTable = async (
       deletedAt: null,
     },
   });
-
-  console.log("existingTable", existingTable);
 
   if (!existingTable) {
     return new AppError(

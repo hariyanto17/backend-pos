@@ -11,7 +11,6 @@ export const createProductExtraGroup = async (
 };
 
 export const getProductExtraGroups = async (companyId: string) => {
-  console.log("companyId", companyId);
   return prisma.productExtraGroup.findMany({
     where: { companyId, deletedAt: null },
     include: {
@@ -25,7 +24,6 @@ export const getProductExtraGroups = async (companyId: string) => {
 };
 
 export const updateProductExtraGroup = async (
-  companyId: string,
   extraGroupId: string,
   name: string
 ) => {
@@ -46,10 +44,7 @@ export const updateProductExtraGroup = async (
   });
 };
 
-export const deleteProductExtraGroup = async (
-  companyId: string,
-  extraGroupId: string
-) => {
+export const deleteProductExtraGroup = async (extraGroupId: string) => {
   const group = await prisma.productExtraGroup.findUnique({
     where: { id: extraGroupId, deletedAt: null },
   });

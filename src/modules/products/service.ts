@@ -39,6 +39,7 @@ const getProducts = async (companyId: string) => {
   const products = await prisma.product.findMany({
     where: {
       companyId,
+      deletedAt: null,
     },
     include: {
       category: true,
@@ -75,6 +76,7 @@ const getProductById = async (companyId: string, productId: string) => {
     where: {
       id: productId,
       companyId,
+      deletedAt: null,
     },
     include: {
       category: true,

@@ -10,8 +10,8 @@ import { generateAccessToken, generateRefreshToken } from "./token";
 
 export const registerUser = async (user: RegisterRequest["body"]) => {
   const { email, companyName, name } = user;
-  const existingUser = await prisma.user.findFirst({
-    where: { email: email },
+  const existingUser = await prisma.user.findUnique({
+    where: { email: email, deletedAt: null },
   });
 
   if (existingUser) {
@@ -19,7 +19,6 @@ export const registerUser = async (user: RegisterRequest["body"]) => {
   }
 
   const password = await hashPassword(user.password);
-
   const result = await prisma.$transaction(async (tx) => {
     const newCompany = await tx.company.create({
       data: {
@@ -50,7 +49,7 @@ export const registerUser = async (user: RegisterRequest["body"]) => {
 };
 
 export const loginUser = async ({ email, password }: LoginRequest["body"]) => {
-  const user = await prisma.user.findFirst({
+  const user = await prisma.user.findUnique({
     where: { email },
     include: {
       CompanyUsers: {
@@ -156,8 +155,8 @@ export const me = async (userId?: string) => {
     return new AppError(ERROR_CODE.UNAUTHORIZED.code, "User belum Login");
   }
 
-  const user = await prisma.user.findFirst({
-    where: { id: userId },
+  const user = await prisma.user.findUnique({
+    where: { id: userId, deletedAt: null },
     include: {
       CompanyUsers: {
         select: {

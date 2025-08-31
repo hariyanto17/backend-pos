@@ -50,10 +50,9 @@ export const handleUpdateProductExtraGroup = async (
   response: Response,
   next: NextFunction
 ) => {
-  const { companyId } = request.user.company;
   const { extraGroupId } = request.params;
   const { name } = request.body;
-  const resault = await updateProductExtraGroup(companyId, extraGroupId, name);
+  const resault = await updateProductExtraGroup(extraGroupId, name);
   if (resault instanceof AppError) {
     next(resault);
     return;
@@ -66,9 +65,8 @@ export const handleDeleteProductExtraGroup = async (
   response: Response,
   next: NextFunction
 ) => {
-  const { companyId } = request.user.company;
   const { extraGroupId } = request.params;
-  const resault = await deleteProductExtraGroup(companyId, extraGroupId);
+  const resault = await deleteProductExtraGroup(extraGroupId);
   if (resault instanceof AppError) {
     next(resault);
     return;

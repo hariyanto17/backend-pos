@@ -27,7 +27,6 @@ export const createProductExtraOption = async (
       },
     },
   });
-  console.log("existingOption", existingOption);
   if (existingOption) {
     if (existingOption.deletedAt !== null) {
       return prisma.productExtraOption.update({
@@ -51,7 +50,6 @@ export const updateProductExtraOption = async (
   name?: string,
   priceAdjustment?: Prisma.Decimal
 ) => {
-  console.log("update");
   const option = await prisma.productExtraOption.findFirst({
     where: { id: optionId, deletedAt: null },
   });

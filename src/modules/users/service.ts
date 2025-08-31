@@ -18,9 +18,8 @@ export const registerEmployee = async (
 ) => {
   const { email, password, name, role } = body;
   let user = await prisma.user.findFirst({
-    where: { email },
+    where: { email, deletedAt: null },
   });
-  console.log("user", user, companyId);
 
   if (!user) {
     const hashedPassword = await hashPassword(password);
@@ -42,8 +41,6 @@ export const registerEmployee = async (
     },
   });
 
-  console.log("existingCompanyUser", existingCompanyUser);
-
   if (existingCompanyUser) {
     return new AppError(
       ERROR_CODE.CONFLICT.code,
@@ -64,7 +61,7 @@ export const registerEmployee = async (
 
 export const getUsersInCompany = async (companyId: string) => {
   return prisma.companyUser.findMany({
-    where: { companyId },
+    where: { companyId, deletedAt: null },
     include: {
       user: {
         select: {
@@ -96,12 +93,15 @@ export const updateUserRole = async ({
 };
 
 export const deleteEmployee = async ({ companyId, userId }: Employe) => {
-  const companyUser = await prisma.companyUser.delete({
+  const companyUser = await prisma.companyUser.update({
     where: {
       userId_companyId: {
         userId,
         companyId,
       },
+    },
+    data: {
+      deletedAt: null,
     },
   });
 
