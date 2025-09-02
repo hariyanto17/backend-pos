@@ -99,6 +99,11 @@ export const handleGetTransactionById = async (
   const { companyId } = request.user.company;
   const resault = await getTransactionById(id, companyId);
 
+  if (!resault) {
+    next(new AppError(ERROR_CODE.NOT_FOUND.code, "Transaksi tidak ditemukan."));
+    return;
+  }
+
   if (resault instanceof AppError) {
     next(resault);
     return;

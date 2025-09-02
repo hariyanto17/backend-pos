@@ -44,10 +44,10 @@ enum PaymentStatus {
 
 enum OrderStatus {
   IN_QUEUE
-  IN_PROGRESS
-  READY_FOR_DELIVERY
-  DELIVERED
-  CANCELLED
+  PREPARING
+  READY
+  SERVED
+  CANCELED
 }
 
 // -----------------------------------------------------
@@ -142,16 +142,19 @@ model Table {
 
 model Kitchen {
   id   String @id @unique @default(uuid())
-  name String @unique
+  name String
 
-  companyId String           @map("company_id")
-  company   Company          @relation(fields: [companyId], references: [id])
-  products  ProductKitchen[]
+  companyId String  @map("company_id")
+  company   Company @relation(fields: [companyId], references: [id])
+
+  transactionItems TransactionItem[]
+  products         ProductKitchen[]
 
   createdAt DateTime  @default(now()) @map("created_at")
   updatedAt DateTime  @updatedAt @map("updated_at")
   deletedAt DateTime? @map("deleted_at")
 
+  @@unique([companyId, name])
   @@map("kitchens")
 }
 
@@ -280,8 +283,6 @@ model Recipe {
 }
 
 model ProductKitchen {
-  id String @id @unique @default(uuid())
-
   productId String  @map("product_id")
   product   Product @relation(fields: [productId], references: [id])
 
@@ -292,7 +293,7 @@ model ProductKitchen {
   updatedAt DateTime  @updatedAt @map("updated_at")
   deletedAt DateTime? @map("deleted_at")
 
-  @@unique([productId, kitchenId])
+  @@id([productId, kitchenId])
   @@map("product_kitchens")
 }
 
@@ -321,14 +322,19 @@ model Transaction {
 }
 
 model TransactionItem {
-  id             String                 @id @unique @default(uuid())
-  quantity       Int
-  status         OrderStatus            @default(IN_QUEUE)
+  id           String      @id @unique @default(uuid())
+  quantity     Int
+  status       OrderStatus @default(IN_QUEUE)
+  instructions String?
+
   transaction    Transaction            @relation(fields: [transactionId], references: [id])
   transactionId  String                 @map("transaction_id")
   product        Product                @relation(fields: [productId], references: [id])
   productId      String                 @map("product_id")
   selectedExtras TransactionItemExtra[]
+
+  kitchenId String?  @map("kitchen_id")
+  kitchen   Kitchen? @relation(fields: [kitchenId], references: [id])
 
   createdAt DateTime  @default(now()) @map("created_at")
   updatedAt DateTime  @updatedAt @map("updated_at")

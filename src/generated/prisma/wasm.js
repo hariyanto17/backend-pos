@@ -251,7 +251,6 @@ exports.Prisma.RecipeScalarFieldEnum = {
 };
 
 exports.Prisma.ProductKitchenScalarFieldEnum = {
-  id: 'id',
   productId: 'productId',
   kitchenId: 'kitchenId',
   createdAt: 'createdAt',
@@ -280,8 +279,10 @@ exports.Prisma.TransactionItemScalarFieldEnum = {
   id: 'id',
   quantity: 'quantity',
   status: 'status',
+  instructions: 'instructions',
   transactionId: 'transactionId',
   productId: 'productId',
+  kitchenId: 'kitchenId',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
   deletedAt: 'deletedAt'
@@ -354,10 +355,10 @@ exports.TransactionType = exports.$Enums.TransactionType = {
 
 exports.OrderStatus = exports.$Enums.OrderStatus = {
   IN_QUEUE: 'IN_QUEUE',
-  IN_PROGRESS: 'IN_PROGRESS',
-  READY_FOR_DELIVERY: 'READY_FOR_DELIVERY',
-  DELIVERED: 'DELIVERED',
-  CANCELLED: 'CANCELLED'
+  PREPARING: 'PREPARING',
+  READY: 'READY',
+  SERVED: 'SERVED',
+  CANCELED: 'CANCELED'
 };
 
 exports.Prisma.ModelName = {

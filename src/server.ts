@@ -1,10 +1,10 @@
-import app from "./app";
+import server from "./app";
 import os from "os";
 import { envConfig } from "./config";
 
 const { port } = envConfig;
 
-app.listen(port, () => {
+server.listen(port, () => {
   const networkInterfaces = os.networkInterfaces();
   let localIP = "localhost";
 

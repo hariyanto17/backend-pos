@@ -147,10 +147,10 @@ export type PaymentStatus = (typeof PaymentStatus)[keyof typeof PaymentStatus]
 
 export const OrderStatus: {
   IN_QUEUE: 'IN_QUEUE',
-  IN_PROGRESS: 'IN_PROGRESS',
-  READY_FOR_DELIVERY: 'READY_FOR_DELIVERY',
-  DELIVERED: 'DELIVERED',
-  CANCELLED: 'CANCELLED'
+  PREPARING: 'PREPARING',
+  READY: 'READY',
+  SERVED: 'SERVED',
+  CANCELED: 'CANCELED'
 };
 
 export type OrderStatus = (typeof OrderStatus)[keyof typeof OrderStatus]
@@ -2555,10 +2555,12 @@ export namespace Prisma {
    */
 
   export type KitchenCountOutputType = {
+    transactionItems: number
     products: number
   }
 
   export type KitchenCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    transactionItems?: boolean | KitchenCountOutputTypeCountTransactionItemsArgs
     products?: boolean | KitchenCountOutputTypeCountProductsArgs
   }
 
@@ -2571,6 +2573,13 @@ export namespace Prisma {
      * Select specific fields to fetch from the KitchenCountOutputType
      */
     select?: KitchenCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * KitchenCountOutputType without action
+   */
+  export type KitchenCountOutputTypeCountTransactionItemsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: TransactionItemWhereInput
   }
 
   /**
@@ -8704,6 +8713,7 @@ export namespace Prisma {
     updatedAt?: boolean
     deletedAt?: boolean
     company?: boolean | CompanyDefaultArgs<ExtArgs>
+    transactionItems?: boolean | Kitchen$transactionItemsArgs<ExtArgs>
     products?: boolean | Kitchen$productsArgs<ExtArgs>
     _count?: boolean | KitchenCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["kitchen"]>
@@ -8740,6 +8750,7 @@ export namespace Prisma {
   export type KitchenOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "companyId" | "createdAt" | "updatedAt" | "deletedAt", ExtArgs["result"]["kitchen"]>
   export type KitchenInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     company?: boolean | CompanyDefaultArgs<ExtArgs>
+    transactionItems?: boolean | Kitchen$transactionItemsArgs<ExtArgs>
     products?: boolean | Kitchen$productsArgs<ExtArgs>
     _count?: boolean | KitchenCountOutputTypeDefaultArgs<ExtArgs>
   }
@@ -8754,6 +8765,7 @@ export namespace Prisma {
     name: "Kitchen"
     objects: {
       company: Prisma.$CompanyPayload<ExtArgs>
+      transactionItems: Prisma.$TransactionItemPayload<ExtArgs>[]
       products: Prisma.$ProductKitchenPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
@@ -9158,6 +9170,7 @@ export namespace Prisma {
   export interface Prisma__KitchenClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     company<T extends CompanyDefaultArgs<ExtArgs> = {}>(args?: Subset<T, CompanyDefaultArgs<ExtArgs>>): Prisma__CompanyClient<$Result.GetResult<Prisma.$CompanyPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    transactionItems<T extends Kitchen$transactionItemsArgs<ExtArgs> = {}>(args?: Subset<T, Kitchen$transactionItemsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TransactionItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     products<T extends Kitchen$productsArgs<ExtArgs> = {}>(args?: Subset<T, Kitchen$productsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProductKitchenPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -9587,6 +9600,30 @@ export namespace Prisma {
      * Limit how many Kitchens to delete.
      */
     limit?: number
+  }
+
+  /**
+   * Kitchen.transactionItems
+   */
+  export type Kitchen$transactionItemsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TransactionItem
+     */
+    select?: TransactionItemSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TransactionItem
+     */
+    omit?: TransactionItemOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TransactionItemInclude<ExtArgs> | null
+    where?: TransactionItemWhereInput
+    orderBy?: TransactionItemOrderByWithRelationInput | TransactionItemOrderByWithRelationInput[]
+    cursor?: TransactionItemWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: TransactionItemScalarFieldEnum | TransactionItemScalarFieldEnum[]
   }
 
   /**
@@ -17684,7 +17721,6 @@ export namespace Prisma {
   }
 
   export type ProductKitchenMinAggregateOutputType = {
-    id: string | null
     productId: string | null
     kitchenId: string | null
     createdAt: Date | null
@@ -17693,7 +17729,6 @@ export namespace Prisma {
   }
 
   export type ProductKitchenMaxAggregateOutputType = {
-    id: string | null
     productId: string | null
     kitchenId: string | null
     createdAt: Date | null
@@ -17702,7 +17737,6 @@ export namespace Prisma {
   }
 
   export type ProductKitchenCountAggregateOutputType = {
-    id: number
     productId: number
     kitchenId: number
     createdAt: number
@@ -17713,7 +17747,6 @@ export namespace Prisma {
 
 
   export type ProductKitchenMinAggregateInputType = {
-    id?: true
     productId?: true
     kitchenId?: true
     createdAt?: true
@@ -17722,7 +17755,6 @@ export namespace Prisma {
   }
 
   export type ProductKitchenMaxAggregateInputType = {
-    id?: true
     productId?: true
     kitchenId?: true
     createdAt?: true
@@ -17731,7 +17763,6 @@ export namespace Prisma {
   }
 
   export type ProductKitchenCountAggregateInputType = {
-    id?: true
     productId?: true
     kitchenId?: true
     createdAt?: true
@@ -17813,7 +17844,6 @@ export namespace Prisma {
   }
 
   export type ProductKitchenGroupByOutputType = {
-    id: string
     productId: string
     kitchenId: string
     createdAt: Date
@@ -17839,7 +17869,6 @@ export namespace Prisma {
 
 
   export type ProductKitchenSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
-    id?: boolean
     productId?: boolean
     kitchenId?: boolean
     createdAt?: boolean
@@ -17850,7 +17879,6 @@ export namespace Prisma {
   }, ExtArgs["result"]["productKitchen"]>
 
   export type ProductKitchenSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
-    id?: boolean
     productId?: boolean
     kitchenId?: boolean
     createdAt?: boolean
@@ -17861,7 +17889,6 @@ export namespace Prisma {
   }, ExtArgs["result"]["productKitchen"]>
 
   export type ProductKitchenSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
-    id?: boolean
     productId?: boolean
     kitchenId?: boolean
     createdAt?: boolean
@@ -17872,7 +17899,6 @@ export namespace Prisma {
   }, ExtArgs["result"]["productKitchen"]>
 
   export type ProductKitchenSelectScalar = {
-    id?: boolean
     productId?: boolean
     kitchenId?: boolean
     createdAt?: boolean
@@ -17880,7 +17906,7 @@ export namespace Prisma {
     deletedAt?: boolean
   }
 
-  export type ProductKitchenOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "productId" | "kitchenId" | "createdAt" | "updatedAt" | "deletedAt", ExtArgs["result"]["productKitchen"]>
+  export type ProductKitchenOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"productId" | "kitchenId" | "createdAt" | "updatedAt" | "deletedAt", ExtArgs["result"]["productKitchen"]>
   export type ProductKitchenInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     product?: boolean | ProductDefaultArgs<ExtArgs>
     kitchen?: boolean | KitchenDefaultArgs<ExtArgs>
@@ -17901,7 +17927,6 @@ export namespace Prisma {
       kitchen: Prisma.$KitchenPayload<ExtArgs>
     }
     scalars: $Extensions.GetPayloadResult<{
-      id: string
       productId: string
       kitchenId: string
       createdAt: Date
@@ -17990,8 +18015,8 @@ export namespace Prisma {
      * // Get first 10 ProductKitchens
      * const productKitchens = await prisma.productKitchen.findMany({ take: 10 })
      * 
-     * // Only select the `id`
-     * const productKitchenWithIdOnly = await prisma.productKitchen.findMany({ select: { id: true } })
+     * // Only select the `productId`
+     * const productKitchenWithProductIdOnly = await prisma.productKitchen.findMany({ select: { productId: true } })
      * 
      */
     findMany<T extends ProductKitchenFindManyArgs>(args?: SelectSubset<T, ProductKitchenFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProductKitchenPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
@@ -18035,9 +18060,9 @@ export namespace Prisma {
      *   ]
      * })
      * 
-     * // Create many ProductKitchens and only return the `id`
-     * const productKitchenWithIdOnly = await prisma.productKitchen.createManyAndReturn({
-     *   select: { id: true },
+     * // Create many ProductKitchens and only return the `productId`
+     * const productKitchenWithProductIdOnly = await prisma.productKitchen.createManyAndReturn({
+     *   select: { productId: true },
      *   data: [
      *     // ... provide data here
      *   ]
@@ -18126,9 +18151,9 @@ export namespace Prisma {
      *   ]
      * })
      * 
-     * // Update zero or more ProductKitchens and only return the `id`
-     * const productKitchenWithIdOnly = await prisma.productKitchen.updateManyAndReturn({
-     *   select: { id: true },
+     * // Update zero or more ProductKitchens and only return the `productId`
+     * const productKitchenWithProductIdOnly = await prisma.productKitchen.updateManyAndReturn({
+     *   select: { productId: true },
      *   where: {
      *     // ... provide filter here
      *   },
@@ -18332,7 +18357,6 @@ export namespace Prisma {
    * Fields of the ProductKitchen model
    */
   interface ProductKitchenFieldRefs {
-    readonly id: FieldRef<"ProductKitchen", 'String'>
     readonly productId: FieldRef<"ProductKitchen", 'String'>
     readonly kitchenId: FieldRef<"ProductKitchen", 'String'>
     readonly createdAt: FieldRef<"ProductKitchen", 'DateTime'>
@@ -20065,8 +20089,10 @@ export namespace Prisma {
     id: string | null
     quantity: number | null
     status: $Enums.OrderStatus | null
+    instructions: string | null
     transactionId: string | null
     productId: string | null
+    kitchenId: string | null
     createdAt: Date | null
     updatedAt: Date | null
     deletedAt: Date | null
@@ -20076,8 +20102,10 @@ export namespace Prisma {
     id: string | null
     quantity: number | null
     status: $Enums.OrderStatus | null
+    instructions: string | null
     transactionId: string | null
     productId: string | null
+    kitchenId: string | null
     createdAt: Date | null
     updatedAt: Date | null
     deletedAt: Date | null
@@ -20087,8 +20115,10 @@ export namespace Prisma {
     id: number
     quantity: number
     status: number
+    instructions: number
     transactionId: number
     productId: number
+    kitchenId: number
     createdAt: number
     updatedAt: number
     deletedAt: number
@@ -20108,8 +20138,10 @@ export namespace Prisma {
     id?: true
     quantity?: true
     status?: true
+    instructions?: true
     transactionId?: true
     productId?: true
+    kitchenId?: true
     createdAt?: true
     updatedAt?: true
     deletedAt?: true
@@ -20119,8 +20151,10 @@ export namespace Prisma {
     id?: true
     quantity?: true
     status?: true
+    instructions?: true
     transactionId?: true
     productId?: true
+    kitchenId?: true
     createdAt?: true
     updatedAt?: true
     deletedAt?: true
@@ -20130,8 +20164,10 @@ export namespace Prisma {
     id?: true
     quantity?: true
     status?: true
+    instructions?: true
     transactionId?: true
     productId?: true
+    kitchenId?: true
     createdAt?: true
     updatedAt?: true
     deletedAt?: true
@@ -20228,8 +20264,10 @@ export namespace Prisma {
     id: string
     quantity: number
     status: $Enums.OrderStatus
+    instructions: string | null
     transactionId: string
     productId: string
+    kitchenId: string | null
     createdAt: Date
     updatedAt: Date
     deletedAt: Date | null
@@ -20258,14 +20296,17 @@ export namespace Prisma {
     id?: boolean
     quantity?: boolean
     status?: boolean
+    instructions?: boolean
     transactionId?: boolean
     productId?: boolean
+    kitchenId?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     deletedAt?: boolean
     transaction?: boolean | TransactionDefaultArgs<ExtArgs>
     product?: boolean | ProductDefaultArgs<ExtArgs>
     selectedExtras?: boolean | TransactionItem$selectedExtrasArgs<ExtArgs>
+    kitchen?: boolean | TransactionItem$kitchenArgs<ExtArgs>
     _count?: boolean | TransactionItemCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["transactionItem"]>
 
@@ -20273,53 +20314,64 @@ export namespace Prisma {
     id?: boolean
     quantity?: boolean
     status?: boolean
+    instructions?: boolean
     transactionId?: boolean
     productId?: boolean
+    kitchenId?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     deletedAt?: boolean
     transaction?: boolean | TransactionDefaultArgs<ExtArgs>
     product?: boolean | ProductDefaultArgs<ExtArgs>
+    kitchen?: boolean | TransactionItem$kitchenArgs<ExtArgs>
   }, ExtArgs["result"]["transactionItem"]>
 
   export type TransactionItemSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     quantity?: boolean
     status?: boolean
+    instructions?: boolean
     transactionId?: boolean
     productId?: boolean
+    kitchenId?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     deletedAt?: boolean
     transaction?: boolean | TransactionDefaultArgs<ExtArgs>
     product?: boolean | ProductDefaultArgs<ExtArgs>
+    kitchen?: boolean | TransactionItem$kitchenArgs<ExtArgs>
   }, ExtArgs["result"]["transactionItem"]>
 
   export type TransactionItemSelectScalar = {
     id?: boolean
     quantity?: boolean
     status?: boolean
+    instructions?: boolean
     transactionId?: boolean
     productId?: boolean
+    kitchenId?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     deletedAt?: boolean
   }
 
-  export type TransactionItemOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "quantity" | "status" | "transactionId" | "productId" | "createdAt" | "updatedAt" | "deletedAt", ExtArgs["result"]["transactionItem"]>
+  export type TransactionItemOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "quantity" | "status" | "instructions" | "transactionId" | "productId" | "kitchenId" | "createdAt" | "updatedAt" | "deletedAt", ExtArgs["result"]["transactionItem"]>
   export type TransactionItemInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     transaction?: boolean | TransactionDefaultArgs<ExtArgs>
     product?: boolean | ProductDefaultArgs<ExtArgs>
     selectedExtras?: boolean | TransactionItem$selectedExtrasArgs<ExtArgs>
+    kitchen?: boolean | TransactionItem$kitchenArgs<ExtArgs>
     _count?: boolean | TransactionItemCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type TransactionItemIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     transaction?: boolean | TransactionDefaultArgs<ExtArgs>
     product?: boolean | ProductDefaultArgs<ExtArgs>
+    kitchen?: boolean | TransactionItem$kitchenArgs<ExtArgs>
   }
   export type TransactionItemIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     transaction?: boolean | TransactionDefaultArgs<ExtArgs>
     product?: boolean | ProductDefaultArgs<ExtArgs>
+    kitchen?: boolean | TransactionItem$kitchenArgs<ExtArgs>
   }
 
   export type $TransactionItemPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -20328,13 +20380,16 @@ export namespace Prisma {
       transaction: Prisma.$TransactionPayload<ExtArgs>
       product: Prisma.$ProductPayload<ExtArgs>
       selectedExtras: Prisma.$TransactionItemExtraPayload<ExtArgs>[]
+      kitchen: Prisma.$KitchenPayload<ExtArgs> | null
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
       quantity: number
       status: $Enums.OrderStatus
+      instructions: string | null
       transactionId: string
       productId: string
+      kitchenId: string | null
       createdAt: Date
       updatedAt: Date
       deletedAt: Date | null
@@ -20735,6 +20790,7 @@ export namespace Prisma {
     transaction<T extends TransactionDefaultArgs<ExtArgs> = {}>(args?: Subset<T, TransactionDefaultArgs<ExtArgs>>): Prisma__TransactionClient<$Result.GetResult<Prisma.$TransactionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     product<T extends ProductDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ProductDefaultArgs<ExtArgs>>): Prisma__ProductClient<$Result.GetResult<Prisma.$ProductPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     selectedExtras<T extends TransactionItem$selectedExtrasArgs<ExtArgs> = {}>(args?: Subset<T, TransactionItem$selectedExtrasArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TransactionItemExtraPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    kitchen<T extends TransactionItem$kitchenArgs<ExtArgs> = {}>(args?: Subset<T, TransactionItem$kitchenArgs<ExtArgs>>): Prisma__KitchenClient<$Result.GetResult<Prisma.$KitchenPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -20767,8 +20823,10 @@ export namespace Prisma {
     readonly id: FieldRef<"TransactionItem", 'String'>
     readonly quantity: FieldRef<"TransactionItem", 'Int'>
     readonly status: FieldRef<"TransactionItem", 'OrderStatus'>
+    readonly instructions: FieldRef<"TransactionItem", 'String'>
     readonly transactionId: FieldRef<"TransactionItem", 'String'>
     readonly productId: FieldRef<"TransactionItem", 'String'>
+    readonly kitchenId: FieldRef<"TransactionItem", 'String'>
     readonly createdAt: FieldRef<"TransactionItem", 'DateTime'>
     readonly updatedAt: FieldRef<"TransactionItem", 'DateTime'>
     readonly deletedAt: FieldRef<"TransactionItem", 'DateTime'>
@@ -21189,6 +21247,25 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: TransactionItemExtraScalarFieldEnum | TransactionItemExtraScalarFieldEnum[]
+  }
+
+  /**
+   * TransactionItem.kitchen
+   */
+  export type TransactionItem$kitchenArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Kitchen
+     */
+    select?: KitchenSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Kitchen
+     */
+    omit?: KitchenOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: KitchenInclude<ExtArgs> | null
+    where?: KitchenWhereInput
   }
 
   /**
@@ -22520,7 +22597,6 @@ export namespace Prisma {
 
 
   export const ProductKitchenScalarFieldEnum: {
-    id: 'id',
     productId: 'productId',
     kitchenId: 'kitchenId',
     createdAt: 'createdAt',
@@ -22555,8 +22631,10 @@ export namespace Prisma {
     id: 'id',
     quantity: 'quantity',
     status: 'status',
+    instructions: 'instructions',
     transactionId: 'transactionId',
     productId: 'productId',
+    kitchenId: 'kitchenId',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt',
     deletedAt: 'deletedAt'
@@ -23151,6 +23229,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFilter<"Kitchen"> | Date | string
     deletedAt?: DateTimeNullableFilter<"Kitchen"> | Date | string | null
     company?: XOR<CompanyScalarRelationFilter, CompanyWhereInput>
+    transactionItems?: TransactionItemListRelationFilter
     products?: ProductKitchenListRelationFilter
   }
 
@@ -23162,22 +23241,25 @@ export namespace Prisma {
     updatedAt?: SortOrder
     deletedAt?: SortOrderInput | SortOrder
     company?: CompanyOrderByWithRelationInput
+    transactionItems?: TransactionItemOrderByRelationAggregateInput
     products?: ProductKitchenOrderByRelationAggregateInput
   }
 
   export type KitchenWhereUniqueInput = Prisma.AtLeast<{
     id?: string
-    name?: string
+    companyId_name?: KitchenCompanyIdNameCompoundUniqueInput
     AND?: KitchenWhereInput | KitchenWhereInput[]
     OR?: KitchenWhereInput[]
     NOT?: KitchenWhereInput | KitchenWhereInput[]
+    name?: StringFilter<"Kitchen"> | string
     companyId?: StringFilter<"Kitchen"> | string
     createdAt?: DateTimeFilter<"Kitchen"> | Date | string
     updatedAt?: DateTimeFilter<"Kitchen"> | Date | string
     deletedAt?: DateTimeNullableFilter<"Kitchen"> | Date | string | null
     company?: XOR<CompanyScalarRelationFilter, CompanyWhereInput>
+    transactionItems?: TransactionItemListRelationFilter
     products?: ProductKitchenListRelationFilter
-  }, "id" | "id" | "name">
+  }, "id" | "id" | "companyId_name">
 
   export type KitchenOrderByWithAggregationInput = {
     id?: SortOrder
@@ -23717,7 +23799,6 @@ export namespace Prisma {
     AND?: ProductKitchenWhereInput | ProductKitchenWhereInput[]
     OR?: ProductKitchenWhereInput[]
     NOT?: ProductKitchenWhereInput | ProductKitchenWhereInput[]
-    id?: StringFilter<"ProductKitchen"> | string
     productId?: StringFilter<"ProductKitchen"> | string
     kitchenId?: StringFilter<"ProductKitchen"> | string
     createdAt?: DateTimeFilter<"ProductKitchen"> | Date | string
@@ -23728,7 +23809,6 @@ export namespace Prisma {
   }
 
   export type ProductKitchenOrderByWithRelationInput = {
-    id?: SortOrder
     productId?: SortOrder
     kitchenId?: SortOrder
     createdAt?: SortOrder
@@ -23739,7 +23819,6 @@ export namespace Prisma {
   }
 
   export type ProductKitchenWhereUniqueInput = Prisma.AtLeast<{
-    id?: string
     productId_kitchenId?: ProductKitchenProductIdKitchenIdCompoundUniqueInput
     AND?: ProductKitchenWhereInput | ProductKitchenWhereInput[]
     OR?: ProductKitchenWhereInput[]
@@ -23751,10 +23830,9 @@ export namespace Prisma {
     deletedAt?: DateTimeNullableFilter<"ProductKitchen"> | Date | string | null
     product?: XOR<ProductScalarRelationFilter, ProductWhereInput>
     kitchen?: XOR<KitchenScalarRelationFilter, KitchenWhereInput>
-  }, "id" | "id" | "productId_kitchenId">
+  }, "productId_kitchenId">
 
   export type ProductKitchenOrderByWithAggregationInput = {
-    id?: SortOrder
     productId?: SortOrder
     kitchenId?: SortOrder
     createdAt?: SortOrder
@@ -23769,7 +23847,6 @@ export namespace Prisma {
     AND?: ProductKitchenScalarWhereWithAggregatesInput | ProductKitchenScalarWhereWithAggregatesInput[]
     OR?: ProductKitchenScalarWhereWithAggregatesInput[]
     NOT?: ProductKitchenScalarWhereWithAggregatesInput | ProductKitchenScalarWhereWithAggregatesInput[]
-    id?: StringWithAggregatesFilter<"ProductKitchen"> | string
     productId?: StringWithAggregatesFilter<"ProductKitchen"> | string
     kitchenId?: StringWithAggregatesFilter<"ProductKitchen"> | string
     createdAt?: DateTimeWithAggregatesFilter<"ProductKitchen"> | Date | string
@@ -23895,28 +23972,34 @@ export namespace Prisma {
     id?: StringFilter<"TransactionItem"> | string
     quantity?: IntFilter<"TransactionItem"> | number
     status?: EnumOrderStatusFilter<"TransactionItem"> | $Enums.OrderStatus
+    instructions?: StringNullableFilter<"TransactionItem"> | string | null
     transactionId?: StringFilter<"TransactionItem"> | string
     productId?: StringFilter<"TransactionItem"> | string
+    kitchenId?: StringNullableFilter<"TransactionItem"> | string | null
     createdAt?: DateTimeFilter<"TransactionItem"> | Date | string
     updatedAt?: DateTimeFilter<"TransactionItem"> | Date | string
     deletedAt?: DateTimeNullableFilter<"TransactionItem"> | Date | string | null
     transaction?: XOR<TransactionScalarRelationFilter, TransactionWhereInput>
     product?: XOR<ProductScalarRelationFilter, ProductWhereInput>
     selectedExtras?: TransactionItemExtraListRelationFilter
+    kitchen?: XOR<KitchenNullableScalarRelationFilter, KitchenWhereInput> | null
   }
 
   export type TransactionItemOrderByWithRelationInput = {
     id?: SortOrder
     quantity?: SortOrder
     status?: SortOrder
+    instructions?: SortOrderInput | SortOrder
     transactionId?: SortOrder
     productId?: SortOrder
+    kitchenId?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     deletedAt?: SortOrderInput | SortOrder
     transaction?: TransactionOrderByWithRelationInput
     product?: ProductOrderByWithRelationInput
     selectedExtras?: TransactionItemExtraOrderByRelationAggregateInput
+    kitchen?: KitchenOrderByWithRelationInput
   }
 
   export type TransactionItemWhereUniqueInput = Prisma.AtLeast<{
@@ -23926,22 +24009,27 @@ export namespace Prisma {
     NOT?: TransactionItemWhereInput | TransactionItemWhereInput[]
     quantity?: IntFilter<"TransactionItem"> | number
     status?: EnumOrderStatusFilter<"TransactionItem"> | $Enums.OrderStatus
+    instructions?: StringNullableFilter<"TransactionItem"> | string | null
     transactionId?: StringFilter<"TransactionItem"> | string
     productId?: StringFilter<"TransactionItem"> | string
+    kitchenId?: StringNullableFilter<"TransactionItem"> | string | null
     createdAt?: DateTimeFilter<"TransactionItem"> | Date | string
     updatedAt?: DateTimeFilter<"TransactionItem"> | Date | string
     deletedAt?: DateTimeNullableFilter<"TransactionItem"> | Date | string | null
     transaction?: XOR<TransactionScalarRelationFilter, TransactionWhereInput>
     product?: XOR<ProductScalarRelationFilter, ProductWhereInput>
     selectedExtras?: TransactionItemExtraListRelationFilter
+    kitchen?: XOR<KitchenNullableScalarRelationFilter, KitchenWhereInput> | null
   }, "id" | "id">
 
   export type TransactionItemOrderByWithAggregationInput = {
     id?: SortOrder
     quantity?: SortOrder
     status?: SortOrder
+    instructions?: SortOrderInput | SortOrder
     transactionId?: SortOrder
     productId?: SortOrder
+    kitchenId?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     deletedAt?: SortOrderInput | SortOrder
@@ -23959,8 +24047,10 @@ export namespace Prisma {
     id?: StringWithAggregatesFilter<"TransactionItem"> | string
     quantity?: IntWithAggregatesFilter<"TransactionItem"> | number
     status?: EnumOrderStatusWithAggregatesFilter<"TransactionItem"> | $Enums.OrderStatus
+    instructions?: StringNullableWithAggregatesFilter<"TransactionItem"> | string | null
     transactionId?: StringWithAggregatesFilter<"TransactionItem"> | string
     productId?: StringWithAggregatesFilter<"TransactionItem"> | string
+    kitchenId?: StringNullableWithAggregatesFilter<"TransactionItem"> | string | null
     createdAt?: DateTimeWithAggregatesFilter<"TransactionItem"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"TransactionItem"> | Date | string
     deletedAt?: DateTimeNullableWithAggregatesFilter<"TransactionItem"> | Date | string | null
@@ -24427,6 +24517,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     deletedAt?: Date | string | null
     company: CompanyCreateNestedOneWithoutKitchensInput
+    transactionItems?: TransactionItemCreateNestedManyWithoutKitchenInput
     products?: ProductKitchenCreateNestedManyWithoutKitchenInput
   }
 
@@ -24437,6 +24528,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
+    transactionItems?: TransactionItemUncheckedCreateNestedManyWithoutKitchenInput
     products?: ProductKitchenUncheckedCreateNestedManyWithoutKitchenInput
   }
 
@@ -24447,6 +24539,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     company?: CompanyUpdateOneRequiredWithoutKitchensNestedInput
+    transactionItems?: TransactionItemUpdateManyWithoutKitchenNestedInput
     products?: ProductKitchenUpdateManyWithoutKitchenNestedInput
   }
 
@@ -24457,6 +24550,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    transactionItems?: TransactionItemUncheckedUpdateManyWithoutKitchenNestedInput
     products?: ProductKitchenUncheckedUpdateManyWithoutKitchenNestedInput
   }
 
@@ -25018,7 +25112,6 @@ export namespace Prisma {
   }
 
   export type ProductKitchenCreateInput = {
-    id?: string
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
@@ -25027,7 +25120,6 @@ export namespace Prisma {
   }
 
   export type ProductKitchenUncheckedCreateInput = {
-    id?: string
     productId: string
     kitchenId: string
     createdAt?: Date | string
@@ -25036,7 +25128,6 @@ export namespace Prisma {
   }
 
   export type ProductKitchenUpdateInput = {
-    id?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -25045,7 +25136,6 @@ export namespace Prisma {
   }
 
   export type ProductKitchenUncheckedUpdateInput = {
-    id?: StringFieldUpdateOperationsInput | string
     productId?: StringFieldUpdateOperationsInput | string
     kitchenId?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -25054,7 +25144,6 @@ export namespace Prisma {
   }
 
   export type ProductKitchenCreateManyInput = {
-    id?: string
     productId: string
     kitchenId: string
     createdAt?: Date | string
@@ -25063,14 +25152,12 @@ export namespace Prisma {
   }
 
   export type ProductKitchenUpdateManyMutationInput = {
-    id?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type ProductKitchenUncheckedUpdateManyInput = {
-    id?: StringFieldUpdateOperationsInput | string
     productId?: StringFieldUpdateOperationsInput | string
     kitchenId?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -25202,20 +25289,24 @@ export namespace Prisma {
     id?: string
     quantity: number
     status?: $Enums.OrderStatus
+    instructions?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
     transaction: TransactionCreateNestedOneWithoutItemsInput
     product: ProductCreateNestedOneWithoutTransactionItemsInput
     selectedExtras?: TransactionItemExtraCreateNestedManyWithoutTransactionItemInput
+    kitchen?: KitchenCreateNestedOneWithoutTransactionItemsInput
   }
 
   export type TransactionItemUncheckedCreateInput = {
     id?: string
     quantity: number
     status?: $Enums.OrderStatus
+    instructions?: string | null
     transactionId: string
     productId: string
+    kitchenId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
@@ -25226,20 +25317,24 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     quantity?: IntFieldUpdateOperationsInput | number
     status?: EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
+    instructions?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     transaction?: TransactionUpdateOneRequiredWithoutItemsNestedInput
     product?: ProductUpdateOneRequiredWithoutTransactionItemsNestedInput
     selectedExtras?: TransactionItemExtraUpdateManyWithoutTransactionItemNestedInput
+    kitchen?: KitchenUpdateOneWithoutTransactionItemsNestedInput
   }
 
   export type TransactionItemUncheckedUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
     quantity?: IntFieldUpdateOperationsInput | number
     status?: EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
+    instructions?: NullableStringFieldUpdateOperationsInput | string | null
     transactionId?: StringFieldUpdateOperationsInput | string
     productId?: StringFieldUpdateOperationsInput | string
+    kitchenId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -25250,8 +25345,10 @@ export namespace Prisma {
     id?: string
     quantity: number
     status?: $Enums.OrderStatus
+    instructions?: string | null
     transactionId: string
     productId: string
+    kitchenId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
@@ -25261,6 +25358,7 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     quantity?: IntFieldUpdateOperationsInput | number
     status?: EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
+    instructions?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -25270,8 +25368,10 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     quantity?: IntFieldUpdateOperationsInput | number
     status?: EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
+    instructions?: NullableStringFieldUpdateOperationsInput | string | null
     transactionId?: StringFieldUpdateOperationsInput | string
     productId?: StringFieldUpdateOperationsInput | string
+    kitchenId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -25743,14 +25843,29 @@ export namespace Prisma {
     _max?: NestedStringNullableFilter<$PrismaModel>
   }
 
+  export type TransactionItemListRelationFilter = {
+    every?: TransactionItemWhereInput
+    some?: TransactionItemWhereInput
+    none?: TransactionItemWhereInput
+  }
+
   export type ProductKitchenListRelationFilter = {
     every?: ProductKitchenWhereInput
     some?: ProductKitchenWhereInput
     none?: ProductKitchenWhereInput
   }
 
+  export type TransactionItemOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
   export type ProductKitchenOrderByRelationAggregateInput = {
     _count?: SortOrder
+  }
+
+  export type KitchenCompanyIdNameCompoundUniqueInput = {
+    companyId: string
+    name: string
   }
 
   export type KitchenCountOrderByAggregateInput = {
@@ -25802,12 +25917,6 @@ export namespace Prisma {
     not?: NestedIntNullableFilter<$PrismaModel> | number | null
   }
 
-  export type TransactionItemListRelationFilter = {
-    every?: TransactionItemWhereInput
-    some?: TransactionItemWhereInput
-    none?: TransactionItemWhereInput
-  }
-
   export type ProductOnExtraGroupListRelationFilter = {
     every?: ProductOnExtraGroupWhereInput
     some?: ProductOnExtraGroupWhereInput
@@ -25823,10 +25932,6 @@ export namespace Prisma {
   export type ProductCategoryNullableScalarRelationFilter = {
     is?: ProductCategoryWhereInput | null
     isNot?: ProductCategoryWhereInput | null
-  }
-
-  export type TransactionItemOrderByRelationAggregateInput = {
-    _count?: SortOrder
   }
 
   export type ProductOnExtraGroupOrderByRelationAggregateInput = {
@@ -26185,7 +26290,6 @@ export namespace Prisma {
   }
 
   export type ProductKitchenCountOrderByAggregateInput = {
-    id?: SortOrder
     productId?: SortOrder
     kitchenId?: SortOrder
     createdAt?: SortOrder
@@ -26194,7 +26298,6 @@ export namespace Prisma {
   }
 
   export type ProductKitchenMaxOrderByAggregateInput = {
-    id?: SortOrder
     productId?: SortOrder
     kitchenId?: SortOrder
     createdAt?: SortOrder
@@ -26203,7 +26306,6 @@ export namespace Prisma {
   }
 
   export type ProductKitchenMinOrderByAggregateInput = {
-    id?: SortOrder
     productId?: SortOrder
     kitchenId?: SortOrder
     createdAt?: SortOrder
@@ -26401,12 +26503,19 @@ export namespace Prisma {
     isNot?: TransactionWhereInput
   }
 
+  export type KitchenNullableScalarRelationFilter = {
+    is?: KitchenWhereInput | null
+    isNot?: KitchenWhereInput | null
+  }
+
   export type TransactionItemCountOrderByAggregateInput = {
     id?: SortOrder
     quantity?: SortOrder
     status?: SortOrder
+    instructions?: SortOrder
     transactionId?: SortOrder
     productId?: SortOrder
+    kitchenId?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     deletedAt?: SortOrder
@@ -26420,8 +26529,10 @@ export namespace Prisma {
     id?: SortOrder
     quantity?: SortOrder
     status?: SortOrder
+    instructions?: SortOrder
     transactionId?: SortOrder
     productId?: SortOrder
+    kitchenId?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     deletedAt?: SortOrder
@@ -26431,8 +26542,10 @@ export namespace Prisma {
     id?: SortOrder
     quantity?: SortOrder
     status?: SortOrder
+    instructions?: SortOrder
     transactionId?: SortOrder
     productId?: SortOrder
+    kitchenId?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     deletedAt?: SortOrder
@@ -27069,11 +27182,25 @@ export namespace Prisma {
     connect?: CompanyWhereUniqueInput
   }
 
+  export type TransactionItemCreateNestedManyWithoutKitchenInput = {
+    create?: XOR<TransactionItemCreateWithoutKitchenInput, TransactionItemUncheckedCreateWithoutKitchenInput> | TransactionItemCreateWithoutKitchenInput[] | TransactionItemUncheckedCreateWithoutKitchenInput[]
+    connectOrCreate?: TransactionItemCreateOrConnectWithoutKitchenInput | TransactionItemCreateOrConnectWithoutKitchenInput[]
+    createMany?: TransactionItemCreateManyKitchenInputEnvelope
+    connect?: TransactionItemWhereUniqueInput | TransactionItemWhereUniqueInput[]
+  }
+
   export type ProductKitchenCreateNestedManyWithoutKitchenInput = {
     create?: XOR<ProductKitchenCreateWithoutKitchenInput, ProductKitchenUncheckedCreateWithoutKitchenInput> | ProductKitchenCreateWithoutKitchenInput[] | ProductKitchenUncheckedCreateWithoutKitchenInput[]
     connectOrCreate?: ProductKitchenCreateOrConnectWithoutKitchenInput | ProductKitchenCreateOrConnectWithoutKitchenInput[]
     createMany?: ProductKitchenCreateManyKitchenInputEnvelope
     connect?: ProductKitchenWhereUniqueInput | ProductKitchenWhereUniqueInput[]
+  }
+
+  export type TransactionItemUncheckedCreateNestedManyWithoutKitchenInput = {
+    create?: XOR<TransactionItemCreateWithoutKitchenInput, TransactionItemUncheckedCreateWithoutKitchenInput> | TransactionItemCreateWithoutKitchenInput[] | TransactionItemUncheckedCreateWithoutKitchenInput[]
+    connectOrCreate?: TransactionItemCreateOrConnectWithoutKitchenInput | TransactionItemCreateOrConnectWithoutKitchenInput[]
+    createMany?: TransactionItemCreateManyKitchenInputEnvelope
+    connect?: TransactionItemWhereUniqueInput | TransactionItemWhereUniqueInput[]
   }
 
   export type ProductKitchenUncheckedCreateNestedManyWithoutKitchenInput = {
@@ -27091,6 +27218,20 @@ export namespace Prisma {
     update?: XOR<XOR<CompanyUpdateToOneWithWhereWithoutKitchensInput, CompanyUpdateWithoutKitchensInput>, CompanyUncheckedUpdateWithoutKitchensInput>
   }
 
+  export type TransactionItemUpdateManyWithoutKitchenNestedInput = {
+    create?: XOR<TransactionItemCreateWithoutKitchenInput, TransactionItemUncheckedCreateWithoutKitchenInput> | TransactionItemCreateWithoutKitchenInput[] | TransactionItemUncheckedCreateWithoutKitchenInput[]
+    connectOrCreate?: TransactionItemCreateOrConnectWithoutKitchenInput | TransactionItemCreateOrConnectWithoutKitchenInput[]
+    upsert?: TransactionItemUpsertWithWhereUniqueWithoutKitchenInput | TransactionItemUpsertWithWhereUniqueWithoutKitchenInput[]
+    createMany?: TransactionItemCreateManyKitchenInputEnvelope
+    set?: TransactionItemWhereUniqueInput | TransactionItemWhereUniqueInput[]
+    disconnect?: TransactionItemWhereUniqueInput | TransactionItemWhereUniqueInput[]
+    delete?: TransactionItemWhereUniqueInput | TransactionItemWhereUniqueInput[]
+    connect?: TransactionItemWhereUniqueInput | TransactionItemWhereUniqueInput[]
+    update?: TransactionItemUpdateWithWhereUniqueWithoutKitchenInput | TransactionItemUpdateWithWhereUniqueWithoutKitchenInput[]
+    updateMany?: TransactionItemUpdateManyWithWhereWithoutKitchenInput | TransactionItemUpdateManyWithWhereWithoutKitchenInput[]
+    deleteMany?: TransactionItemScalarWhereInput | TransactionItemScalarWhereInput[]
+  }
+
   export type ProductKitchenUpdateManyWithoutKitchenNestedInput = {
     create?: XOR<ProductKitchenCreateWithoutKitchenInput, ProductKitchenUncheckedCreateWithoutKitchenInput> | ProductKitchenCreateWithoutKitchenInput[] | ProductKitchenUncheckedCreateWithoutKitchenInput[]
     connectOrCreate?: ProductKitchenCreateOrConnectWithoutKitchenInput | ProductKitchenCreateOrConnectWithoutKitchenInput[]
@@ -27103,6 +27244,20 @@ export namespace Prisma {
     update?: ProductKitchenUpdateWithWhereUniqueWithoutKitchenInput | ProductKitchenUpdateWithWhereUniqueWithoutKitchenInput[]
     updateMany?: ProductKitchenUpdateManyWithWhereWithoutKitchenInput | ProductKitchenUpdateManyWithWhereWithoutKitchenInput[]
     deleteMany?: ProductKitchenScalarWhereInput | ProductKitchenScalarWhereInput[]
+  }
+
+  export type TransactionItemUncheckedUpdateManyWithoutKitchenNestedInput = {
+    create?: XOR<TransactionItemCreateWithoutKitchenInput, TransactionItemUncheckedCreateWithoutKitchenInput> | TransactionItemCreateWithoutKitchenInput[] | TransactionItemUncheckedCreateWithoutKitchenInput[]
+    connectOrCreate?: TransactionItemCreateOrConnectWithoutKitchenInput | TransactionItemCreateOrConnectWithoutKitchenInput[]
+    upsert?: TransactionItemUpsertWithWhereUniqueWithoutKitchenInput | TransactionItemUpsertWithWhereUniqueWithoutKitchenInput[]
+    createMany?: TransactionItemCreateManyKitchenInputEnvelope
+    set?: TransactionItemWhereUniqueInput | TransactionItemWhereUniqueInput[]
+    disconnect?: TransactionItemWhereUniqueInput | TransactionItemWhereUniqueInput[]
+    delete?: TransactionItemWhereUniqueInput | TransactionItemWhereUniqueInput[]
+    connect?: TransactionItemWhereUniqueInput | TransactionItemWhereUniqueInput[]
+    update?: TransactionItemUpdateWithWhereUniqueWithoutKitchenInput | TransactionItemUpdateWithWhereUniqueWithoutKitchenInput[]
+    updateMany?: TransactionItemUpdateManyWithWhereWithoutKitchenInput | TransactionItemUpdateManyWithWhereWithoutKitchenInput[]
+    deleteMany?: TransactionItemScalarWhereInput | TransactionItemScalarWhereInput[]
   }
 
   export type ProductKitchenUncheckedUpdateManyWithoutKitchenNestedInput = {
@@ -27788,6 +27943,12 @@ export namespace Prisma {
     connect?: TransactionItemExtraWhereUniqueInput | TransactionItemExtraWhereUniqueInput[]
   }
 
+  export type KitchenCreateNestedOneWithoutTransactionItemsInput = {
+    create?: XOR<KitchenCreateWithoutTransactionItemsInput, KitchenUncheckedCreateWithoutTransactionItemsInput>
+    connectOrCreate?: KitchenCreateOrConnectWithoutTransactionItemsInput
+    connect?: KitchenWhereUniqueInput
+  }
+
   export type TransactionItemExtraUncheckedCreateNestedManyWithoutTransactionItemInput = {
     create?: XOR<TransactionItemExtraCreateWithoutTransactionItemInput, TransactionItemExtraUncheckedCreateWithoutTransactionItemInput> | TransactionItemExtraCreateWithoutTransactionItemInput[] | TransactionItemExtraUncheckedCreateWithoutTransactionItemInput[]
     connectOrCreate?: TransactionItemExtraCreateOrConnectWithoutTransactionItemInput | TransactionItemExtraCreateOrConnectWithoutTransactionItemInput[]
@@ -27835,6 +27996,16 @@ export namespace Prisma {
     update?: TransactionItemExtraUpdateWithWhereUniqueWithoutTransactionItemInput | TransactionItemExtraUpdateWithWhereUniqueWithoutTransactionItemInput[]
     updateMany?: TransactionItemExtraUpdateManyWithWhereWithoutTransactionItemInput | TransactionItemExtraUpdateManyWithWhereWithoutTransactionItemInput[]
     deleteMany?: TransactionItemExtraScalarWhereInput | TransactionItemExtraScalarWhereInput[]
+  }
+
+  export type KitchenUpdateOneWithoutTransactionItemsNestedInput = {
+    create?: XOR<KitchenCreateWithoutTransactionItemsInput, KitchenUncheckedCreateWithoutTransactionItemsInput>
+    connectOrCreate?: KitchenCreateOrConnectWithoutTransactionItemsInput
+    upsert?: KitchenUpsertWithoutTransactionItemsInput
+    disconnect?: KitchenWhereInput | boolean
+    delete?: KitchenWhereInput | boolean
+    connect?: KitchenWhereUniqueInput
+    update?: XOR<XOR<KitchenUpdateToOneWithWhereWithoutTransactionItemsInput, KitchenUpdateWithoutTransactionItemsInput>, KitchenUncheckedUpdateWithoutTransactionItemsInput>
   }
 
   export type TransactionItemExtraUncheckedUpdateManyWithoutTransactionItemNestedInput = {
@@ -28369,6 +28540,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
+    transactionItems?: TransactionItemCreateNestedManyWithoutKitchenInput
     products?: ProductKitchenCreateNestedManyWithoutKitchenInput
   }
 
@@ -28378,6 +28550,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
+    transactionItems?: TransactionItemUncheckedCreateNestedManyWithoutKitchenInput
     products?: ProductKitchenUncheckedCreateNestedManyWithoutKitchenInput
   }
 
@@ -29201,8 +29374,43 @@ export namespace Prisma {
     create: XOR<CompanyCreateWithoutKitchensInput, CompanyUncheckedCreateWithoutKitchensInput>
   }
 
-  export type ProductKitchenCreateWithoutKitchenInput = {
+  export type TransactionItemCreateWithoutKitchenInput = {
     id?: string
+    quantity: number
+    status?: $Enums.OrderStatus
+    instructions?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    deletedAt?: Date | string | null
+    transaction: TransactionCreateNestedOneWithoutItemsInput
+    product: ProductCreateNestedOneWithoutTransactionItemsInput
+    selectedExtras?: TransactionItemExtraCreateNestedManyWithoutTransactionItemInput
+  }
+
+  export type TransactionItemUncheckedCreateWithoutKitchenInput = {
+    id?: string
+    quantity: number
+    status?: $Enums.OrderStatus
+    instructions?: string | null
+    transactionId: string
+    productId: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    deletedAt?: Date | string | null
+    selectedExtras?: TransactionItemExtraUncheckedCreateNestedManyWithoutTransactionItemInput
+  }
+
+  export type TransactionItemCreateOrConnectWithoutKitchenInput = {
+    where: TransactionItemWhereUniqueInput
+    create: XOR<TransactionItemCreateWithoutKitchenInput, TransactionItemUncheckedCreateWithoutKitchenInput>
+  }
+
+  export type TransactionItemCreateManyKitchenInputEnvelope = {
+    data: TransactionItemCreateManyKitchenInput | TransactionItemCreateManyKitchenInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type ProductKitchenCreateWithoutKitchenInput = {
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
@@ -29210,7 +29418,6 @@ export namespace Prisma {
   }
 
   export type ProductKitchenUncheckedCreateWithoutKitchenInput = {
-    id?: string
     productId: string
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -29268,6 +29475,38 @@ export namespace Prisma {
     ProductCategorys?: ProductCategoryUncheckedUpdateManyWithoutCompanyNestedInput
   }
 
+  export type TransactionItemUpsertWithWhereUniqueWithoutKitchenInput = {
+    where: TransactionItemWhereUniqueInput
+    update: XOR<TransactionItemUpdateWithoutKitchenInput, TransactionItemUncheckedUpdateWithoutKitchenInput>
+    create: XOR<TransactionItemCreateWithoutKitchenInput, TransactionItemUncheckedCreateWithoutKitchenInput>
+  }
+
+  export type TransactionItemUpdateWithWhereUniqueWithoutKitchenInput = {
+    where: TransactionItemWhereUniqueInput
+    data: XOR<TransactionItemUpdateWithoutKitchenInput, TransactionItemUncheckedUpdateWithoutKitchenInput>
+  }
+
+  export type TransactionItemUpdateManyWithWhereWithoutKitchenInput = {
+    where: TransactionItemScalarWhereInput
+    data: XOR<TransactionItemUpdateManyMutationInput, TransactionItemUncheckedUpdateManyWithoutKitchenInput>
+  }
+
+  export type TransactionItemScalarWhereInput = {
+    AND?: TransactionItemScalarWhereInput | TransactionItemScalarWhereInput[]
+    OR?: TransactionItemScalarWhereInput[]
+    NOT?: TransactionItemScalarWhereInput | TransactionItemScalarWhereInput[]
+    id?: StringFilter<"TransactionItem"> | string
+    quantity?: IntFilter<"TransactionItem"> | number
+    status?: EnumOrderStatusFilter<"TransactionItem"> | $Enums.OrderStatus
+    instructions?: StringNullableFilter<"TransactionItem"> | string | null
+    transactionId?: StringFilter<"TransactionItem"> | string
+    productId?: StringFilter<"TransactionItem"> | string
+    kitchenId?: StringNullableFilter<"TransactionItem"> | string | null
+    createdAt?: DateTimeFilter<"TransactionItem"> | Date | string
+    updatedAt?: DateTimeFilter<"TransactionItem"> | Date | string
+    deletedAt?: DateTimeNullableFilter<"TransactionItem"> | Date | string | null
+  }
+
   export type ProductKitchenUpsertWithWhereUniqueWithoutKitchenInput = {
     where: ProductKitchenWhereUniqueInput
     update: XOR<ProductKitchenUpdateWithoutKitchenInput, ProductKitchenUncheckedUpdateWithoutKitchenInput>
@@ -29288,7 +29527,6 @@ export namespace Prisma {
     AND?: ProductKitchenScalarWhereInput | ProductKitchenScalarWhereInput[]
     OR?: ProductKitchenScalarWhereInput[]
     NOT?: ProductKitchenScalarWhereInput | ProductKitchenScalarWhereInput[]
-    id?: StringFilter<"ProductKitchen"> | string
     productId?: StringFilter<"ProductKitchen"> | string
     kitchenId?: StringFilter<"ProductKitchen"> | string
     createdAt?: DateTimeFilter<"ProductKitchen"> | Date | string
@@ -29335,18 +29573,22 @@ export namespace Prisma {
     id?: string
     quantity: number
     status?: $Enums.OrderStatus
+    instructions?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
     transaction: TransactionCreateNestedOneWithoutItemsInput
     selectedExtras?: TransactionItemExtraCreateNestedManyWithoutTransactionItemInput
+    kitchen?: KitchenCreateNestedOneWithoutTransactionItemsInput
   }
 
   export type TransactionItemUncheckedCreateWithoutProductInput = {
     id?: string
     quantity: number
     status?: $Enums.OrderStatus
+    instructions?: string | null
     transactionId: string
+    kitchenId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
@@ -29364,7 +29606,6 @@ export namespace Prisma {
   }
 
   export type ProductKitchenCreateWithoutProductInput = {
-    id?: string
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
@@ -29372,7 +29613,6 @@ export namespace Prisma {
   }
 
   export type ProductKitchenUncheckedCreateWithoutProductInput = {
-    id?: string
     kitchenId: string
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -29519,20 +29759,6 @@ export namespace Prisma {
   export type TransactionItemUpdateManyWithWhereWithoutProductInput = {
     where: TransactionItemScalarWhereInput
     data: XOR<TransactionItemUpdateManyMutationInput, TransactionItemUncheckedUpdateManyWithoutProductInput>
-  }
-
-  export type TransactionItemScalarWhereInput = {
-    AND?: TransactionItemScalarWhereInput | TransactionItemScalarWhereInput[]
-    OR?: TransactionItemScalarWhereInput[]
-    NOT?: TransactionItemScalarWhereInput | TransactionItemScalarWhereInput[]
-    id?: StringFilter<"TransactionItem"> | string
-    quantity?: IntFilter<"TransactionItem"> | number
-    status?: EnumOrderStatusFilter<"TransactionItem"> | $Enums.OrderStatus
-    transactionId?: StringFilter<"TransactionItem"> | string
-    productId?: StringFilter<"TransactionItem"> | string
-    createdAt?: DateTimeFilter<"TransactionItem"> | Date | string
-    updatedAt?: DateTimeFilter<"TransactionItem"> | Date | string
-    deletedAt?: DateTimeNullableFilter<"TransactionItem"> | Date | string | null
   }
 
   export type ProductKitchenUpsertWithWhereUniqueWithoutProductInput = {
@@ -30446,6 +30672,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     deletedAt?: Date | string | null
     company: CompanyCreateNestedOneWithoutKitchensInput
+    transactionItems?: TransactionItemCreateNestedManyWithoutKitchenInput
   }
 
   export type KitchenUncheckedCreateWithoutProductsInput = {
@@ -30455,6 +30682,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
+    transactionItems?: TransactionItemUncheckedCreateNestedManyWithoutKitchenInput
   }
 
   export type KitchenCreateOrConnectWithoutProductsInput = {
@@ -30527,6 +30755,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     company?: CompanyUpdateOneRequiredWithoutKitchensNestedInput
+    transactionItems?: TransactionItemUpdateManyWithoutKitchenNestedInput
   }
 
   export type KitchenUncheckedUpdateWithoutProductsInput = {
@@ -30536,6 +30765,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    transactionItems?: TransactionItemUncheckedUpdateManyWithoutKitchenNestedInput
   }
 
   export type UserCreateWithoutTransactionsInput = {
@@ -30571,18 +30801,22 @@ export namespace Prisma {
     id?: string
     quantity: number
     status?: $Enums.OrderStatus
+    instructions?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
     product: ProductCreateNestedOneWithoutTransactionItemsInput
     selectedExtras?: TransactionItemExtraCreateNestedManyWithoutTransactionItemInput
+    kitchen?: KitchenCreateNestedOneWithoutTransactionItemsInput
   }
 
   export type TransactionItemUncheckedCreateWithoutTransactionInput = {
     id?: string
     quantity: number
     status?: $Enums.OrderStatus
+    instructions?: string | null
     productId: string
+    kitchenId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
@@ -30890,6 +31124,31 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type KitchenCreateWithoutTransactionItemsInput = {
+    id?: string
+    name: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    deletedAt?: Date | string | null
+    company: CompanyCreateNestedOneWithoutKitchensInput
+    products?: ProductKitchenCreateNestedManyWithoutKitchenInput
+  }
+
+  export type KitchenUncheckedCreateWithoutTransactionItemsInput = {
+    id?: string
+    name: string
+    companyId: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    deletedAt?: Date | string | null
+    products?: ProductKitchenUncheckedCreateNestedManyWithoutKitchenInput
+  }
+
+  export type KitchenCreateOrConnectWithoutTransactionItemsInput = {
+    where: KitchenWhereUniqueInput
+    create: XOR<KitchenCreateWithoutTransactionItemsInput, KitchenUncheckedCreateWithoutTransactionItemsInput>
+  }
+
   export type TransactionUpsertWithoutItemsInput = {
     update: XOR<TransactionUpdateWithoutItemsInput, TransactionUncheckedUpdateWithoutItemsInput>
     create: XOR<TransactionCreateWithoutItemsInput, TransactionUncheckedCreateWithoutItemsInput>
@@ -30998,23 +31257,58 @@ export namespace Prisma {
     data: XOR<TransactionItemExtraUpdateManyMutationInput, TransactionItemExtraUncheckedUpdateManyWithoutTransactionItemInput>
   }
 
+  export type KitchenUpsertWithoutTransactionItemsInput = {
+    update: XOR<KitchenUpdateWithoutTransactionItemsInput, KitchenUncheckedUpdateWithoutTransactionItemsInput>
+    create: XOR<KitchenCreateWithoutTransactionItemsInput, KitchenUncheckedCreateWithoutTransactionItemsInput>
+    where?: KitchenWhereInput
+  }
+
+  export type KitchenUpdateToOneWithWhereWithoutTransactionItemsInput = {
+    where?: KitchenWhereInput
+    data: XOR<KitchenUpdateWithoutTransactionItemsInput, KitchenUncheckedUpdateWithoutTransactionItemsInput>
+  }
+
+  export type KitchenUpdateWithoutTransactionItemsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    company?: CompanyUpdateOneRequiredWithoutKitchensNestedInput
+    products?: ProductKitchenUpdateManyWithoutKitchenNestedInput
+  }
+
+  export type KitchenUncheckedUpdateWithoutTransactionItemsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    companyId?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    products?: ProductKitchenUncheckedUpdateManyWithoutKitchenNestedInput
+  }
+
   export type TransactionItemCreateWithoutSelectedExtrasInput = {
     id?: string
     quantity: number
     status?: $Enums.OrderStatus
+    instructions?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
     transaction: TransactionCreateNestedOneWithoutItemsInput
     product: ProductCreateNestedOneWithoutTransactionItemsInput
+    kitchen?: KitchenCreateNestedOneWithoutTransactionItemsInput
   }
 
   export type TransactionItemUncheckedCreateWithoutSelectedExtrasInput = {
     id?: string
     quantity: number
     status?: $Enums.OrderStatus
+    instructions?: string | null
     transactionId: string
     productId: string
+    kitchenId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
@@ -31065,19 +31359,23 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     quantity?: IntFieldUpdateOperationsInput | number
     status?: EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
+    instructions?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     transaction?: TransactionUpdateOneRequiredWithoutItemsNestedInput
     product?: ProductUpdateOneRequiredWithoutTransactionItemsNestedInput
+    kitchen?: KitchenUpdateOneWithoutTransactionItemsNestedInput
   }
 
   export type TransactionItemUncheckedUpdateWithoutSelectedExtrasInput = {
     id?: StringFieldUpdateOperationsInput | string
     quantity?: IntFieldUpdateOperationsInput | number
     status?: EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
+    instructions?: NullableStringFieldUpdateOperationsInput | string | null
     transactionId?: StringFieldUpdateOperationsInput | string
     productId?: StringFieldUpdateOperationsInput | string
+    kitchenId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -31350,6 +31648,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    transactionItems?: TransactionItemUpdateManyWithoutKitchenNestedInput
     products?: ProductKitchenUpdateManyWithoutKitchenNestedInput
   }
 
@@ -31359,6 +31658,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    transactionItems?: TransactionItemUncheckedUpdateManyWithoutKitchenNestedInput
     products?: ProductKitchenUncheckedUpdateManyWithoutKitchenNestedInput
   }
 
@@ -31632,16 +31932,64 @@ export namespace Prisma {
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
-  export type ProductKitchenCreateManyKitchenInput = {
+  export type TransactionItemCreateManyKitchenInput = {
     id?: string
+    quantity: number
+    status?: $Enums.OrderStatus
+    instructions?: string | null
+    transactionId: string
     productId: string
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
   }
 
-  export type ProductKitchenUpdateWithoutKitchenInput = {
+  export type ProductKitchenCreateManyKitchenInput = {
+    productId: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    deletedAt?: Date | string | null
+  }
+
+  export type TransactionItemUpdateWithoutKitchenInput = {
     id?: StringFieldUpdateOperationsInput | string
+    quantity?: IntFieldUpdateOperationsInput | number
+    status?: EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
+    instructions?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    transaction?: TransactionUpdateOneRequiredWithoutItemsNestedInput
+    product?: ProductUpdateOneRequiredWithoutTransactionItemsNestedInput
+    selectedExtras?: TransactionItemExtraUpdateManyWithoutTransactionItemNestedInput
+  }
+
+  export type TransactionItemUncheckedUpdateWithoutKitchenInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    quantity?: IntFieldUpdateOperationsInput | number
+    status?: EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
+    instructions?: NullableStringFieldUpdateOperationsInput | string | null
+    transactionId?: StringFieldUpdateOperationsInput | string
+    productId?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    selectedExtras?: TransactionItemExtraUncheckedUpdateManyWithoutTransactionItemNestedInput
+  }
+
+  export type TransactionItemUncheckedUpdateManyWithoutKitchenInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    quantity?: IntFieldUpdateOperationsInput | number
+    status?: EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
+    instructions?: NullableStringFieldUpdateOperationsInput | string | null
+    transactionId?: StringFieldUpdateOperationsInput | string
+    productId?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type ProductKitchenUpdateWithoutKitchenInput = {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -31649,7 +31997,6 @@ export namespace Prisma {
   }
 
   export type ProductKitchenUncheckedUpdateWithoutKitchenInput = {
-    id?: StringFieldUpdateOperationsInput | string
     productId?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -31657,7 +32004,6 @@ export namespace Prisma {
   }
 
   export type ProductKitchenUncheckedUpdateManyWithoutKitchenInput = {
-    id?: StringFieldUpdateOperationsInput | string
     productId?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -31668,14 +32014,15 @@ export namespace Prisma {
     id?: string
     quantity: number
     status?: $Enums.OrderStatus
+    instructions?: string | null
     transactionId: string
+    kitchenId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
   }
 
   export type ProductKitchenCreateManyProductInput = {
-    id?: string
     kitchenId: string
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -31702,18 +32049,22 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     quantity?: IntFieldUpdateOperationsInput | number
     status?: EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
+    instructions?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     transaction?: TransactionUpdateOneRequiredWithoutItemsNestedInput
     selectedExtras?: TransactionItemExtraUpdateManyWithoutTransactionItemNestedInput
+    kitchen?: KitchenUpdateOneWithoutTransactionItemsNestedInput
   }
 
   export type TransactionItemUncheckedUpdateWithoutProductInput = {
     id?: StringFieldUpdateOperationsInput | string
     quantity?: IntFieldUpdateOperationsInput | number
     status?: EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
+    instructions?: NullableStringFieldUpdateOperationsInput | string | null
     transactionId?: StringFieldUpdateOperationsInput | string
+    kitchenId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -31724,14 +32075,15 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     quantity?: IntFieldUpdateOperationsInput | number
     status?: EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
+    instructions?: NullableStringFieldUpdateOperationsInput | string | null
     transactionId?: StringFieldUpdateOperationsInput | string
+    kitchenId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type ProductKitchenUpdateWithoutProductInput = {
-    id?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -31739,7 +32091,6 @@ export namespace Prisma {
   }
 
   export type ProductKitchenUncheckedUpdateWithoutProductInput = {
-    id?: StringFieldUpdateOperationsInput | string
     kitchenId?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -31747,7 +32098,6 @@ export namespace Prisma {
   }
 
   export type ProductKitchenUncheckedUpdateManyWithoutProductInput = {
-    id?: StringFieldUpdateOperationsInput | string
     kitchenId?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -32008,7 +32358,9 @@ export namespace Prisma {
     id?: string
     quantity: number
     status?: $Enums.OrderStatus
+    instructions?: string | null
     productId: string
+    kitchenId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
@@ -32018,18 +32370,22 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     quantity?: IntFieldUpdateOperationsInput | number
     status?: EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
+    instructions?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     product?: ProductUpdateOneRequiredWithoutTransactionItemsNestedInput
     selectedExtras?: TransactionItemExtraUpdateManyWithoutTransactionItemNestedInput
+    kitchen?: KitchenUpdateOneWithoutTransactionItemsNestedInput
   }
 
   export type TransactionItemUncheckedUpdateWithoutTransactionInput = {
     id?: StringFieldUpdateOperationsInput | string
     quantity?: IntFieldUpdateOperationsInput | number
     status?: EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
+    instructions?: NullableStringFieldUpdateOperationsInput | string | null
     productId?: StringFieldUpdateOperationsInput | string
+    kitchenId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -32040,7 +32396,9 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     quantity?: IntFieldUpdateOperationsInput | number
     status?: EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
+    instructions?: NullableStringFieldUpdateOperationsInput | string | null
     productId?: StringFieldUpdateOperationsInput | string
+    kitchenId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null

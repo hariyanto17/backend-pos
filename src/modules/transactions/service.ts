@@ -150,7 +150,7 @@ export const createTransaction = async (
         }
         await tx.product.update({
           where: { id: product.id },
-          data: { stock: { decrement: item.quantity } },
+          data: { stock: { decrement: new Prisma.Decimal(item.quantity).toNumber() } },
         });
       } else {
         console.warn(
@@ -383,7 +383,7 @@ export const addItemsToTransaction = async (
         }
         await tx.product.update({
           where: { id: product.id },
-          data: { stock: { decrement: item.quantity } },
+          data: { stock: { decrement: new Prisma.Decimal(item.quantity).toNumber() } },
         });
       }
       // --- Akhir Logika Pengurangan Stok ---
