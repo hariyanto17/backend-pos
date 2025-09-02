@@ -13,6 +13,7 @@ const paymentMethodTypeEnum = [
 const productSchema = Joi.object({
   productId: Joi.string().required().messages(generalJoiMessage),
   quantity: Joi.number().positive().required().messages(generalJoiMessage),
+  instructions: Joi.string().optional().messages(generalJoiMessage),
   selectedExtraOptionIds: Joi.array().items(Joi.string()).optional(),
 });
 

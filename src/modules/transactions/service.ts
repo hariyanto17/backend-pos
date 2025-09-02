@@ -5,10 +5,12 @@ import {
   TransactionType,
 } from "../../generated/prisma";
 import { createMidtransTransaction, prisma } from "../../shared";
+import { AppError, ERROR_CODE } from "../../utils";
 
 interface ProductItemInput {
   productId: string;
   quantity: number;
+  instructions?: string;
   selectedExtraOptionIds?: string[];
 }
 
@@ -23,10 +25,8 @@ export const createTransaction = async (
 ) => {
   const transactionResult = await prisma.$transaction(async (tx) => {
     let totalAmount = new Prisma.Decimal(0);
-    // transactionItemsData tidak lagi diperlukan untuk createMany
     const midtransItemDetails: any[] = [];
 
-    // ✅ Buat transaksi utama terlebih dahulu tanpa item
     const newTransaction = await tx.transaction.create({
       data: {
         companyId,
@@ -34,9 +34,9 @@ export const createTransaction = async (
         customerName,
         tableId,
         paymentMethodType,
-        paymentStatus: PaymentStatus.PENDING, // Awalnya selalu PENDING
+        paymentStatus: PaymentStatus.PENDING,
         type,
-        totalAmount: new Prisma.Decimal(0), // Akan diupdate setelah item dibuat
+        totalAmount: new Prisma.Decimal(0),
       },
     });
 
@@ -64,15 +64,27 @@ export const createTransaction = async (
               },
             },
           },
+          kitchens: {
+            where: {
+              deletedAt: null,
+            },
+            include: {
+              kitchen: true,
+            },
+          },
         },
       });
 
       if (!product) {
-        throw new Error(`Produk dengan ID ${item.productId} tidak ditemukan.`);
+        return new AppError(
+          ERROR_CODE.NOT_FOUND.code,
+          `Produk dengan ID ${item.productId} tidak ditemukan.`
+        );
       }
 
       if (product.closeOrder) {
-        throw new Error(
+        return new AppError(
+          ERROR_CODE.BAD_REQUEST.code,
           `Produk ${product.name} tidak dapat dipesan (close order).`
         );
       }
@@ -109,7 +121,8 @@ export const createTransaction = async (
           }
 
           if (!foundOption) {
-            throw new Error(
+            return new AppError(
+              ERROR_CODE.BAD_REQUEST.code,
               `Opsi extra dengan ID ${optionId} tidak valid untuk produk ${product.name}.`
             );
           }
@@ -128,13 +141,13 @@ export const createTransaction = async (
 
       totalAmount = totalAmount.plus(itemBasePrice);
 
-      // --- Logika Pengurangan Stok ---
       if (product.recipes && product.recipes.length > 0) {
         for (const recipe of product.recipes) {
           const requiredRawMaterialQuantity =
             recipe.quantity.times(itemQuantity);
           if (recipe.rawMaterial.stock.lessThan(requiredRawMaterialQuantity)) {
-            throw new Error(
+            return new AppError(
+              ERROR_CODE.BAD_REQUEST.code,
               `Stok bahan baku '${recipe.rawMaterial.name}' tidak mencukupi untuk produk ${product.name}.`
             );
           }
@@ -146,25 +159,32 @@ export const createTransaction = async (
       } else if (product.stock !== null) {
         const currentProductStock = new Prisma.Decimal(product.stock);
         if (currentProductStock.lessThan(itemQuantity)) {
-          throw new Error(`Stok produk ${product.name} tidak mencukupi.`);
+          return new AppError(
+            ERROR_CODE.BAD_REQUEST.code,
+            `Stok produk ${product.name} tidak mencukupi.`
+          );
         }
         await tx.product.update({
           where: { id: product.id },
-          data: { stock: { decrement: new Prisma.Decimal(item.quantity).toNumber() } },
+          data: {
+            stock: { decrement: new Prisma.Decimal(item.quantity).toNumber() },
+          },
         });
       } else {
         console.warn(
           `Produk ${product.name} tidak memiliki resep atau stok produk, tidak ada pengurangan stok.`
         );
       }
-      // --- Akhir Logika Pengurangan Stok ---
 
-      // ✅ Buat TransactionItem satu per satu, ini memungkinkan nested createMany untuk selectedExtras
+      const kitchen = product.kitchens?.[0]?.kitchen || null;
+
       await tx.transactionItem.create({
         data: {
           transactionId: newTransaction.id,
           productId: product.id,
           quantity: item.quantity,
+          instructions: item.instructions,
+          kitchenId: kitchen?.id,
           selectedExtras: {
             createMany: {
               data: selectedExtraOptionsData.map((extra) => ({
@@ -176,7 +196,6 @@ export const createTransaction = async (
         },
       });
 
-      // Data untuk Midtrans, harus akurat termasuk harga extra
       midtransItemDetails.push({
         id: product.id,
         price: product.price.toNumber(),
@@ -193,7 +212,6 @@ export const createTransaction = async (
       });
     }
 
-    // ✅ Update totalAmount dan paymentStatus di transaksi utama
     const isCashOrOnHold =
       paymentMethodType === "CASH" || paymentMethodType === "ON_HOLD";
     const paymentStatus =
@@ -224,7 +242,7 @@ export const createTransaction = async (
 
     if (!isCashOrOnHold) {
       const midtransResponse = await createMidtransTransaction(
-        updatedTransaction, // Gunakan updatedTransaction
+        updatedTransaction,
         midtransItemDetails
       );
       updatedTransaction = await tx.transaction.update({
@@ -267,11 +285,15 @@ export const addItemsToTransaction = async (
     });
 
     if (!transaction) {
-      throw new Error("Transaksi tidak ditemukan.");
+      return new AppError(
+        ERROR_CODE.NOT_FOUND.code,
+        "Transaksi tidak ditemukan."
+      );
     }
 
     if (transaction.paymentMethodType !== "ON_HOLD") {
-      throw new Error(
+      return new AppError(
+        ERROR_CODE.BAD_REQUEST.code,
         "Tidak dapat menambah item ke transaksi yang sudah dibayar."
       );
     }
@@ -307,7 +329,10 @@ export const addItemsToTransaction = async (
       });
 
       if (!product) {
-        throw new Error(`Produk dengan ID ${item.productId} tidak ditemukan.`);
+        return new AppError(
+          ERROR_CODE.NOT_FOUND.code,
+          `Produk dengan ID ${item.productId} tidak ditemukan.`
+        );
       }
 
       const itemQuantity = new Prisma.Decimal(item.quantity);
@@ -342,7 +367,8 @@ export const addItemsToTransaction = async (
           }
 
           if (!foundOption) {
-            throw new Error(
+            return new AppError(
+              ERROR_CODE.BAD_REQUEST.code,
               `Opsi extra dengan ID ${optionId} tidak valid untuk produk ${product.name}.`
             );
           }
@@ -367,7 +393,8 @@ export const addItemsToTransaction = async (
           const requiredRawMaterialQuantity =
             recipe.quantity.times(itemQuantity);
           if (recipe.rawMaterial.stock.lessThan(requiredRawMaterialQuantity)) {
-            throw new Error(
+            return new AppError(
+              ERROR_CODE.BAD_REQUEST.code,
               `Stok bahan baku '${recipe.rawMaterial.name}' tidak mencukupi.`
             );
           }
@@ -379,16 +406,19 @@ export const addItemsToTransaction = async (
       } else if (product.stock !== null) {
         const currentProductStock = new Prisma.Decimal(product.stock);
         if (currentProductStock.lessThan(itemQuantity)) {
-          throw new Error(`Stok produk ${product.name} tidak mencukupi.`);
+          return new AppError(
+            ERROR_CODE.BAD_REQUEST.code,
+            `Stok produk ${product.name} tidak mencukupi.`
+          );
         }
         await tx.product.update({
           where: { id: product.id },
-          data: { stock: { decrement: new Prisma.Decimal(item.quantity).toNumber() } },
+          data: {
+            stock: { decrement: new Prisma.Decimal(item.quantity).toNumber() },
+          },
         });
       }
-      // --- Akhir Logika Pengurangan Stok ---
 
-      // ✅ Buat TransactionItem satu per satu
       await tx.transactionItem.create({
         data: {
           transactionId: transaction.id,
@@ -406,7 +436,6 @@ export const addItemsToTransaction = async (
       });
     }
 
-    // ✅ Update totalAmount transaksi utama
     const updatedTransaction = await tx.transaction.update({
       where: { id: transactionId },
       data: {
