@@ -1,5 +1,6 @@
 import { Prisma } from "../../generated/prisma";
 import { prisma } from "../../shared";
+import { AppError, ERROR_CODE } from "../../utils";
 import { UpdateProduct } from "./interface";
 
 interface ProductData {
@@ -109,6 +110,11 @@ const getProductById = async (companyId: string, productId: string) => {
       },
     },
   });
+
+  if (!product) {
+    return new AppError(ERROR_CODE.NOT_FOUND.code, "Product not found");
+  }
+
   return product;
 };
 

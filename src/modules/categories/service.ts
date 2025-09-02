@@ -1,5 +1,6 @@
 import { ProductCategory } from "../../generated/prisma";
 import { prisma } from "../../shared";
+import { AppError, ERROR_CODE } from "../../utils";
 import { UpdateCategory } from "./interface";
 
 const createCategory = async (
@@ -33,6 +34,11 @@ const getCategoryById = async (companyId: string, categoryId: string) => {
       deletedAt: null,
     },
   });
+
+  if (!category) {
+    return new AppError(ERROR_CODE.NOT_FOUND.code, "Category not found");
+  }
+
   return category;
 };
 

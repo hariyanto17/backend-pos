@@ -15,8 +15,7 @@ const loginShema = Joi.object({
 });
 
 const refreshTokenSchema = Joi.object({
-  email: Joi.string().required().messages(generalJoiMessage),
-  password: Joi.string().min(6).required().messages(generalJoiMessage),
+  refreshToken: Joi.string().required().messages(generalJoiMessage),
 });
 
 export const validateRegister = validateRequest(registerShema);
