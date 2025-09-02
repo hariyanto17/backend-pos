@@ -9,6 +9,7 @@ import {
   handleDeleteTable,
 } from "./controller";
 import { validateCreateTable } from "./validation";
+import { cathcAsync } from "../../utils";
 
 const router = Router();
 
@@ -16,7 +17,7 @@ router.post(
   "/",
   validateCreateTable,
   authenticate(UserRole.OWNER, UserRole.MANAGER),
-  handleCreateTable
+  cathcAsync(handleCreateTable)
 );
 
 router.get(
@@ -27,7 +28,7 @@ router.get(
     UserRole.WAITER,
     UserRole.CASHIER
   ),
-  handleGetAllTable
+  cathcAsync(handleGetAllTable)
 );
 
 router.get(
@@ -38,18 +39,18 @@ router.get(
     UserRole.WAITER,
     UserRole.CASHIER
   ),
-  handleGetTableById
+  cathcAsync(handleGetTableById)
 );
 
 router.patch(
   "/:tableId",
   authenticate(UserRole.OWNER, UserRole.MANAGER),
-  handleUpdateTable
+  cathcAsync(handleUpdateTable)
 );
 
 router.delete(
   "/:tableId",
   authenticate(UserRole.OWNER, UserRole.MANAGER),
-  handleDeleteTable
+  cathcAsync(handleDeleteTable)
 );
 export default router;

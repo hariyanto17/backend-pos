@@ -13,6 +13,7 @@ import {
   validateCreateProductExtraGroup,
   validateUpdateProductExtraGroup,
 } from "./validation";
+import { cathcAsync } from "../../utils";
 
 const router = Router();
 
@@ -20,7 +21,7 @@ router.post(
   "/",
   validateCreateProductExtraGroup,
   authenticate(UserRole.DEVELOPER, UserRole.OWNER, UserRole.MANAGER),
-  handleCreateProductExtraGroup
+  cathcAsync(handleCreateProductExtraGroup)
 );
 router.get(
   "/",
@@ -32,30 +33,30 @@ router.get(
     UserRole.WAITER,
     UserRole.EMPLOYEE
   ),
-  handleGetProductExtraGroups
+  cathcAsync(handleGetProductExtraGroups)
 );
 router.patch(
   "/:extraGroupId",
   validateUpdateProductExtraGroup,
   authenticate(UserRole.DEVELOPER, UserRole.OWNER, UserRole.MANAGER),
-  handleUpdateProductExtraGroup
+  cathcAsync(handleUpdateProductExtraGroup)
 );
 router.delete(
   "/:extraGroupId",
   authenticate(UserRole.DEVELOPER, UserRole.OWNER, UserRole.MANAGER),
-  handleDeleteProductExtraGroup
+  cathcAsync(handleDeleteProductExtraGroup)
 );
 
 router.post(
   "/:productId/link-extra-group",
   authenticate(UserRole.DEVELOPER, UserRole.OWNER, UserRole.MANAGER),
-  handleLinkExtraGroupToProduct
+  cathcAsync(handleLinkExtraGroupToProduct)
 );
 
 router.delete(
   "/:productId/unlink-extra-group/:extraGroupId",
   authenticate(UserRole.DEVELOPER, UserRole.OWNER, UserRole.MANAGER),
-  handleUnlinkExtraGroupFromProduct
+  cathcAsync(handleUnlinkExtraGroupFromProduct)
 );
 
 export default router;

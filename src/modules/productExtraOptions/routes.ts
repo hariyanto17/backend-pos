@@ -11,6 +11,7 @@ import {
   handleDeleteProductExtraOption,
   handleUpdateProductExtraOption,
 } from "./controller";
+import { cathcAsync } from "../../utils";
 
 const router = Router();
 
@@ -18,19 +19,19 @@ router.post(
   "/:extraGroupId",
   validateCreateProductExtraOption,
   authenticate(UserRole.DEVELOPER, UserRole.OWNER, UserRole.MANAGER),
-  handleCreateProductExtraOption
+  cathcAsync(handleCreateProductExtraOption)
 );
 
 router.patch(
   "/:optionId",
   validateUpdateProductExtraOption,
   authenticate(UserRole.DEVELOPER, UserRole.OWNER, UserRole.MANAGER),
-  handleUpdateProductExtraOption
+  cathcAsync(handleUpdateProductExtraOption)
 );
 router.delete(
   "/:optionId",
   authenticate(UserRole.DEVELOPER, UserRole.OWNER, UserRole.MANAGER),
-  handleDeleteProductExtraOption
+  cathcAsync(handleDeleteProductExtraOption)
 );
 
 export default router;

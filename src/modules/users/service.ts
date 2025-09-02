@@ -101,7 +101,7 @@ export const deleteEmployee = async ({ companyId, userId }: Employe) => {
       },
     },
     data: {
-      deletedAt: null,
+      deletedAt: new Date(),
     },
   });
 

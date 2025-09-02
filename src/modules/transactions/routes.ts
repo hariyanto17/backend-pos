@@ -11,6 +11,7 @@ import {
   handleGetTransactionById,
 } from "./controller";
 import { UserRole } from "../../generated/prisma";
+import { cathcAsync } from "../../utils";
 
 const router = Router();
 
@@ -24,14 +25,18 @@ router.use(
   )
 );
 
-router.post("/", validateCreateTransaction, handleCreateTransaction);
+router.post(
+  "/",
+  validateCreateTransaction,
+  cathcAsync(handleCreateTransaction)
+);
 router.post(
   "/items",
   validateAddItemsToTransaction,
-  handleAddItemsToTransaction
+  cathcAsync(handleAddItemsToTransaction)
 );
-router.get("/", handleGetAllTransactions);
+router.get("/", cathcAsync(handleGetAllTransactions));
 
-router.get("/:id", handleGetTransactionById);
+router.get("/:id", cathcAsync(handleGetTransactionById));
 
 export default router;
