@@ -15,6 +15,7 @@ import tableRoutes from "./modules/tables/routes";
 import transactionRoutes from "./modules/transactions/routes";
 import ProductKitchenRoutes from "./modules/productKitchen/routes";
 import userRoutes from "./modules/users/routes";
+import reportRoutes from "./modules/report/rautes";
 
 const app = express();
 dotenv.config();
@@ -34,6 +35,7 @@ app.use("/api/tables", tableRoutes);
 app.use("/api/kitchen", KitchenRoutes);
 app.use("/api/product-kitchen", ProductKitchenRoutes);
 app.use("/api/midtrans", midtransRoutes);
+app.use("/api/report", reportRoutes);
 
 app.use(errorHander);
 
