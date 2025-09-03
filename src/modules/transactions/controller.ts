@@ -5,16 +5,16 @@ import {
   createTransaction,
   getAllTransactions,
   getTransactionById,
+  updateOrderStatus,
 } from "./service";
-import { TransactionType } from "../../generated/prisma";
+import { OrderStatus, TransactionType } from "../../generated/prisma";
 
 export const handleCreateTransaction = async (
   request: Request,
   response: Response,
   next: NextFunction
 ) => {
-  const { products, paymentMethodType, type, customerName, tableId } =
-    request.body;
+  const { products, paymentMethodType, customerName, tableId } = request.body;
   const user = request.user;
 
   if (!user || !user.company.role) {
@@ -34,7 +34,6 @@ export const handleCreateTransaction = async (
     userId,
     products,
     paymentMethodType,
-    type,
     customerName,
     tableId
   );
@@ -74,12 +73,12 @@ export const handleGetAllTransactions = async (
   next: NextFunction
 ) => {
   const { companyId } = request.user.company;
-  const { paymentMethodType, customerName, type } = request.query;
+  const { paymentMethodType, customerName, transactionType } = request.query;
   const resault = await getAllTransactions(
     companyId,
     paymentMethodType as string,
     customerName as string,
-    type as TransactionType
+    transactionType as TransactionType
   );
 
   if (resault instanceof AppError) {
@@ -99,10 +98,23 @@ export const handleGetTransactionById = async (
   const { companyId } = request.user.company;
   const resault = await getTransactionById(id, companyId);
 
-  if (!resault) {
-    next(new AppError(ERROR_CODE.NOT_FOUND.code, "Transaksi tidak ditemukan."));
+  if (resault instanceof AppError) {
+    next(resault);
     return;
   }
+
+  responseHandler.ok(response, resault, "berhasil mendapatkan mendapatkan");
+};
+
+export const handleUpdateOrderStatus = async (
+  request: Request,
+  response: Response,
+  next: NextFunction
+) => {
+  const { id } = request.params;
+  const { status } = request.body;
+  const { companyId } = request.user.company;
+  const resault = await updateOrderStatus(id, status as OrderStatus, companyId);
 
   if (resault instanceof AppError) {
     next(resault);

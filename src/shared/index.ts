@@ -1,4 +1,4 @@
-export * from "./middlewares/authMiddleware";
+export { authenticate } from "./middlewares/authMiddleware";
 export * from "./middlewares/validateRequest";
 
 export * from "./services/prismaService";

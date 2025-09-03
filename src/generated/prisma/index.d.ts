@@ -103,7 +103,16 @@ export type TransactionItemExtra = $Result.DefaultSelection<Prisma.$TransactionI
  * Enums
  */
 export namespace $Enums {
-  export const UserRole: {
+  export const TransactionStatus: {
+  PENDING: 'PENDING',
+  CONFIRMED: 'CONFIRMED',
+  CANCELED: 'CANCELED'
+};
+
+export type TransactionStatus = (typeof TransactionStatus)[keyof typeof TransactionStatus]
+
+
+export const UserRole: {
   DEVELOPER: 'DEVELOPER',
   OWNER: 'OWNER',
   MANAGER: 'MANAGER',
@@ -156,6 +165,10 @@ export const OrderStatus: {
 export type OrderStatus = (typeof OrderStatus)[keyof typeof OrderStatus]
 
 }
+
+export type TransactionStatus = $Enums.TransactionStatus
+
+export const TransactionStatus: typeof $Enums.TransactionStatus
 
 export type UserRole = $Enums.UserRole
 
@@ -18807,6 +18820,7 @@ export namespace Prisma {
     companyId: string | null
     tableId: string | null
     type: $Enums.TransactionType | null
+    status: $Enums.TransactionStatus | null
     createdAt: Date | null
     updatedAt: Date | null
     deletedAt: Date | null
@@ -18823,6 +18837,7 @@ export namespace Prisma {
     companyId: string | null
     tableId: string | null
     type: $Enums.TransactionType | null
+    status: $Enums.TransactionStatus | null
     createdAt: Date | null
     updatedAt: Date | null
     deletedAt: Date | null
@@ -18840,6 +18855,7 @@ export namespace Prisma {
     companyId: number
     tableId: number
     type: number
+    status: number
     createdAt: number
     updatedAt: number
     deletedAt: number
@@ -18866,6 +18882,7 @@ export namespace Prisma {
     companyId?: true
     tableId?: true
     type?: true
+    status?: true
     createdAt?: true
     updatedAt?: true
     deletedAt?: true
@@ -18882,6 +18899,7 @@ export namespace Prisma {
     companyId?: true
     tableId?: true
     type?: true
+    status?: true
     createdAt?: true
     updatedAt?: true
     deletedAt?: true
@@ -18899,6 +18917,7 @@ export namespace Prisma {
     companyId?: true
     tableId?: true
     type?: true
+    status?: true
     createdAt?: true
     updatedAt?: true
     deletedAt?: true
@@ -19003,6 +19022,7 @@ export namespace Prisma {
     companyId: string
     tableId: string | null
     type: $Enums.TransactionType
+    status: $Enums.TransactionStatus
     createdAt: Date
     updatedAt: Date
     deletedAt: Date | null
@@ -19039,6 +19059,7 @@ export namespace Prisma {
     companyId?: boolean
     tableId?: boolean
     type?: boolean
+    status?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     deletedAt?: boolean
@@ -19061,6 +19082,7 @@ export namespace Prisma {
     companyId?: boolean
     tableId?: boolean
     type?: boolean
+    status?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     deletedAt?: boolean
@@ -19081,6 +19103,7 @@ export namespace Prisma {
     companyId?: boolean
     tableId?: boolean
     type?: boolean
+    status?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     deletedAt?: boolean
@@ -19101,12 +19124,13 @@ export namespace Prisma {
     companyId?: boolean
     tableId?: boolean
     type?: boolean
+    status?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     deletedAt?: boolean
   }
 
-  export type TransactionOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "totalAmount" | "paymentMethodType" | "paymentStatus" | "midtransOrderId" | "midtransPaymentData" | "customerName" | "userId" | "companyId" | "tableId" | "type" | "createdAt" | "updatedAt" | "deletedAt", ExtArgs["result"]["transaction"]>
+  export type TransactionOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "totalAmount" | "paymentMethodType" | "paymentStatus" | "midtransOrderId" | "midtransPaymentData" | "customerName" | "userId" | "companyId" | "tableId" | "type" | "status" | "createdAt" | "updatedAt" | "deletedAt", ExtArgs["result"]["transaction"]>
   export type TransactionInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     orderBy?: boolean | Transaction$orderByArgs<ExtArgs>
     items?: boolean | Transaction$itemsArgs<ExtArgs>
@@ -19145,6 +19169,7 @@ export namespace Prisma {
       companyId: string
       tableId: string | null
       type: $Enums.TransactionType
+      status: $Enums.TransactionStatus
       createdAt: Date
       updatedAt: Date
       deletedAt: Date | null
@@ -19586,6 +19611,7 @@ export namespace Prisma {
     readonly companyId: FieldRef<"Transaction", 'String'>
     readonly tableId: FieldRef<"Transaction", 'String'>
     readonly type: FieldRef<"Transaction", 'TransactionType'>
+    readonly status: FieldRef<"Transaction", 'TransactionStatus'>
     readonly createdAt: FieldRef<"Transaction", 'DateTime'>
     readonly updatedAt: FieldRef<"Transaction", 'DateTime'>
     readonly deletedAt: FieldRef<"Transaction", 'DateTime'>
@@ -22619,6 +22645,7 @@ export namespace Prisma {
     companyId: 'companyId',
     tableId: 'tableId',
     type: 'type',
+    status: 'status',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt',
     deletedAt: 'deletedAt'
@@ -22832,6 +22859,20 @@ export namespace Prisma {
    * Reference to a field of type 'TransactionType[]'
    */
   export type ListEnumTransactionTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TransactionType[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'TransactionStatus'
+   */
+  export type EnumTransactionStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TransactionStatus'>
+    
+
+
+  /**
+   * Reference to a field of type 'TransactionStatus[]'
+   */
+  export type ListEnumTransactionStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TransactionStatus[]'>
     
 
 
@@ -23869,6 +23910,7 @@ export namespace Prisma {
     companyId?: StringFilter<"Transaction"> | string
     tableId?: StringNullableFilter<"Transaction"> | string | null
     type?: EnumTransactionTypeFilter<"Transaction"> | $Enums.TransactionType
+    status?: EnumTransactionStatusFilter<"Transaction"> | $Enums.TransactionStatus
     createdAt?: DateTimeFilter<"Transaction"> | Date | string
     updatedAt?: DateTimeFilter<"Transaction"> | Date | string
     deletedAt?: DateTimeNullableFilter<"Transaction"> | Date | string | null
@@ -23890,6 +23932,7 @@ export namespace Prisma {
     companyId?: SortOrder
     tableId?: SortOrderInput | SortOrder
     type?: SortOrder
+    status?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     deletedAt?: SortOrderInput | SortOrder
@@ -23914,6 +23957,7 @@ export namespace Prisma {
     companyId?: StringFilter<"Transaction"> | string
     tableId?: StringNullableFilter<"Transaction"> | string | null
     type?: EnumTransactionTypeFilter<"Transaction"> | $Enums.TransactionType
+    status?: EnumTransactionStatusFilter<"Transaction"> | $Enums.TransactionStatus
     createdAt?: DateTimeFilter<"Transaction"> | Date | string
     updatedAt?: DateTimeFilter<"Transaction"> | Date | string
     deletedAt?: DateTimeNullableFilter<"Transaction"> | Date | string | null
@@ -23935,6 +23979,7 @@ export namespace Prisma {
     companyId?: SortOrder
     tableId?: SortOrderInput | SortOrder
     type?: SortOrder
+    status?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     deletedAt?: SortOrderInput | SortOrder
@@ -23960,6 +24005,7 @@ export namespace Prisma {
     companyId?: StringWithAggregatesFilter<"Transaction"> | string
     tableId?: StringNullableWithAggregatesFilter<"Transaction"> | string | null
     type?: EnumTransactionTypeWithAggregatesFilter<"Transaction"> | $Enums.TransactionType
+    status?: EnumTransactionStatusWithAggregatesFilter<"Transaction"> | $Enums.TransactionStatus
     createdAt?: DateTimeWithAggregatesFilter<"Transaction"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"Transaction"> | Date | string
     deletedAt?: DateTimeNullableWithAggregatesFilter<"Transaction"> | Date | string | null
@@ -25174,6 +25220,7 @@ export namespace Prisma {
     midtransPaymentData?: NullableJsonNullValueInput | InputJsonValue
     customerName?: string | null
     type?: $Enums.TransactionType
+    status: $Enums.TransactionStatus
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
@@ -25195,6 +25242,7 @@ export namespace Prisma {
     companyId: string
     tableId?: string | null
     type?: $Enums.TransactionType
+    status: $Enums.TransactionStatus
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
@@ -25210,6 +25258,7 @@ export namespace Prisma {
     midtransPaymentData?: NullableJsonNullValueInput | InputJsonValue
     customerName?: NullableStringFieldUpdateOperationsInput | string | null
     type?: EnumTransactionTypeFieldUpdateOperationsInput | $Enums.TransactionType
+    status?: EnumTransactionStatusFieldUpdateOperationsInput | $Enums.TransactionStatus
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -25231,6 +25280,7 @@ export namespace Prisma {
     companyId?: StringFieldUpdateOperationsInput | string
     tableId?: NullableStringFieldUpdateOperationsInput | string | null
     type?: EnumTransactionTypeFieldUpdateOperationsInput | $Enums.TransactionType
+    status?: EnumTransactionStatusFieldUpdateOperationsInput | $Enums.TransactionStatus
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -25249,6 +25299,7 @@ export namespace Prisma {
     companyId: string
     tableId?: string | null
     type?: $Enums.TransactionType
+    status: $Enums.TransactionStatus
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
@@ -25263,6 +25314,7 @@ export namespace Prisma {
     midtransPaymentData?: NullableJsonNullValueInput | InputJsonValue
     customerName?: NullableStringFieldUpdateOperationsInput | string | null
     type?: EnumTransactionTypeFieldUpdateOperationsInput | $Enums.TransactionType
+    status?: EnumTransactionStatusFieldUpdateOperationsInput | $Enums.TransactionStatus
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -25280,6 +25332,7 @@ export namespace Prisma {
     companyId?: StringFieldUpdateOperationsInput | string
     tableId?: NullableStringFieldUpdateOperationsInput | string | null
     type?: EnumTransactionTypeFieldUpdateOperationsInput | $Enums.TransactionType
+    status?: EnumTransactionStatusFieldUpdateOperationsInput | $Enums.TransactionStatus
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -26357,6 +26410,13 @@ export namespace Prisma {
     not?: NestedEnumTransactionTypeFilter<$PrismaModel> | $Enums.TransactionType
   }
 
+  export type EnumTransactionStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.TransactionStatus | EnumTransactionStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.TransactionStatus[] | ListEnumTransactionStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.TransactionStatus[] | ListEnumTransactionStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumTransactionStatusFilter<$PrismaModel> | $Enums.TransactionStatus
+  }
+
   export type UserNullableScalarRelationFilter = {
     is?: UserWhereInput | null
     isNot?: UserWhereInput | null
@@ -26379,6 +26439,7 @@ export namespace Prisma {
     companyId?: SortOrder
     tableId?: SortOrder
     type?: SortOrder
+    status?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     deletedAt?: SortOrder
@@ -26399,6 +26460,7 @@ export namespace Prisma {
     companyId?: SortOrder
     tableId?: SortOrder
     type?: SortOrder
+    status?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     deletedAt?: SortOrder
@@ -26415,6 +26477,7 @@ export namespace Prisma {
     companyId?: SortOrder
     tableId?: SortOrder
     type?: SortOrder
+    status?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     deletedAt?: SortOrder
@@ -26478,6 +26541,16 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumTransactionTypeFilter<$PrismaModel>
     _max?: NestedEnumTransactionTypeFilter<$PrismaModel>
+  }
+
+  export type EnumTransactionStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.TransactionStatus | EnumTransactionStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.TransactionStatus[] | ListEnumTransactionStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.TransactionStatus[] | ListEnumTransactionStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumTransactionStatusWithAggregatesFilter<$PrismaModel> | $Enums.TransactionStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumTransactionStatusFilter<$PrismaModel>
+    _max?: NestedEnumTransactionStatusFilter<$PrismaModel>
   }
 
   export type IntFilter<$PrismaModel = never> = {
@@ -27868,6 +27941,10 @@ export namespace Prisma {
     set?: $Enums.TransactionType
   }
 
+  export type EnumTransactionStatusFieldUpdateOperationsInput = {
+    set?: $Enums.TransactionStatus
+  }
+
   export type UserUpdateOneWithoutTransactionsNestedInput = {
     create?: XOR<UserCreateWithoutTransactionsInput, UserUncheckedCreateWithoutTransactionsInput>
     connectOrCreate?: UserCreateOrConnectWithoutTransactionsInput
@@ -28289,6 +28366,13 @@ export namespace Prisma {
     not?: NestedEnumTransactionTypeFilter<$PrismaModel> | $Enums.TransactionType
   }
 
+  export type NestedEnumTransactionStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.TransactionStatus | EnumTransactionStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.TransactionStatus[] | ListEnumTransactionStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.TransactionStatus[] | ListEnumTransactionStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumTransactionStatusFilter<$PrismaModel> | $Enums.TransactionStatus
+  }
+
   export type NestedEnumPaymentMethodTypeWithAggregatesFilter<$PrismaModel = never> = {
     equals?: $Enums.PaymentMethodType | EnumPaymentMethodTypeFieldRefInput<$PrismaModel>
     in?: $Enums.PaymentMethodType[] | ListEnumPaymentMethodTypeFieldRefInput<$PrismaModel>
@@ -28340,6 +28424,16 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumTransactionTypeFilter<$PrismaModel>
     _max?: NestedEnumTransactionTypeFilter<$PrismaModel>
+  }
+
+  export type NestedEnumTransactionStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.TransactionStatus | EnumTransactionStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.TransactionStatus[] | ListEnumTransactionStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.TransactionStatus[] | ListEnumTransactionStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumTransactionStatusWithAggregatesFilter<$PrismaModel> | $Enums.TransactionStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumTransactionStatusFilter<$PrismaModel>
+    _max?: NestedEnumTransactionStatusFilter<$PrismaModel>
   }
 
   export type NestedEnumOrderStatusFilter<$PrismaModel = never> = {
@@ -28469,6 +28563,7 @@ export namespace Prisma {
     midtransPaymentData?: NullableJsonNullValueInput | InputJsonValue
     customerName?: string | null
     type?: $Enums.TransactionType
+    status: $Enums.TransactionStatus
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
@@ -28488,6 +28583,7 @@ export namespace Prisma {
     userId?: string | null
     tableId?: string | null
     type?: $Enums.TransactionType
+    status: $Enums.TransactionStatus
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
@@ -28718,6 +28814,7 @@ export namespace Prisma {
     companyId?: StringFilter<"Transaction"> | string
     tableId?: StringNullableFilter<"Transaction"> | string | null
     type?: EnumTransactionTypeFilter<"Transaction"> | $Enums.TransactionType
+    status?: EnumTransactionStatusFilter<"Transaction"> | $Enums.TransactionStatus
     createdAt?: DateTimeFilter<"Transaction"> | Date | string
     updatedAt?: DateTimeFilter<"Transaction"> | Date | string
     deletedAt?: DateTimeNullableFilter<"Transaction"> | Date | string | null
@@ -28903,6 +29000,7 @@ export namespace Prisma {
     midtransPaymentData?: NullableJsonNullValueInput | InputJsonValue
     customerName?: string | null
     type?: $Enums.TransactionType
+    status: $Enums.TransactionStatus
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
@@ -28922,6 +29020,7 @@ export namespace Prisma {
     companyId: string
     tableId?: string | null
     type?: $Enums.TransactionType
+    status: $Enums.TransactionStatus
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
@@ -29247,6 +29346,7 @@ export namespace Prisma {
     midtransPaymentData?: NullableJsonNullValueInput | InputJsonValue
     customerName?: string | null
     type?: $Enums.TransactionType
+    status: $Enums.TransactionStatus
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
@@ -29266,6 +29366,7 @@ export namespace Prisma {
     userId?: string | null
     companyId: string
     type?: $Enums.TransactionType
+    status: $Enums.TransactionStatus
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
@@ -31025,6 +31126,7 @@ export namespace Prisma {
     midtransPaymentData?: NullableJsonNullValueInput | InputJsonValue
     customerName?: string | null
     type?: $Enums.TransactionType
+    status: $Enums.TransactionStatus
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
@@ -31045,6 +31147,7 @@ export namespace Prisma {
     companyId: string
     tableId?: string | null
     type?: $Enums.TransactionType
+    status: $Enums.TransactionStatus
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
@@ -31169,6 +31272,7 @@ export namespace Prisma {
     midtransPaymentData?: NullableJsonNullValueInput | InputJsonValue
     customerName?: NullableStringFieldUpdateOperationsInput | string | null
     type?: EnumTransactionTypeFieldUpdateOperationsInput | $Enums.TransactionType
+    status?: EnumTransactionStatusFieldUpdateOperationsInput | $Enums.TransactionStatus
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -31189,6 +31293,7 @@ export namespace Prisma {
     companyId?: StringFieldUpdateOperationsInput | string
     tableId?: NullableStringFieldUpdateOperationsInput | string | null
     type?: EnumTransactionTypeFieldUpdateOperationsInput | $Enums.TransactionType
+    status?: EnumTransactionStatusFieldUpdateOperationsInput | $Enums.TransactionStatus
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -31446,6 +31551,7 @@ export namespace Prisma {
     userId?: string | null
     tableId?: string | null
     type?: $Enums.TransactionType
+    status: $Enums.TransactionStatus
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
@@ -31572,6 +31678,7 @@ export namespace Prisma {
     midtransPaymentData?: NullableJsonNullValueInput | InputJsonValue
     customerName?: NullableStringFieldUpdateOperationsInput | string | null
     type?: EnumTransactionTypeFieldUpdateOperationsInput | $Enums.TransactionType
+    status?: EnumTransactionStatusFieldUpdateOperationsInput | $Enums.TransactionStatus
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -31591,6 +31698,7 @@ export namespace Prisma {
     userId?: NullableStringFieldUpdateOperationsInput | string | null
     tableId?: NullableStringFieldUpdateOperationsInput | string | null
     type?: EnumTransactionTypeFieldUpdateOperationsInput | $Enums.TransactionType
+    status?: EnumTransactionStatusFieldUpdateOperationsInput | $Enums.TransactionStatus
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -31608,6 +31716,7 @@ export namespace Prisma {
     userId?: NullableStringFieldUpdateOperationsInput | string | null
     tableId?: NullableStringFieldUpdateOperationsInput | string | null
     type?: EnumTransactionTypeFieldUpdateOperationsInput | $Enums.TransactionType
+    status?: EnumTransactionStatusFieldUpdateOperationsInput | $Enums.TransactionStatus
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -31757,6 +31866,7 @@ export namespace Prisma {
     companyId: string
     tableId?: string | null
     type?: $Enums.TransactionType
+    status: $Enums.TransactionStatus
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
@@ -31825,6 +31935,7 @@ export namespace Prisma {
     midtransPaymentData?: NullableJsonNullValueInput | InputJsonValue
     customerName?: NullableStringFieldUpdateOperationsInput | string | null
     type?: EnumTransactionTypeFieldUpdateOperationsInput | $Enums.TransactionType
+    status?: EnumTransactionStatusFieldUpdateOperationsInput | $Enums.TransactionStatus
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -31844,6 +31955,7 @@ export namespace Prisma {
     companyId?: StringFieldUpdateOperationsInput | string
     tableId?: NullableStringFieldUpdateOperationsInput | string | null
     type?: EnumTransactionTypeFieldUpdateOperationsInput | $Enums.TransactionType
+    status?: EnumTransactionStatusFieldUpdateOperationsInput | $Enums.TransactionStatus
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -31861,6 +31973,7 @@ export namespace Prisma {
     companyId?: StringFieldUpdateOperationsInput | string
     tableId?: NullableStringFieldUpdateOperationsInput | string | null
     type?: EnumTransactionTypeFieldUpdateOperationsInput | $Enums.TransactionType
+    status?: EnumTransactionStatusFieldUpdateOperationsInput | $Enums.TransactionStatus
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -31877,6 +31990,7 @@ export namespace Prisma {
     userId?: string | null
     companyId: string
     type?: $Enums.TransactionType
+    status: $Enums.TransactionStatus
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
@@ -31891,6 +32005,7 @@ export namespace Prisma {
     midtransPaymentData?: NullableJsonNullValueInput | InputJsonValue
     customerName?: NullableStringFieldUpdateOperationsInput | string | null
     type?: EnumTransactionTypeFieldUpdateOperationsInput | $Enums.TransactionType
+    status?: EnumTransactionStatusFieldUpdateOperationsInput | $Enums.TransactionStatus
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -31910,6 +32025,7 @@ export namespace Prisma {
     userId?: NullableStringFieldUpdateOperationsInput | string | null
     companyId?: StringFieldUpdateOperationsInput | string
     type?: EnumTransactionTypeFieldUpdateOperationsInput | $Enums.TransactionType
+    status?: EnumTransactionStatusFieldUpdateOperationsInput | $Enums.TransactionStatus
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -31927,6 +32043,7 @@ export namespace Prisma {
     userId?: NullableStringFieldUpdateOperationsInput | string | null
     companyId?: StringFieldUpdateOperationsInput | string
     type?: EnumTransactionTypeFieldUpdateOperationsInput | $Enums.TransactionType
+    status?: EnumTransactionStatusFieldUpdateOperationsInput | $Enums.TransactionStatus
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null

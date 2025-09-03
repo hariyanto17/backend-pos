@@ -1,7 +1,9 @@
 import {
+  OrderStatus,
   PaymentMethodType,
   PaymentStatus,
   Prisma,
+  TransactionStatus,
   TransactionType,
 } from "../../generated/prisma";
 import { createMidtransTransaction, prisma } from "../../shared";
@@ -19,7 +21,6 @@ export const createTransaction = async (
   userId: string,
   productsInput: ProductItemInput[],
   paymentMethodType: PaymentMethodType,
-  type: TransactionType,
   customerName?: string,
   tableId?: string
 ) => {
@@ -35,8 +36,8 @@ export const createTransaction = async (
         tableId,
         paymentMethodType,
         paymentStatus: PaymentStatus.PENDING,
-        type,
         totalAmount: new Prisma.Decimal(0),
+        status: TransactionStatus.PENDING,
       },
     });
 
@@ -250,6 +251,7 @@ export const createTransaction = async (
         data: {
           midtransOrderId: midtransResponse.token,
           midtransPaymentData: midtransResponse as any,
+          status: TransactionStatus.CONFIRMED,
         },
         include: {
           items: {
@@ -463,7 +465,7 @@ export const getAllTransactions = async (
   companyId: string,
   paymentMethodType?: string,
   customerName?: string,
-  type?: TransactionType
+  transactionType?: TransactionType
 ) => {
   const whereClause: Prisma.TransactionWhereInput = {
     companyId,
@@ -480,8 +482,8 @@ export const getAllTransactions = async (
     };
   }
 
-  if (type) {
-    whereClause.type = type;
+  if (transactionType) {
+    whereClause.type = transactionType;
   }
 
   const transactions = await prisma.transaction.findMany({
@@ -531,5 +533,92 @@ export const getTransactionById = async (
     },
   });
 
+  if (!transaction) {
+    return new AppError(
+      ERROR_CODE.NOT_FOUND.code,
+      "Transaksi tidak ditemukan."
+    );
+  }
+
   return transaction;
+};
+
+export const updateOrderStatus = async (
+  transactionItemId: string,
+  newStatus: OrderStatus,
+  companyId: string
+) => {
+  const existingItem = await prisma.transactionItem.findUnique({
+    where: {
+      id: transactionItemId,
+      transaction: {
+        companyId,
+      },
+    },
+  });
+
+  if (!existingItem) {
+    return new AppError(
+      ERROR_CODE.NOT_FOUND.code,
+      "Item transaksi tidak ditemukan."
+    );
+  }
+
+  if (newStatus === OrderStatus.IN_QUEUE) {
+    return new AppError(
+      ERROR_CODE.BAD_REQUEST.code,
+      "Item transaksi tidak ditemukan."
+    );
+  }
+
+  const updatedItem = await prisma.transactionItem.update({
+    where: {
+      id: transactionItemId,
+    },
+    data: {
+      status: newStatus,
+    },
+  });
+
+  return updatedItem;
+};
+
+export const cancelTransaction = async (
+  transactionId: string,
+  companyId: string
+) => {
+  const transaction = await prisma.transaction.findUnique({
+    where: {
+      id: transactionId,
+      companyId,
+    },
+  });
+
+  if (!transaction) {
+    return new AppError(
+      ERROR_CODE.NOT_FOUND.code,
+      "Transaksi tidak ditemukan."
+    );
+  }
+
+  if (transaction.status !== PaymentStatus.PENDING) {
+    return new AppError(
+      ERROR_CODE.BAD_REQUEST.code,
+      "Hanya transaksi dengan status PENDING yang dapat dibatalkan."
+    );
+  }
+
+  const updatedTransaction = await prisma.transaction.update({
+    where: {
+      id: transactionId,
+    },
+    data: {
+      status: TransactionStatus.CANCELED,
+      deletedAt: new Date(),
+      totalAmount: 0,
+      paymentStatus: PaymentStatus.FAILED,
+    },
+  });
+
+  return updatedTransaction;
 };

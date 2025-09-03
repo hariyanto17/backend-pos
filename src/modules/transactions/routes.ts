@@ -9,6 +9,7 @@ import {
   handleCreateTransaction,
   handleGetAllTransactions,
   handleGetTransactionById,
+  handleUpdateOrderStatus,
 } from "./controller";
 import { UserRole } from "../../generated/prisma";
 import { cathcAsync } from "../../utils";
@@ -35,6 +36,9 @@ router.post(
   validateAddItemsToTransaction,
   cathcAsync(handleAddItemsToTransaction)
 );
+
+router.patch("/:id/status", cathcAsync(handleUpdateOrderStatus));
+
 router.get("/", cathcAsync(handleGetAllTransactions));
 
 router.get("/:id", cathcAsync(handleGetTransactionById));

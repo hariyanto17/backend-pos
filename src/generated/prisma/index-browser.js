@@ -270,6 +270,7 @@ exports.Prisma.TransactionScalarFieldEnum = {
   companyId: 'companyId',
   tableId: 'tableId',
   type: 'type',
+  status: 'status',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
   deletedAt: 'deletedAt'
@@ -351,6 +352,12 @@ exports.PaymentStatus = exports.$Enums.PaymentStatus = {
 exports.TransactionType = exports.$Enums.TransactionType = {
   DINE_IN: 'DINE_IN',
   TAKE_AWAY: 'TAKE_AWAY'
+};
+
+exports.TransactionStatus = exports.$Enums.TransactionStatus = {
+  PENDING: 'PENDING',
+  CONFIRMED: 'CONFIRMED',
+  CANCELED: 'CANCELED'
 };
 
 exports.OrderStatus = exports.$Enums.OrderStatus = {
