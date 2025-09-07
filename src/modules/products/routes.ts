@@ -1,5 +1,6 @@
 import { Router } from "express";
-import { authenticate } from "../../shared";
+import { UserRole } from "../../generated/prisma";
+import { authenticate, deleteOldImage, saveImage } from "../../shared";
 import { cathcAsync } from "../../utils";
 import {
   createProduct,
@@ -9,7 +10,6 @@ import {
   updateProduct,
 } from "./controller";
 import { validateCreateProduct, validateUpdateProduct } from "./validation";
-import { UserRole } from "../../generated/prisma";
 
 const router = Router();
 
@@ -17,6 +17,7 @@ router.post(
   "/",
   authenticate(UserRole.DEVELOPER, UserRole.OWNER, UserRole.MANAGER),
   validateCreateProduct,
+  cathcAsync(saveImage),
   cathcAsync(createProduct)
 );
 router.get(
@@ -40,6 +41,8 @@ router.patch(
   "/:productId",
   authenticate(UserRole.DEVELOPER, UserRole.OWNER, UserRole.MANAGER),
   validateUpdateProduct,
+  cathcAsync(deleteOldImage),
+  cathcAsync(saveImage),
   cathcAsync(updateProduct)
 );
 router.delete(

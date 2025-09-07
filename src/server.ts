@@ -8,7 +8,6 @@ server.listen(port, () => {
   const networkInterfaces = os.networkInterfaces();
   let localIP = "localhost";
 
-  // Find the first non-internal IPv4 address
   for (const interfaceName in networkInterfaces) {
     const addresses = networkInterfaces[interfaceName];
     if (addresses) {

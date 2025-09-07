@@ -25,7 +25,6 @@ export const authenticate =
       };
       return res.status(401).json(response);
     }
-
     const decoded = jwt.verify(token, envConfig.jwt.accessToken) as JWTPayload;
     if (!decoded) {
       const response = { code: "FORBIDDEN", message: "Token tidak valid." };

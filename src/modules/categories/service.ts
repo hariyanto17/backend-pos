@@ -17,6 +17,7 @@ const createCategory = async (
 };
 
 const getCategorys = async (companyId: string) => {
+  console.log("companyId", companyId);
   const category = await prisma.productCategory.findMany({
     where: {
       companyId,

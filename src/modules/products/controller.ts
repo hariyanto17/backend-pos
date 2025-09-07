@@ -1,6 +1,7 @@
 import { NextFunction, Request, Response } from "express";
-import { ProductService } from "./service";
 import { AppError, responseHandler } from "../../utils";
+import { getProductsDto } from "./dto";
+import { ProductService } from "./service";
 
 export const createProduct = async (
   request: Request,
@@ -23,13 +24,17 @@ export const getProducts = async (
   response: Response,
   next: NextFunction
 ) => {
+  const categoryId = request.query.categoryId as string;
   const { companyId } = request.user.company;
-  const resault = await ProductService.getProducts(companyId);
+  const resault = await ProductService.getProducts(companyId, categoryId);
   if (resault instanceof AppError) {
     next(resault);
     return;
   }
-  responseHandler.ok(response, resault, "berhasil membuat produk");
+
+  const dto = getProductsDto(resault);
+
+  responseHandler.ok(response, dto, "berhasil membuat produk");
 };
 
 export const getProductById = async (

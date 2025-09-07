@@ -36,11 +36,12 @@ export const createProduct = async (data: ProductData, companyId: string) => {
   });
 };
 
-const getProducts = async (companyId: string) => {
+const getProducts = async (companyId: string, categoryId?: string) => {
   const products = await prisma.product.findMany({
     where: {
       companyId,
       deletedAt: null,
+      categoryId: categoryId,
     },
     include: {
       category: true,

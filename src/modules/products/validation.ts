@@ -16,6 +16,7 @@ const createProduct = Joi.object({
   stock: Joi.number().integer().min(0).optional().messages(generalJoiMessage),
   closeOrder: Joi.boolean().optional(),
   recipes: Joi.array().items(rawMaterialSchema).optional(),
+  image: Joi.string().optional().messages(generalJoiMessage),
 }).oxor("stock", "recipes");
 
 const updateProduct = Joi.object({
@@ -26,6 +27,7 @@ const updateProduct = Joi.object({
   stock: Joi.number().integer().min(0).optional().messages(generalJoiMessage),
   closeOrder: Joi.boolean().optional(),
   recipes: Joi.array().items(rawMaterialSchema).optional(),
+  image: Joi.string().optional().messages(generalJoiMessage),
 }).oxor("stock", "recipes");
 
 export const validateCreateProduct = validateRequest(createProduct);
