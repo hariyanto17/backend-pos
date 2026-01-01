@@ -5,7 +5,6 @@ generator client {
 
 datasource db {
   provider = "postgresql"
-  url      = env("META_DATABASE_URL")
 }
 
 ////////////////////
@@ -41,13 +40,13 @@ model Company {
 // GLOBAL USER
 ////////////////////
 model GlobalUser {
-  id        String     @id @default(uuid())
-  email     String     @unique
-  password  String
-  role      GlobalRole
-  isActive  Boolean    @default(true)
+  id       String     @id @default(uuid())
+  email    String     @unique
+  password String
+  role     GlobalRole
+  isActive Boolean    @default(true)
 
-  sessions  GlobalSession[]
+  sessions GlobalSession[]
 
   createdAt DateTime @default(now())
 }

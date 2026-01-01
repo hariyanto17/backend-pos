@@ -4,7 +4,6 @@ generator client {
 
 datasource db {
   provider = "postgresql"
-  url      = env("DATABASE_URL")
 }
 
 ////////////////////
@@ -39,10 +38,10 @@ enum OutletStatus {
 }
 
 enum TransactionStatus {
-  PENDING    
-  PAID      
-  VOID      
-  FAILED    
+  PENDING
+  PAID
+  VOID
+  FAILED
 }
 
 enum CreditStatus {
@@ -58,8 +57,6 @@ enum PaymentType {
   XENDIT
   KASBON
 }
-
-
 
 ////////////////////
 // OUTLET & USER
