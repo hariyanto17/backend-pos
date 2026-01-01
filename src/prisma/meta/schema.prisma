@@ -1,0 +1,67 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../src/prisma/meta"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("META_DATABASE_URL")
+}
+
+////////////////////
+// ENUM
+////////////////////
+enum DatabaseType {
+  SHARED
+  DEDICATED
+}
+
+enum GlobalRole {
+  SUPER_ADMIN
+  ADMIN_IT
+  SUPPORT
+}
+
+////////////////////
+// COMPANY (TENANT)
+////////////////////
+model Company {
+  id           String       @id @default(uuid())
+  code         String       @unique
+  name         String
+  outletCount  Int          @default(1)
+  databaseType DatabaseType
+  databaseUrl  String
+  isActive     Boolean      @default(true)
+
+  createdAt DateTime @default(now())
+}
+
+////////////////////
+// GLOBAL USER
+////////////////////
+model GlobalUser {
+  id       String     @id @default(uuid())
+  email    String     @unique
+  password String
+  role     GlobalRole
+  isActive Boolean    @default(true)
+
+  sessions GlobalSession[]
+
+  createdAt DateTime @default(now())
+}
+
+////////////////////
+// GLOBAL SESSION
+////////////////////
+model GlobalSession {
+  id           String   @id @default(uuid())
+  userId       String
+  refreshToken String   @unique
+  expiresAt    DateTime
+
+  user GlobalUser @relation(fields: [userId], references: [id])
+
+  createdAt DateTime @default(now())
+}

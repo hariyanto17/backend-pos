@@ -1,54 +1,41 @@
 import { Router } from "express";
-import { UserRole } from "../../generated/prisma";
-import { authenticate, deleteOldImage, saveImage } from "../../shared";
-import { cathcAsync } from "../../utils";
+import { catchAsync } from "../../utils";
 import {
   createProduct,
-  deleteProduct,
-  getProductById,
-  getProducts,
+  getProductList,
+  getProductDetail,
   updateProduct,
+  updateProductStatus,
 } from "./controller";
-import { validateCreateProduct, validateUpdateProduct } from "./validation";
+import { validateCreateproduct, validateUpdateproduct } from "./validation";
+import { Role } from "@prisma/client";
+import { authenticateBusiness, authorizeBusiness } from "../../shared";
 
 const router = Router();
 
+router.use(authenticateBusiness);
+
 router.post(
   "/",
-  authenticate(UserRole.DEVELOPER, UserRole.OWNER, UserRole.MANAGER),
-  validateCreateProduct,
-  cathcAsync(saveImage),
-  cathcAsync(createProduct)
+  authorizeBusiness(Role.OWNER, Role.MANAGER),
+  validateCreateproduct,
+  catchAsync(createProduct)
 );
-router.get(
-  "/",
-  authenticate(
-    UserRole.DEVELOPER,
-    UserRole.OWNER,
-    UserRole.MANAGER,
-    UserRole.CASHIER,
-    UserRole.WAITER,
-    UserRole.KITCHEN
-  ),
-  cathcAsync(getProducts)
-);
-router.get(
-  "/:productId",
-  authenticate(UserRole.DEVELOPER, UserRole.OWNER, UserRole.MANAGER),
-  cathcAsync(getProductById)
-);
+
+router.get("/", catchAsync(getProductList));
+router.get("/:productId", catchAsync(getProductDetail));
+
 router.patch(
   "/:productId",
-  authenticate(UserRole.DEVELOPER, UserRole.OWNER, UserRole.MANAGER),
-  validateUpdateProduct,
-  cathcAsync(deleteOldImage),
-  cathcAsync(saveImage),
-  cathcAsync(updateProduct)
+  authorizeBusiness(Role.OWNER, Role.MANAGER),
+  validateUpdateproduct,
+  catchAsync(updateProduct)
 );
-router.delete(
-  "/:productId",
-  authenticate(UserRole.DEVELOPER, UserRole.OWNER, UserRole.MANAGER),
-  cathcAsync(deleteProduct)
+
+router.patch(
+  "/:productId/status",
+  authorizeBusiness(Role.OWNER),
+  catchAsync(updateProductStatus)
 );
 
 export default router;

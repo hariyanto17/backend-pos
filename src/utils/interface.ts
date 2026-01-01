@@ -1,5 +1,20 @@
+import { PrismaClient, Role } from "@prisma/client";
 import { JwtPayload } from "jsonwebtoken";
-import { UserRole } from "../generated/prisma";
+import { GlobalRole } from "../prisma/meta";
+
+declare global {
+  namespace Express {
+    interface Request {
+      user: JWTPayload;
+      prisma: PrismaClient;
+      company?: {
+        id: string;
+        name: string;
+        databaseUrl: string;
+      };
+    }
+  }
+}
 
 export type ErrorCode =
   | "BAD_REQUEST"
@@ -79,12 +94,33 @@ interface ApiResponseError {
 
 export type ApiResponse<T, M> = ApiResposeSuccess<T, M> | ApiResponseError;
 
-export interface JWTPayload extends JwtPayload {
-  userId: string;
-  email: string;
-  company: {
-    companyId: string;
-    role: UserRole;
-    isPro: boolean;
-  };
+export interface BusinessJWTPayload extends JwtPayload {
+  scope: "BUSINESS";
+  sub: string;
+  role: Role;
+  companyId: string;
+  outletId: string;
 }
+
+export interface globalJWTPayload extends JwtPayload {
+  scope: "GLOBAL";
+  userId: string;
+  role: GlobalRole;
+}
+
+export type JWTPayload = BusinessJWTPayload | globalJWTPayload;
+
+interface BusinessRefreshTokenPayload extends JwtPayload {
+  scope: "BUSINESS";
+  userId: string;
+  companyId: string;
+}
+
+interface GlobalRefreshTokenPayload extends JwtPayload {
+  scope: "GLOBAL";
+  userId: string;
+}
+
+export type RefreshTokenPayload =
+  | BusinessRefreshTokenPayload
+  | GlobalRefreshTokenPayload;

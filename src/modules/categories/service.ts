@@ -1,80 +1,89 @@
-import { ProductCategory } from "../../generated/prisma";
-import { prisma } from "../../shared";
+import { PrismaClient } from "@prisma/client";
 import { AppError, ERROR_CODE } from "../../utils";
-import { UpdateCategory } from "./interface";
 
-const createCategory = async (
+export const createCategoryService = async (
+  prisma: PrismaClient,
   companyId: string,
-  categoryData: ProductCategory
+  data: { name: string }
 ) => {
-  const category = await prisma.productCategory.create({
+  const exists = await prisma.category.findFirst({
+    where: {
+      name: data.name,
+      companyId,
+    },
+  });
+
+  if (exists) {
+    return new AppError(ERROR_CODE.CONFLICT.code, "Kategori sudah ada");
+  }
+
+  return prisma.category.create({
     data: {
-      name: categoryData.name,
+      name: data.name,
       companyId,
     },
   });
-  return category;
 };
 
-const getCategorys = async (companyId: string) => {
-  console.log("companyId", companyId);
-  const category = await prisma.productCategory.findMany({
-    where: {
-      companyId,
-      deletedAt: null,
+export const getCategoryListService = (
+  prisma: PrismaClient,
+  companyId: string
+) => {
+  return prisma.category.findMany({
+    where: { companyId },
+    orderBy: { createdAt: "desc" },
+    include: {
+      _count: {
+        select: { products: true },
+      },
     },
   });
-  return category;
 };
 
-const getCategoryById = async (companyId: string, categoryId: string) => {
-  const category = await prisma.productCategory.findFirst({
-    where: {
-      id: categoryId,
-      companyId,
-      deletedAt: null,
-    },
+export const updateCategoryService = async (
+  prisma: PrismaClient,
+  categoryId: string,
+  companyId: string,
+  data: { name: string }
+) => {
+  const category = await prisma.category.findFirst({
+    where: { id: categoryId, companyId },
   });
 
   if (!category) {
-    return new AppError(ERROR_CODE.NOT_FOUND.code, "Category not found");
+    return new AppError(ERROR_CODE.NOT_FOUND.code, "Kategori tidak ditemukan");
   }
 
-  return category;
+  return prisma.category.update({
+    where: { id: categoryId },
+    data,
+  });
 };
 
-const updateCategory = async (
-  companyId: string,
+export const deleteCategoryService = async (
+  prisma: PrismaClient,
   categoryId: string,
-  categoryData: UpdateCategory
+  companyId: string
 ) => {
-  const category = await prisma.productCategory.update({
-    where: {
-      id: categoryId,
-      companyId,
-    },
-    data: categoryData,
+  const category = await prisma.category.findFirst({
+    where: { id: categoryId, companyId },
+    include: { products: true },
   });
-  return category;
-};
 
-const deleteCategory = async (companyId: string, productId: string) => {
-  const category = await prisma.productCategory.update({
-    where: {
-      id: productId,
-      companyId,
-    },
-    data: {
-      deletedAt: new Date(),
-    },
+  if (!category) {
+    return new AppError(ERROR_CODE.NOT_FOUND.code, "Kategori tidak ditemukan");
+  }
+
+  if (category.products.length > 0) {
+    return new AppError(
+      ERROR_CODE.BAD_REQUEST.code,
+      "Kategori masih digunakan oleh produk"
+    );
+  }
+
+  await prisma.category.delete({
+    where: { id: categoryId },
   });
-  return category;
-};
 
-export const CategoryService = {
-  createCategory,
-  getCategorys,
-  getCategoryById,
-  updateCategory,
-  deleteCategory,
+  return null;
 };

@@ -1,82 +1,71 @@
-import { NextFunction, Request, Response } from "express";
+import { Response, NextFunction } from "express";
 import { AppError, responseHandler } from "../../utils";
-import { CategoryService } from "./service";
+import {
+  createCategoryService,
+  getCategoryListService,
+  updateCategoryService,
+  deleteCategoryService,
+} from "./service";
+import {
+  BusinessRequest,
+  CreateCategoryRequest,
+  UpdateCategoryRequest,
+} from "./interface";
 
 export const createCategory = async (
-  request: Request,
-  response: Response,
+  req: CreateCategoryRequest,
+  res: Response,
   next: NextFunction
 ) => {
-  const { companyId } = request.user.company;
-  const resault = await CategoryService.createCategory(companyId, request.body);
+  const result = await createCategoryService(
+    req.prisma,
+    req.user.companyId,
+    req.body
+  );
 
-  if (resault instanceof AppError) {
-    next(resault);
-    return;
-  }
+  if (result instanceof AppError) return next(result);
 
-  responseHandler.created(response, resault, "berhasil membuat kategory");
+  responseHandler.created(res, result, "Kategori berhasil dibuat");
 };
 
-export const getCategorys = async (
-  request: Request,
-  response: Response,
-  next: NextFunction
-) => {
-  const { companyId } = request.user.company;
-  const resault = await CategoryService.getCategorys(companyId);
-  if (resault instanceof AppError) {
-    next(resault);
-    return;
-  }
-  responseHandler.ok(response, resault, "berhasil membuat kategory");
-};
+export const getCategoryList = async (req: BusinessRequest, res: Response) => {
+  const categories = await getCategoryListService(
+    req.prisma,
+    req.user.companyId
+  );
 
-export const getCategoryById = async (
-  request: Request,
-  response: Response,
-  next: NextFunction
-) => {
-  const { companyId } = request.user.company;
-  const { categoryId } = request.params;
-  const resault = await CategoryService.getCategoryById(companyId, categoryId);
-  if (resault instanceof AppError) {
-    next(resault);
-    return;
-  }
-  responseHandler.ok(response, resault, "berhasil mengambil data kategory");
+  responseHandler.ok(res, categories);
 };
 
 export const updateCategory = async (
-  request: Request,
-  response: Response,
+  req: UpdateCategoryRequest,
+  res: Response,
   next: NextFunction
 ) => {
-  const { companyId } = request.user.company;
-  const { categoryId } = request.params;
-  const resault = await CategoryService.updateCategory(
-    companyId,
-    categoryId,
-    request.body
+  const result = await updateCategoryService(
+    req.prisma,
+    req.params.categoryId,
+    req.user.companyId,
+    req.body
   );
-  if (resault instanceof AppError) {
-    next(resault);
-    return;
-  }
-  responseHandler.ok(response, resault, "berhasil memperbarui data kategory");
+
+  if (result instanceof AppError) return next(result);
+
+  responseHandler.ok(res, result, "Kategori berhasil diperbarui");
 };
 
 export const deleteCategory = async (
-  request: Request,
-  response: Response,
+  req: BusinessRequest,
+  res: Response,
   next: NextFunction
 ) => {
-  const { companyId } = request.user.company;
-  const { categoryId } = request.params;
-  const resault = await CategoryService.deleteCategory(companyId, categoryId);
-  if (resault instanceof AppError) {
-    next(resault);
-    return;
-  }
-  responseHandler.ok(response, resault, "berhasil menghapus data kategory");
+  const result = await deleteCategoryService(
+    req.prisma,
+    req.params.categoryId,
+    req.user.companyId
+  );
+
+  if (result instanceof AppError) return next(result);
+
+  responseHandler.ok(res, null, "Kategori berhasil dihapus");
 };

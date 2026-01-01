@@ -1,178 +1,337 @@
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 import { envConfig } from "../../config";
-import { UserRole } from "../../generated/prisma";
-import { prisma } from "../../shared";
-import { AppError, ERROR_CODE, hashPassword } from "../../utils";
-import { userDataDto } from "./dto";
-import { LoginRequest, RegisterRequest } from "./interface";
+import { getTenantPrisma, metaPrisma } from "../../shared";
+import { AppError, ERROR_CODE, RefreshTokenPayload } from "../../utils";
 import { generateAccessToken, generateRefreshToken } from "./token";
 
-export const registerUser = async (user: RegisterRequest["body"]) => {
-  const { email, companyName, name } = user;
-  const existingUser = await prisma.user.findUnique({
-    where: { email: email, deletedAt: null },
-  });
-
-  if (existingUser) {
-    return new AppError(ERROR_CODE.CONFLICT.code, "Email sudah di gunakan");
-  }
-
-  const password = await hashPassword(user.password);
-  const result = await prisma.$transaction(async (tx) => {
-    const newCompany = await tx.company.create({
-      data: {
-        name: companyName,
-      },
-    });
-
-    const newUser = await tx.user.create({
-      data: {
-        name,
-        email,
-        password,
-      },
-    });
-
-    await tx.companyUser.create({
-      data: {
-        userId: newUser.id,
-        companyId: newCompany.id,
-        role: UserRole.OWNER,
-      },
-    });
-
-    return { newUser: { ...newUser, password: undefined }, newCompany };
-  });
-
-  return result;
-};
-
-export const loginUser = async ({ email, password }: LoginRequest["body"]) => {
-  const user = await prisma.user.findUnique({
+/**
+ * ===============================
+ * GLOBAL LOGIN
+ * ===============================
+ */
+export const loginGlobal = async (email: string, password: string) => {
+  const user = await metaPrisma.globalUser.findUnique({
     where: { email },
-    include: {
-      CompanyUsers: {
-        select: {
-          role: true,
-          company: {
-            select: { id: true, name: true, isPro: true },
-          },
-        },
-      },
-    },
   });
 
-  if (!user) {
-    return new AppError(ERROR_CODE.NOT_FOUND.code, "user tidak ditemukan");
+  if (!user) return null;
+
+  if (!user.isActive) {
+    return new AppError(ERROR_CODE.FORBIDDEN.code, "User tidak aktif");
   }
 
   const isMatch = await bcrypt.compare(password, user.password);
-
   if (!isMatch) {
-    return new AppError(ERROR_CODE.UNAUTHORIZED.code, "password salah");
+    return new AppError(ERROR_CODE.UNAUTHORIZED.code, "Password salah");
   }
 
-  const payload = userDataDto(user);
+  const accessToken = generateAccessToken({
+    userId: user.id,
+    role: user.role,
+    scope: "GLOBAL",
+  });
 
-  const accessToken = generateAccessToken(payload);
+  const refreshToken = generateRefreshToken({
+    userId: user.id,
+    scope: "GLOBAL",
+  });
 
-  const refreshToken = generateRefreshToken(
-    payload,
-    envConfig.jwt.refreshTokenExpired
-  );
-
-  const expiryDate = new Date(Date.now() + 1000 * 60 * 60 * 24);
-  await prisma.refreshToken.create({
+  await metaPrisma.globalSession.create({
     data: {
-      token: refreshToken,
       userId: user.id,
-      expiresAt: expiryDate,
+      refreshToken,
+      expiresAt: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000),
     },
   });
 
   return {
-    user: payload,
+    user: {
+      id: user.id,
+      email: user.email,
+      role: user.role,
+      scope: "GLOBAL",
+    },
     accessToken,
     refreshToken,
   };
 };
 
-export const refreshAccessToken = async (refreshToken: string) => {
-  const storedToken = await prisma.refreshToken.findUnique({
-    where: { token: refreshToken },
-    include: {
-      user: {
-        include: {
-          CompanyUsers: {
-            include: {
-              company: true,
-            },
-          },
-        },
-      },
-    },
+/**
+ * ===============================
+ * BUSINESS LOGIN
+ * ===============================
+ */
+export const loginBusiness = async (
+  email: string,
+  password: string,
+  companyCode: string
+) => {
+  const company = await metaPrisma.company.findUnique({
+    where: { code: companyCode },
   });
 
-  if (!storedToken) {
-    return new AppError(
-      ERROR_CODE.UNAUTHORIZED.code,
-      "Refresh token tidak ditemukan"
-    );
+  if (!company) {
+    return new AppError(ERROR_CODE.NOT_FOUND.code, "Company tidak ditemukan");
   }
 
-  if (new Date() > storedToken.expiresAt) {
-    await prisma.refreshToken.delete({ where: { id: storedToken.id } });
-    return new AppError(
-      ERROR_CODE.UNAUTHORIZED.code,
-      "Refresh token sudah kedaluwarsa"
-    );
-  }
+  const prisma = getTenantPrisma(company.databaseUrl);
 
-  const newAccessTokenPayload = {
-    userId: storedToken.user.id,
-    email: storedToken.user.email,
-    roles: storedToken.user.CompanyUsers.map((cu) => ({
-      companyId: cu.company.id,
-      role: cu.role,
-      isPro: cu.company.isPro,
-    })),
-  };
-
-  const newAccessToken = jwt.sign(
-    newAccessTokenPayload,
-    process.env.JWT_SECRET as string,
-    {
-      expiresIn: envConfig.jwt.refreshTokenExpired as any,
-    }
-  );
-
-  return { newAccessToken };
-};
-
-export const me = async (userId?: string) => {
-  if (!userId) {
-    return new AppError(ERROR_CODE.UNAUTHORIZED.code, "User belum Login");
-  }
-
-  const user = await prisma.user.findUnique({
-    where: { id: userId, deletedAt: null },
-    include: {
-      CompanyUsers: {
-        select: {
-          role: true,
-          company: {
-            select: { id: true, name: true, isPro: true },
-          },
-        },
-      },
-    },
+  const user = await prisma.user.findFirst({
+    where: { email },
+    include: { outlet: true },
   });
 
   if (!user) {
-    return new AppError(ERROR_CODE.NOT_FOUND.code, "User tidak di temukan");
+    return new AppError(ERROR_CODE.UNAUTHORIZED.code, "User tidak ditemukan");
   }
-  const payload = userDataDto(user);
 
-  return payload;
+  if (!user.isActive) {
+    return new AppError(ERROR_CODE.FORBIDDEN.code, "User tidak aktif");
+  }
+
+  const isMatch = await bcrypt.compare(password, user.password);
+  if (!isMatch) {
+    return new AppError(ERROR_CODE.UNAUTHORIZED.code, "Password salah");
+  }
+
+  const accessToken = generateAccessToken({
+    userId: user.id,
+    role: user.role,
+    scope: "BUSINESS",
+    companyId: company.id,
+    outletId: user.outletId,
+  });
+
+  const refreshToken = generateRefreshToken({
+    userId: user.id,
+    scope: "BUSINESS",
+    companyId: company.id,
+  });
+
+  await prisma.session.create({
+    data: {
+      userId: user.id,
+      refreshToken,
+      expiresAt: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000),
+    },
+  });
+
+  return {
+    user: {
+      id: user.id,
+      email: user.email,
+      role: user.role,
+      scope: "BUSINESS",
+      companyId: company.id,
+      outletId: user.outletId,
+    },
+    accessToken,
+    refreshToken,
+  };
+};
+
+export const refreshAccessTokenHybrid = async (refreshToken: string) => {
+  let payload: RefreshTokenPayload;
+
+  try {
+    payload = jwt.verify(
+      refreshToken,
+      envConfig.jwt.refreshToken
+    ) as RefreshTokenPayload;
+  } catch {
+    return new AppError(
+      ERROR_CODE.UNAUTHORIZED.code,
+      "Refresh token tidak valid"
+    );
+  }
+
+  /**
+   * ===============================
+   * GLOBAL USER
+   * ===============================
+   */
+  if (payload.scope === "GLOBAL") {
+    const session = await metaPrisma.globalSession.findUnique({
+      where: { refreshToken },
+      include: { user: true },
+    });
+
+    if (!session) {
+      return new AppError(
+        ERROR_CODE.UNAUTHORIZED.code,
+        "Session global tidak ditemukan"
+      );
+    }
+
+    if (session.expiresAt < new Date()) {
+      return new AppError(
+        ERROR_CODE.UNAUTHORIZED.code,
+        "Session global kadaluarsa"
+      );
+    }
+
+    if (!session.user.isActive) {
+      return new AppError(ERROR_CODE.FORBIDDEN.code, "User tidak aktif");
+    }
+
+    const newAccessToken = generateAccessToken({
+      userId: session.user.id,
+      role: session.user.role,
+      scope: "GLOBAL",
+    });
+
+    const newRefreshToken = generateRefreshToken({
+      userId: session.user.id,
+      scope: "GLOBAL",
+    });
+
+    await metaPrisma.globalSession.update({
+      where: { refreshToken },
+      data: {
+        refreshToken: newRefreshToken,
+        expiresAt: new Date(
+          Date.now() +
+            Number(envConfig.jwt.refreshTokenExpired) * 24 * 60 * 60 * 1000
+        ),
+      },
+    });
+
+    return {
+      accessToken: newAccessToken,
+      refreshToken: newRefreshToken,
+    };
+  }
+
+  /**
+   * ===============================
+   * BUSINESS USER
+   * ===============================
+   */
+  if (payload.scope === "BUSINESS") {
+    if (!payload.companyId) {
+      return new AppError(
+        ERROR_CODE.BAD_REQUEST.code,
+        "companyId tidak ditemukan di token"
+      );
+    }
+
+    const company = await metaPrisma.company.findUnique({
+      where: { id: payload.companyId },
+    });
+
+    if (!company) {
+      return new AppError(ERROR_CODE.NOT_FOUND.code, "Company tidak ditemukan");
+    }
+
+    const prisma = getTenantPrisma(company.databaseUrl);
+
+    const session = await prisma.session.findUnique({
+      where: { refreshToken },
+      include: { user: true },
+    });
+
+    if (!session) {
+      return new AppError(
+        ERROR_CODE.UNAUTHORIZED.code,
+        "Session tidak ditemukan"
+      );
+    }
+
+    if (session.expiresAt < new Date()) {
+      return new AppError(ERROR_CODE.UNAUTHORIZED.code, "Session kadaluarsa");
+    }
+
+    if (!session.user.isActive) {
+      return new AppError(ERROR_CODE.FORBIDDEN.code, "User tidak aktif");
+    }
+
+    const newAccessToken = generateAccessToken({
+      userId: session.user.id,
+      role: session.user.role,
+      scope: "BUSINESS",
+      companyId: company.id,
+      outletId: session.user.outletId,
+    });
+
+    const newRefreshToken = generateRefreshToken({
+      userId: session.user.id,
+      scope: "BUSINESS",
+      companyId: company.id,
+    });
+
+    await prisma.session.update({
+      where: { refreshToken },
+      data: {
+        refreshToken: newRefreshToken,
+        expiresAt: new Date(
+          Date.now() +
+            Number(envConfig.jwt.refreshTokenExpired) * 24 * 60 * 60 * 1000
+        ),
+      },
+    });
+
+    return {
+      accessToken: newAccessToken,
+      refreshToken: newRefreshToken,
+    };
+  }
+
+  return new AppError(ERROR_CODE.UNAUTHORIZED.code, "Scope tidak valid");
+};
+
+export const logoutUser = async (refreshToken: string) => {
+  let payload: RefreshTokenPayload;
+
+  try {
+    payload = jwt.verify(
+      refreshToken,
+      envConfig.jwt.refreshToken
+    ) as RefreshTokenPayload;
+  } catch {
+    // logout harus idempotent
+    return null;
+  }
+
+  /**
+   * ===============================
+   * GLOBAL USER
+   * ===============================
+   */
+  if (payload.scope === "GLOBAL") {
+    await metaPrisma.globalSession.deleteMany({
+      where: { refreshToken },
+    });
+
+    return null;
+  }
+
+  /**
+   * ===============================
+   * BUSINESS USER
+   * ===============================
+   */
+  if (payload.scope === "BUSINESS") {
+    if (!payload.companyId) {
+      return null;
+    }
+
+    const company = await metaPrisma.company.findUnique({
+      where: { id: payload.companyId },
+    });
+
+    if (!company) {
+      return null;
+    }
+
+    const prisma = getTenantPrisma(company.databaseUrl);
+
+    await prisma.session.deleteMany({
+      where: { refreshToken },
+    });
+
+    return null;
+  }
+
+  return null;
 };

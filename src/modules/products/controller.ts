@@ -1,87 +1,82 @@
-import { NextFunction, Request, Response } from "express";
+import { NextFunction, Response } from "express";
 import { AppError, responseHandler } from "../../utils";
-import { getProductsDto } from "./dto";
-import { ProductService } from "./service";
+import {
+  createProductService,
+  getProductListService,
+  getProductDetailService,
+  updateProductService,
+  updateProductStatusService,
+} from "./service";
+import {
+  BusinessRequest,
+  CreateProductRequest,
+  UpdateProductRequest,
+} from "./interface";
 
 export const createProduct = async (
-  request: Request,
-  response: Response,
+  req: CreateProductRequest,
+  res: Response,
   next: NextFunction
 ) => {
-  const { companyId } = request.user.company;
-  const resault = await ProductService.createProduct(request.body, companyId);
+  const result = await createProductService(
+    req.prisma,
+    req.user.companyId,
+    req.body
+  );
 
-  if (resault instanceof AppError) {
-    next(resault);
-    return;
-  }
+  if (result instanceof AppError) return next(result);
 
-  responseHandler.created(response, resault, "berhasil membuat produk");
+  responseHandler.created(res, result, "Produk berhasil dibuat");
 };
 
-export const getProducts = async (
-  request: Request,
-  response: Response,
-  next: NextFunction
-) => {
-  const categoryId = request.query.categoryId as string;
-  const { companyId } = request.user.company;
-  const resault = await ProductService.getProducts(companyId, categoryId);
-  if (resault instanceof AppError) {
-    next(resault);
-    return;
-  }
+export const getProductList = async (req: BusinessRequest, res: Response) => {
+  const products = await getProductListService(req.prisma, req.query);
 
-  const dto = getProductsDto(resault);
-
-  responseHandler.ok(response, dto, "berhasil membuat produk");
+  responseHandler.ok(res, products);
 };
 
-export const getProductById = async (
-  request: Request,
-  response: Response,
+export const getProductDetail = async (
+  req: BusinessRequest,
+  res: Response,
   next: NextFunction
 ) => {
-  const { companyId } = request.user.company;
-  const { productId } = request.params;
-  const resault = await ProductService.getProductById(companyId, productId);
-  if (resault instanceof AppError) {
-    next(resault);
-    return;
+  const product = await getProductDetailService(
+    req.prisma,
+    req.params.productId
+  );
+
+  if (!product) {
+    return next(new AppError("NOT_FOUND", "Produk tidak ditemukan"));
   }
-  responseHandler.ok(response, resault, "berhasil mengambil data produk");
+
+  responseHandler.ok(res, product);
 };
 
 export const updateProduct = async (
-  request: Request,
-  response: Response,
+  req: UpdateProductRequest,
+  res: Response,
   next: NextFunction
 ) => {
-  const { companyId } = request.user.company;
-  const { productId } = request.params;
-  const resault = await ProductService.updateProduct(
-    companyId,
-    productId,
-    request.body
+  const result = await updateProductService(
+    req.prisma,
+    req.params.productId,
+    req.body
   );
-  if (resault instanceof AppError) {
-    next(resault);
-    return;
-  }
-  responseHandler.ok(response, resault, "berhasil memperbarui data produk");
+
+  if (result instanceof AppError) return next(result);
+
+  responseHandler.ok(res, result, "Produk berhasil diperbarui");
 };
 
-export const deleteProduct = async (
-  request: Request,
-  response: Response,
-  next: NextFunction
+export const updateProductStatus = async (
+  req: BusinessRequest,
+  res: Response
 ) => {
-  const { companyId } = request.user.company;
-  const { productId } = request.params;
-  const resault = await ProductService.deleteProduct(companyId, productId);
-  if (resault instanceof AppError) {
-    next(resault);
-    return;
-  }
-  responseHandler.ok(response, resault, "berhasil menghapus data produk");
+  const product = await updateProductStatusService(
+    req.prisma,
+    req.params.productId,
+    false
+  );
+
+  responseHandler.ok(res, product, "Produk berhasil dinonaktifkan");
 };

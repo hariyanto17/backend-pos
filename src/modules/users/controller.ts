@@ -1,21 +1,22 @@
 import { NextFunction, Response } from "express";
 import { AppError, responseHandler } from "../../utils";
 import {
-  deleteEmployee,
-  getUsersInCompany,
-  registerEmployee,
+  createUserService,
+  getUsers,
   updateUserRole,
+  updateUserStatus,
 } from "./service";
-import { RegisterRequest } from "./interface";
+import { RegisterRequest, UpdateUserRole, UpdateUserStatus } from "./interface";
 
-export const register = async (
+export const createUser = async (
   request: RegisterRequest,
   response: Response,
   next: NextFunction
 ) => {
-  const { companyId } = request.user.company;
+  const { outletId, companyId } = request.user;
+  const { prisma } = request;
   const body = request.body;
-  const resault = await registerEmployee(body, companyId);
+  const resault = await createUserService(prisma, body, outletId, companyId);
 
   if (resault instanceof AppError) {
     next(resault);
@@ -34,8 +35,9 @@ export const employeList = async (
   response: Response,
   next: NextFunction
 ) => {
-  const { companyId } = request.user.company;
-  const resault = await getUsersInCompany(companyId);
+  const { outletId } = request.user;
+  const { prisma } = request;
+  const resault = await getUsers(prisma, outletId);
 
   if (resault instanceof AppError) {
     next(resault);
@@ -49,15 +51,33 @@ export const employeList = async (
   );
 };
 
-export const updateRole = async (
-  request: RegisterRequest,
+export const updateStatus = async (
+  request: UpdateUserStatus,
   response: Response,
   next: NextFunction
 ) => {
-  const { companyId } = request.user.company;
-  const { userId } = request.params;
+  const { userId } = request.user;
+  const { isActive } = request.body;
+  const { prisma } = request;
+  const resault = await updateUserStatus(prisma, userId, isActive);
+
+  if (resault instanceof AppError) {
+    next(resault);
+    return;
+  }
+
+  responseHandler.ok(response, resault, "Berhasil memperbarui status karyawan");
+};
+
+export const updateRole = async (
+  request: UpdateUserRole,
+  response: Response,
+  next: NextFunction
+) => {
+  const { userId } = request.user;
   const { role } = request.body;
-  const resault = await updateUserRole({ companyId, role, userId });
+  const { prisma } = request;
+  const resault = await updateUserRole(prisma, userId, role);
 
   if (resault instanceof AppError) {
     next(resault);
@@ -65,21 +85,4 @@ export const updateRole = async (
   }
 
   responseHandler.ok(response, resault, "Berhasil memperbarui role karyawan");
-};
-
-export const handleDeleteEmployee = async (
-  request: RegisterRequest,
-  response: Response,
-  next: NextFunction
-) => {
-  const { companyId } = request.user.company;
-  const { userId } = request.params;
-  const resault = await deleteEmployee({ companyId, userId });
-
-  if (resault instanceof AppError) {
-    next(resault);
-    return;
-  }
-
-  responseHandler.ok(response, resault, "Berhasil menghapus karyawan");
 };

@@ -19,6 +19,22 @@ export const responseHandler = {
     });
   },
 
+  error: (res: Response, error: unknown) => {
+    if (error instanceof AppError) {
+      return res.status(error.httpStatus).json({
+        status: "error",
+        code: error.code,
+        message: error.message,
+      });
+    }
+
+    return res.status(500).json({
+      status: "error",
+      code: "INTERNAL_SERVER_ERROR",
+      message: (error as Error)?.message || "Internal Server Error",
+    });
+  },
+
   badRequest(next: NextFunction, message = ERROR_CODE.BAD_REQUEST.message) {
     next(new AppError(ERROR_CODE.BAD_REQUEST.code, message));
   },

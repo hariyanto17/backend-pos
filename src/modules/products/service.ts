@@ -1,156 +1,86 @@
-import { Prisma } from "../../generated/prisma";
-import { prisma } from "../../shared";
+import { PrismaClient } from "@prisma/client";
 import { AppError, ERROR_CODE } from "../../utils";
-import { UpdateProduct } from "./interface";
+import { CreateProductDTO, UpdateProductDTO } from "./interface";
 
-interface ProductData {
-  name: string;
-  price: number;
-  categoryId: string;
-  stock?: number;
-  closeOrder?: boolean;
-  recipes?: { rawMaterialId: string; quantity: number }[];
-}
-
-export const createProduct = async (data: ProductData, companyId: string) => {
-  const { recipes, ...productData } = data;
-
-  return prisma.$transaction(async (tx) => {
-    const newProduct = await tx.product.create({
-      data: {
-        ...productData,
-        companyId,
-      },
-    });
-
-    if (recipes && recipes.length > 0) {
-      const recipeData = recipes.map((r) => ({
-        productId: newProduct.id,
-        rawMaterialId: r.rawMaterialId,
-        quantity: new Prisma.Decimal(r.quantity),
-      }));
-      await tx.recipe.createMany({ data: recipeData });
-    }
-
-    return newProduct;
-  });
-};
-
-const getProducts = async (companyId: string, categoryId?: string) => {
-  const products = await prisma.product.findMany({
+export const createProductService = async (
+  prisma: PrismaClient,
+  companyId: string,
+  data: CreateProductDTO
+) => {
+  const exists = await prisma.product.findFirst({
     where: {
+      name: data.name,
       companyId,
-      deletedAt: null,
-      categoryId: categoryId,
-    },
-    include: {
-      category: true,
-      recipes: { include: { rawMaterial: true } },
-      productExtraGroups: {
-        where: {
-          deletedAt: null,
-          extraGroup: {
-            deletedAt: null,
-          },
-        },
-        include: {
-          extraGroup: {
-            include: {
-              options: {
-                where: {
-                  deletedAt: null,
-                },
-                orderBy: {
-                  name: "asc",
-                },
-              },
-            },
-          },
-        },
-      },
-    },
-  });
-  return products;
-};
-
-const getProductById = async (companyId: string, productId: string) => {
-  const product = await prisma.product.findFirst({
-    where: {
-      id: productId,
-      companyId,
-      deletedAt: null,
-    },
-    include: {
-      category: true,
-      recipes: {
-        include: {
-          rawMaterial: true,
-        },
-      },
-      productExtraGroups: {
-        where: {
-          deletedAt: null,
-          extraGroup: {
-            deletedAt: null,
-          },
-        },
-        include: {
-          extraGroup: {
-            include: {
-              options: {
-                where: {
-                  deletedAt: null,
-                },
-                orderBy: {
-                  name: "asc",
-                },
-              },
-            },
-          },
-        },
-      },
     },
   });
 
-  if (!product) {
-    return new AppError(ERROR_CODE.NOT_FOUND.code, "Product not found");
+  if (exists) {
+    return new AppError(ERROR_CODE.CONFLICT.code, "Produk sudah ada");
   }
 
-  return product;
-};
-
-const updateProduct = async (
-  companyId: string,
-  productId: string,
-  productData: UpdateProduct
-) => {
-  const product = await prisma.product.update({
-    where: {
-      id: productId,
-      companyId,
-    },
-    data: productData,
-  });
-  return product;
-};
-
-const deleteProduct = async (companyId: string, productId: string) => {
-  const product = await prisma.product.update({
-    where: {
-      id: productId,
-      companyId,
-    },
+  return prisma.product.create({
     data: {
-      deletedAt: new Date(),
+      ...data,
+      companyId,
     },
   });
-  return product;
 };
 
-export const ProductService = {
-  createProduct,
-  getProducts,
-  getProductById,
-  updateProduct,
-  deleteProduct,
+export const getProductListService = (prisma: PrismaClient, query: any) => {
+  const where: any = {};
+
+  if (query.categoryId) where.categoryId = query.categoryId;
+  if (query.isFnb !== undefined) where.isFnb = query.isFnb === "true";
+
+  return prisma.product.findMany({
+    where,
+    include: {
+      category: true,
+      stocks: true,
+      recipe: true,
+    },
+    orderBy: { createdAt: "desc" },
+  });
+};
+
+export const getProductDetailService = (
+  prisma: PrismaClient,
+  productId: string
+) => {
+  return prisma.product.findUnique({
+    where: { id: productId },
+    include: {
+      category: true,
+      stocks: true,
+      recipe: {
+        include: {
+          items: {
+            include: { ingredient: true },
+          },
+        },
+      },
+    },
+  });
+};
+
+export const updateProductService = async (
+  prisma: PrismaClient,
+  productId: string,
+  data: UpdateProductDTO
+) => {
+  return prisma.product.update({
+    where: { id: productId },
+    data,
+  });
+};
+
+export const updateProductStatusService = (
+  prisma: PrismaClient,
+  productId: string,
+  isActive: boolean
+) => {
+  return prisma.product.update({
+    where: { id: productId },
+    data: { isActive },
+  });
 };

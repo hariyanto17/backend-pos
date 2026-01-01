@@ -1,6 +1,5 @@
 generator client {
   provider = "prisma-client-js"
-  output   = "../src/generated/prisma"
 }
 
 datasource db {
@@ -8,361 +7,349 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
-enum TransactionStatus {
-  PENDING
-  CONFIRMED
-  CANCELED
-}
-
-// -----------------------------------------------------
+////////////////////
 // ENUMS
-// -----------------------------------------------------
+////////////////////
 
-enum UserRole {
-  DEVELOPER
+enum Role {
   OWNER
+  ADMIN_IT
   MANAGER
   CASHIER
-  EMPLOYEE
-  WAITER
+  WAREHOUSE
+  ACCOUNTING
   KITCHEN
 }
 
-enum TransactionType {
-  DINE_IN
-  TAKE_AWAY
+enum StockMovementType {
+  IN
+  ADJUST
+  WASTE
 }
 
-enum PaymentMethodType {
+enum LoyaltyPointType {
+  EARN
+  REDEEM
+}
+
+enum OutletStatus {
+  ACTIVE
+  INACTIVE
+  SUSPENDED
+}
+
+enum TransactionStatus {
+  PENDING    
+  PAID      
+  VOID      
+  FAILED    
+}
+
+enum CreditStatus {
+  UNPAID
+  PARTIAL
+  PAID
+  OVERDUE
+  CANCELLED
+}
+
+enum PaymentType {
   CASH
-  E_WALLET
-  QRIS
-  BANK_TRANSFER
-  ON_HOLD
+  XENDIT
+  KASBON
 }
 
-enum PaymentStatus {
-  PENDING
-  SUCCESS
-  FAILED
-  EXPIRED
-}
 
-enum OrderStatus {
-  IN_QUEUE
-  PREPARING
-  READY
-  SERVED
-  CANCELED
-}
 
-// -----------------------------------------------------
-// MODELS
-// -----------------------------------------------------
+////////////////////
+// OUTLET & USER
+////////////////////
 
-// Model Company
-model Company {
-  id    String  @id @unique @default(uuid())
-  name  String
-  isPro Boolean @default(false) @map("is_pro")
+model Outlet {
+  id        String       @id @default(uuid())
+  companyId String
+  name      String
+  code      String       @unique
+  address   String?
+  phone     String?
+  status    OutletStatus @default(ACTIVE)
 
-  users        CompanyUser[]
-  products     Product[]
-  transactions Transaction[]
-  tables       Table[]
-  kitchens     Kitchen[]
+  timezone String @default("Asia/Jakarta")
+  currency String @default("IDR")
 
-  createdAt        DateTime          @default(now()) @map("created_at")
-  updatedAt        DateTime          @updatedAt @map("updated_at")
-  deletedAt        DateTime?         @map("deleted_at")
-  RawMaterials     RawMaterial[]
-  ProductCategorys ProductCategory[]
+  users          User[]
+  stocks         Stock[]
+  printers       Printer[]
+  kitchens       Kitchen[]
+  warehouses     Warehouse[]
+  loyaltySetting LoyaltySetting?
+  transactions   Transaction[]
 
-  @@map("companies")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 }
 
 model User {
-  id       String @id @unique @default(uuid())
-  email    String @unique
-  password String
+  id       String  @id @default(uuid())
   name     String
+  email    String
+  password String
+  role     Role
+  isActive Boolean @default(true)
 
-  CompanyUsers  CompanyUser[]
-  refreshTokens RefreshToken[]
+  outletId String
+  outlet   Outlet @relation(fields: [outletId], references: [id])
 
-  createdAt    DateTime      @default(now()) @map("created_at")
-  updatedAt    DateTime      @updatedAt @map("updated_at")
-  deletedAt    DateTime?     @map("deleted_at")
-  Transactions Transaction[]
+  sessions Session[]
 
-  @@map("users")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([email, outletId])
 }
 
-model RefreshToken {
-  id        String   @id @unique @default(uuid())
-  token     String   @unique
-  userId    String   @map("user_id")
-  user      User     @relation(fields: [userId], references: [id])
-  expiresAt DateTime @map("expires_at")
+model Session {
+  id           String   @id @default(uuid())
+  userId       String
+  refreshToken String   @unique
+  expiresAt    DateTime
 
-  createdAt DateTime  @default(now()) @map("created_at")
-  updatedAt DateTime  @updatedAt @map("updated_at")
-  deletedAt DateTime? @map("deleted_at")
-
-  @@map("refresh_tokens")
+  user User @relation(fields: [userId], references: [id])
 }
 
-model CompanyUser {
-  id   String   @id @unique @default(uuid())
-  role UserRole @default(EMPLOYEE)
+////////////////////
+// CUSTOMER & LOYALTY
+////////////////////
 
-  userId String @map("user_id")
-  user   User   @relation(fields: [userId], references: [id])
+model Customer {
+  id        String  @id @default(uuid())
+  companyId String
+  name      String
+  phone     String
+  email     String?
+  isMember  Boolean @default(false)
 
-  companyId String  @map("company_id")
-  company   Company @relation(fields: [companyId], references: [id])
+  totalPoints Int     @default(0)
+  totalSpend  Decimal @default(0)
 
-  createdAt DateTime  @default(now()) @map("created_at")
-  updatedAt DateTime  @updatedAt @map("updated_at")
-  deletedAt DateTime? @map("deleted_at")
+  transactions        Transaction[]
+  loyaltyPointHistory LoyaltyPointHistory[]
 
-  @@unique([userId, companyId])
-  @@map("company_users")
+  createdAt DateTime @default(now())
+
+  @@unique([companyId, phone])
+  @@index([companyId])
 }
 
-model Table {
-  id           String        @id @unique @default(uuid())
-  number       String
-  token        String?
-  company      Company       @relation(fields: [companyId], references: [id])
-  companyId    String        @map("company_id")
-  transactions Transaction[]
+model LoyaltySetting {
+  id              String  @id @default(uuid())
+  outletId        String  @unique
+  pointPerItem    Int     @default(1)
+  minimumQty      Int     @default(1)
+  pointToDiscount Int
+  discountValue   Decimal
 
-  createdAt DateTime  @default(now()) @map("created_at")
-  updatedAt DateTime  @updatedAt @map("updated_at")
-  deletedAt DateTime? @map("deleted_at")
-
-  @@unique([companyId, number])
-  @@map("tables")
+  outlet Outlet @relation(fields: [outletId], references: [id])
 }
 
-model Kitchen {
-  id   String @id @unique @default(uuid())
-  name String
+model LoyaltyPointHistory {
+  id            String           @id @default(uuid())
+  customerId    String
+  transactionId String
+  points        Int
+  type          LoyaltyPointType
 
-  companyId String  @map("company_id")
-  company   Company @relation(fields: [companyId], references: [id])
+  customer    Customer    @relation(fields: [customerId], references: [id])
+  transaction Transaction @relation(fields: [transactionId], references: [id])
 
-  transactionItems TransactionItem[]
-  products         ProductKitchen[]
+  createdAt DateTime @default(now())
+}
 
-  createdAt DateTime  @default(now()) @map("created_at")
-  updatedAt DateTime  @updatedAt @map("updated_at")
-  deletedAt DateTime? @map("deleted_at")
+////////////////////
+// CATEGORY & PRODUCT
+////////////////////
 
-  @@unique([companyId, name])
-  @@map("kitchens")
+model Category {
+  id        String @id @default(uuid())
+  companyId String
+  name      String
+
+  products Product[]
+
+  createdAt DateTime @default(now())
+
+  @@index([companyId])
 }
 
 model Product {
-  id          String  @id @unique @default(uuid())
-  name        String
-  price       Decimal
-  image       String? @map("product_image")
-  description String? @map("product_description")
-  closeOrder  Boolean @default(false) @map("close_order")
-  stock       Int?
-  categoryId  String
+  id         String  @id @default(uuid())
+  companyId  String
+  name       String
+  price      Decimal
+  isFnb      Boolean @default(false)
+  categoryId String
+  isActive   Boolean @default(true)
 
-  companyId String  @map("company_id")
-  company   Company @relation(fields: [companyId], references: [id])
+  category         Category          @relation(fields: [categoryId], references: [id])
+  recipe           Recipe?
+  stocks           Stock[]
+  transactionItems TransactionItem[]
 
-  transactionItems   TransactionItem[]
-  kitchens           ProductKitchen[]
-  productExtraGroups ProductOnExtraGroup[]
+  createdAt DateTime @default(now())
 
-  createdAt DateTime         @default(now()) @map("created_at")
-  updatedAt DateTime         @updatedAt @map("updated_at")
-  deletedAt DateTime?        @map("deleted_at")
-  recipes   Recipe[]
-  category  ProductCategory? @relation(fields: [categoryId], references: [id])
-
-  @@map("products")
+  @@index([companyId])
 }
 
-model ProductExtraGroup {
-  id        String @id @unique @default(uuid())
+////////////////////
+// RETAIL STOCK
+////////////////////
+
+model Stock {
+  id        String @id @default(uuid())
+  productId String
+  outletId  String
+  quantity  Int    @default(0)
+
+  product Product @relation(fields: [productId], references: [id])
+  outlet  Outlet  @relation(fields: [outletId], references: [id])
+
+  @@unique([productId, outletId])
+}
+
+////////////////////
+// PRINTER & KITCHEN
+////////////////////
+
+model Printer {
+  id        String  @id @default(uuid())
+  outletId  String
   name      String
-  companyId String @map("company_id")
+  ipAddress String?
+  isActive  Boolean @default(true)
 
-  options            ProductExtraOption[]
-  productExtraGroups ProductOnExtraGroup[]
-
-  createdAt DateTime  @default(now()) @map("created_at")
-  updatedAt DateTime  @updatedAt @map("updated_at")
-  deletedAt DateTime? @map("deleted_at")
-
-  @@unique([companyId, name])
-  @@map("product_extra_groups")
+  outlet Outlet @relation(fields: [outletId], references: [id])
 }
 
-model ProductExtraOption {
-  id              String            @id @unique @default(uuid())
-  name            String
-  priceAdjustment Decimal           @map("price_adjustment") @db.Decimal(10, 2)
-  extraGroupId    String            @map("extra_group_id")
-  extraGroup      ProductExtraGroup @relation(fields: [extraGroupId], references: [id])
+model Kitchen {
+  id       String  @id @default(uuid())
+  outletId String
+  name     String
+  isActive Boolean @default(true)
 
-  transactionItemExtras TransactionItemExtra[]
-
-  createdAt DateTime  @default(now()) @map("created_at")
-  updatedAt DateTime  @updatedAt @map("updated_at")
-  deletedAt DateTime? @map("deleted_at")
-
-  @@unique([extraGroupId, name])
-  @@map("product_extra_options")
+  outlet Outlet @relation(fields: [outletId], references: [id])
 }
 
-model ProductOnExtraGroup {
-  productId String  @map("product_id")
-  product   Product @relation(fields: [productId], references: [id])
+////////////////////
+// INGREDIENT & RECIPE (F&B)
+////////////////////
 
-  extraGroupId String            @map("extra_group_id")
-  extraGroup   ProductExtraGroup @relation(fields: [extraGroupId], references: [id])
+model Ingredient {
+  id        String @id @default(uuid())
+  companyId String
+  name      String
+  unit      String
 
-  createdAt DateTime  @default(now()) @map("created_at")
-  updatedAt DateTime  @updatedAt @map("updated_at")
-  deletedAt DateTime? @map("deleted_at")
+  stockMovements IngredientStockMovement[]
+  recipeItems    RecipeItem[]
 
-  @@id([productId, extraGroupId])
-  @@map("product_on_extra_groups")
-}
+  createdAt DateTime @default(now())
 
-model ProductCategory {
-  id   String @id @unique @default(uuid())
-  name String
-
-  company   Company   @relation(fields: [companyId], references: [id])
-  companyId String    @map("company_id")
-  products  Product[]
-
-  createdAt DateTime  @default(now()) @map("created_at")
-  updatedAt DateTime  @updatedAt @map("updated_at")
-  deletedAt DateTime? @map("deleted_at")
-
-  @@map("product_categories")
-}
-
-model RawMaterial {
-  id    String  @id @unique @default(uuid())
-  name  String
-  stock Decimal
-  unit  String
-
-  company   Company  @relation(fields: [companyId], references: [id])
-  companyId String   @map("company_id")
-  recipes   Recipe[]
-
-  createdAt DateTime  @default(now()) @map("created_at")
-  updatedAt DateTime  @updatedAt @map("updated_at")
-  deletedAt DateTime? @map("deleted_at")
-
-  @@map("raw_materials")
+  @@index([companyId])
 }
 
 model Recipe {
-  id       String  @id @unique @default(uuid())
-  quantity Decimal
+  id        String @id @default(uuid())
+  productId String @unique
 
-  product   Product @relation(fields: [productId], references: [id])
-  productId String  @map("product_id")
-
-  rawMaterial   RawMaterial @relation(fields: [rawMaterialId], references: [id])
-  rawMaterialId String      @map("raw_material_id")
-
-  createdAt DateTime  @default(now()) @map("created_at")
-  updatedAt DateTime  @updatedAt @map("updated_at")
-  deletedAt DateTime? @map("deleted_at")
-
-  @@unique([productId, rawMaterialId])
-  @@map("recipes")
+  product Product      @relation(fields: [productId], references: [id])
+  items   RecipeItem[]
 }
 
-model ProductKitchen {
-  productId String  @map("product_id")
-  product   Product @relation(fields: [productId], references: [id])
+model RecipeItem {
+  id           String  @id @default(uuid())
+  recipeId     String
+  ingredientId String
+  quantity     Decimal
 
-  kitchenId String  @map("kitchen_id")
-  kitchen   Kitchen @relation(fields: [kitchenId], references: [id])
-
-  createdAt DateTime  @default(now()) @map("created_at")
-  updatedAt DateTime  @updatedAt @map("updated_at")
-  deletedAt DateTime? @map("deleted_at")
-
-  @@id([productId, kitchenId])
-  @@map("product_kitchens")
+  recipe     Recipe     @relation(fields: [recipeId], references: [id])
+  ingredient Ingredient @relation(fields: [ingredientId], references: [id])
 }
+
+////////////////////
+// WAREHOUSE & INGREDIENT STOCK
+////////////////////
+
+model Warehouse {
+  id       String @id @default(uuid())
+  name     String
+  outletId String
+
+  outlet                   Outlet                    @relation(fields: [outletId], references: [id])
+  ingredientStockMovements IngredientStockMovement[]
+
+  createdAt DateTime @default(now())
+}
+
+model IngredientStockMovement {
+  id           String            @id @default(uuid())
+  ingredientId String
+  warehouseId  String
+  quantity     Decimal
+  type         StockMovementType
+  reference    String?
+
+  ingredient Ingredient @relation(fields: [ingredientId], references: [id])
+  warehouse  Warehouse  @relation(fields: [warehouseId], references: [id])
+
+  createdAt DateTime @default(now())
+}
+
+////////////////////
+// TRANSACTION & PAYMENT
+////////////////////
 
 model Transaction {
-  id                  String            @id @unique @default(uuid())
-  totalAmount         Decimal           @db.Decimal(10, 2)
-  paymentMethodType   PaymentMethodType
-  paymentStatus       PaymentStatus     @default(PENDING)
-  midtransOrderId     String?           @unique @map("midtrans_order_id")
-  midtransPaymentData Json?             @map("midtrans_payment_data")
-  customerName        String?           @map("customer_name")
-  orderBy             User?             @relation(fields: [userId], references: [id])
-  userId              String?           @map("waiter_id")
-  items               TransactionItem[]
-  company             Company           @relation(fields: [companyId], references: [id])
-  companyId           String            @map("company_id")
-  table               Table?            @relation(fields: [tableId], references: [id])
-  tableId             String?           @map("table_id")
-  type                TransactionType   @default(DINE_IN)
-  status              TransactionStatus
+  id          String  @id @default(uuid())
+  outletId    String
+  customerId  String?
+  totalAmount Decimal
 
-  createdAt DateTime  @default(now()) @map("created_at")
-  updatedAt DateTime  @updatedAt @map("updated_at")
-  deletedAt DateTime? @map("deleted_at")
+  status      TransactionStatus
+  paymentType PaymentType
 
-  @@map("transactions")
+  creditStatus CreditStatus?
+  dueDate      DateTime?
+  paidAmount   Decimal       @default(0)
+
+  reference String?
+
+  outlet   Outlet    @relation(fields: [outletId], references: [id])
+  customer Customer? @relation(fields: [customerId], references: [id])
+
+  items                 TransactionItem[]
+  payments              Payment[]
+  loyaltyPointHistories LoyaltyPointHistory[]
+
+  createdAt DateTime @default(now())
 }
 
 model TransactionItem {
-  id           String      @id @unique @default(uuid())
-  quantity     Int
-  status       OrderStatus @default(IN_QUEUE)
-  instructions String?
+  id            String  @id @default(uuid())
+  transactionId String
+  productId     String
+  quantity      Int
+  price         Decimal
 
-  transaction    Transaction            @relation(fields: [transactionId], references: [id])
-  transactionId  String                 @map("transaction_id")
-  product        Product                @relation(fields: [productId], references: [id])
-  productId      String                 @map("product_id")
-  selectedExtras TransactionItemExtra[]
-
-  kitchenId String?  @map("kitchen_id")
-  kitchen   Kitchen? @relation(fields: [kitchenId], references: [id])
-
-  createdAt DateTime  @default(now()) @map("created_at")
-  updatedAt DateTime  @updatedAt @map("updated_at")
-  deletedAt DateTime? @map("deleted_at")
-
-  @@map("transaction_items")
+  transaction Transaction @relation(fields: [transactionId], references: [id])
+  product     Product     @relation(fields: [productId], references: [id])
 }
 
-model TransactionItemExtra {
-  id                   String             @id @unique @default(uuid())
-  transactionItemId    String             @map("transaction_item_id")
-  transactionItem      TransactionItem    @relation(fields: [transactionItemId], references: [id])
-  productExtraOptionId String             @map("product_extra_option_id")
-  productExtraOption   ProductExtraOption @relation(fields: [productExtraOptionId], references: [id])
+model Payment {
+  id            String   @id @default(uuid())
+  transactionId String
+  method        String
+  amount        Decimal
+  paidAt        DateTime @default(now())
 
-  priceAdjustmentAtTime Decimal @map("price_adjustment_at_time") @db.Decimal(10, 2)
-
-  createdAt DateTime  @default(now()) @map("created_at")
-  updatedAt DateTime  @updatedAt @map("updated_at")
-  deletedAt DateTime? @map("deleted_at")
-
-  @@unique([transactionItemId, productExtraOptionId])
-  @@map("transaction_item_extras")
+  transaction Transaction @relation(fields: [transactionId], references: [id])
 }

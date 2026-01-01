@@ -2,33 +2,18 @@ import Joi from "joi";
 import { generalJoiMessage } from "../../utils";
 import { validateRequest } from "../../shared";
 
-const rawMaterialSchema = Joi.object({
-  rawMaterialId: Joi.string().required().messages(generalJoiMessage),
-  quantity: Joi.number().min(0.01).required().messages(generalJoiMessage),
+const validateCreateProduct = Joi.object({
+  name: Joi.string().min(2).required().messages(generalJoiMessage),
+  price: Joi.number().positive().required().messages(generalJoiMessage),
+  categoryId: Joi.string().required().messages(generalJoiMessage),
+  isFnb: Joi.boolean().required().messages(generalJoiMessage),
 });
 
-const createProduct = Joi.object({
-  name: Joi.string().trim().required().messages(generalJoiMessage),
-  price: Joi.number().min(0).required().messages(generalJoiMessage),
+const validateUpdateProduct = Joi.object({
+  name: Joi.string().optional().messages(generalJoiMessage),
+  price: Joi.number().positive().optional().messages(generalJoiMessage),
+  categoryId: Joi.string().optional().messages(generalJoiMessage),
+});
 
-  description: Joi.string().trim().optional().messages(generalJoiMessage),
-  categoryId: Joi.string().optional(),
-  stock: Joi.number().integer().min(0).optional().messages(generalJoiMessage),
-  closeOrder: Joi.boolean().optional(),
-  recipes: Joi.array().items(rawMaterialSchema).optional(),
-  image: Joi.string().optional().messages(generalJoiMessage),
-}).oxor("stock", "recipes");
-
-const updateProduct = Joi.object({
-  name: Joi.string().trim().optional().messages(generalJoiMessage),
-  price: Joi.number().min(0).optional().messages(generalJoiMessage),
-  description: Joi.string().trim().optional().messages(generalJoiMessage),
-  categoryId: Joi.string().optional(),
-  stock: Joi.number().integer().min(0).optional().messages(generalJoiMessage),
-  closeOrder: Joi.boolean().optional(),
-  recipes: Joi.array().items(rawMaterialSchema).optional(),
-  image: Joi.string().optional().messages(generalJoiMessage),
-}).oxor("stock", "recipes");
-
-export const validateCreateProduct = validateRequest(createProduct);
-export const validateUpdateProduct = validateRequest(updateProduct);
+export const validateCreateproduct = validateRequest(validateCreateProduct);
+export const validateUpdateproduct = validateRequest(validateUpdateProduct);

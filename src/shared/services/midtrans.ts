@@ -1,7 +1,6 @@
 import midtransClient from "midtrans-client";
-import { Product, Transaction } from "../../generated/prisma";
 import { envConfig } from "../../config";
-import { number } from "joi";
+import { Transaction } from "../../generated/prisma";
 
 interface MidtransItemDetails {
   id: string;
@@ -13,7 +12,7 @@ interface MidtransItemDetails {
 const isProduction = process.env.MIDTRANS_IS_PRODUCTION === "true";
 
 const snap = new midtransClient.Snap({
-  isProduction: isProduction,
+  isProduction: false,
   serverKey: envConfig.midtrans.serverKey,
   clientKey: envConfig.midtrans.clientKey,
 });

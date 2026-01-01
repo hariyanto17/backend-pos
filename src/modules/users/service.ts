@@ -1,109 +1,78 @@
-import { UserRole } from "../../generated/prisma";
-import { prisma } from "../../shared";
+import { PrismaClient, Role } from "@prisma/client";
 import { AppError, ERROR_CODE, hashPassword } from "../../utils";
 import { RegisterRequest } from "./interface";
 
-interface Employe {
-  userId: string;
-  companyId: string;
-}
-
-interface UpdateRole extends Employe {
-  role: UserRole;
-}
-
-export const registerEmployee = async (
+export const createUserService = async (
+  prisma: PrismaClient,
   body: RegisterRequest["body"],
+  outletId: string,
   companyId: string
 ) => {
   const { email, password, name, role } = body;
-  let user = await prisma.user.findFirst({
-    where: { email, deletedAt: null },
-  });
-
-  if (!user) {
-    const hashedPassword = await hashPassword(password);
-    user = await prisma.user.create({
-      data: {
-        email,
-        password: hashedPassword,
-        name,
-      },
-    });
-  }
-
-  const existingCompanyUser = await prisma.companyUser.findUnique({
+  const exists = await prisma.user.findUnique({
     where: {
-      userId_companyId: {
-        userId: user.id,
+      companyId_email: {
         companyId,
+        email,
       },
     },
   });
 
-  if (existingCompanyUser) {
+  if (exists) {
     return new AppError(
       ERROR_CODE.CONFLICT.code,
-      "Pengguna ini sudah terdaftar di perusahaan ini."
+      "Pengguna dengan email ini sudah ada."
     );
   }
 
-  const newCompanyUser = await prisma.companyUser.create({
+  const hashedPassword = await hashPassword(password);
+
+  const user = await prisma.user.create({
     data: {
-      userId: user.id,
-      companyId,
+      name,
+      email,
+      password: hashedPassword,
       role,
+      companyId,
+      outletId,
     },
   });
 
-  return newCompanyUser;
+  return { id: user.id, name: user.name, email: user.email, role: user.role };
 };
 
-export const getUsersInCompany = async (companyId: string) => {
-  return prisma.companyUser.findMany({
-    where: { companyId, deletedAt: null },
-    include: {
-      user: {
-        select: {
-          id: true,
-          name: true,
-          email: true,
-        },
-      },
+export const getUsers = (prisma: PrismaClient, outletId: string) => {
+  return prisma.user.findMany({
+    where: { outletId },
+    select: {
+      id: true,
+      name: true,
+      email: true,
+      role: true,
+      isActive: true,
+      createdAt: true,
     },
   });
 };
 
-export const updateUserRole = async ({
-  companyId,
-  role,
-  userId,
-}: UpdateRole) => {
-  const companyUser = await prisma.companyUser.update({
-    where: {
-      userId_companyId: {
-        userId,
-        companyId,
-      },
-    },
+export const updateUserStatus = (
+  prisma: PrismaClient,
+  userId: string,
+  isActive: boolean
+) => {
+  return prisma.user.update({
+    where: { id: userId },
+    data: { isActive },
+  });
+};
+
+export const updateUserRole = (
+  prisma: PrismaClient,
+  userId: string,
+  role: Role
+) => {
+  return prisma.user.update({
+    where: { id: userId },
     data: { role },
   });
-
-  return companyUser;
-};
-
-export const deleteEmployee = async ({ companyId, userId }: Employe) => {
-  const companyUser = await prisma.companyUser.update({
-    where: {
-      userId_companyId: {
-        userId,
-        companyId,
-      },
-    },
-    data: {
-      deletedAt: new Date(),
-    },
-  });
-
-  return companyUser;
 };

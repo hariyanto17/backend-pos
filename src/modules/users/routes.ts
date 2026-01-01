@@ -1,40 +1,49 @@
+import { Role } from "@prisma/client";
 import { Router } from "express";
-import { UserRole } from "../../generated/prisma";
-import { authenticate } from "../../shared";
-import { cathcAsync } from "../../utils";
 import {
+  authenticate,
+  authenticateBusiness,
+  authorizeBusiness,
+  tenantResolver,
+} from "../../shared";
+import { catchAsync } from "../../utils";
+import {
+  createUser,
   employeList,
-  handleDeleteEmployee,
-  register,
   updateRole,
+  updateStatus,
 } from "./controller";
-import { validateRegister } from "./validation";
+import { validateCreateUser } from "./validation";
 
 const router = Router();
 
-router.post(
-  "/",
-  authenticate(UserRole.DEVELOPER, UserRole.OWNER, UserRole.MANAGER),
-  validateRegister,
-  cathcAsync(register)
-);
+router.use(authenticateBusiness);
 
+// OWNER & MANAGER
 router.get(
   "/",
-  authenticate(UserRole.DEVELOPER, UserRole.OWNER, UserRole.MANAGER),
-  cathcAsync(employeList)
+  authorizeBusiness(Role.OWNER, Role.MANAGER),
+  catchAsync(employeList)
+);
+
+// OWNER only
+router.post(
+  "/",
+  authorizeBusiness(Role.OWNER),
+  validateCreateUser,
+  catchAsync(createUser)
 );
 
 router.patch(
-  "/:userId",
-  authenticate(UserRole.DEVELOPER, UserRole.OWNER, UserRole.MANAGER),
-  cathcAsync(updateRole)
+  "/:userId/status",
+  authorizeBusiness(Role.OWNER),
+  catchAsync(updateStatus)
 );
 
-router.delete(
-  "/:userId",
-  authenticate(UserRole.DEVELOPER, UserRole.OWNER, UserRole.MANAGER),
-  cathcAsync(handleDeleteEmployee)
+router.patch(
+  "/:userId/role",
+  authorizeBusiness(Role.OWNER),
+  catchAsync(updateRole)
 );
 
 export default router;

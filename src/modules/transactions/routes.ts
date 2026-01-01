@@ -1,46 +1,24 @@
 import { Router } from "express";
-import { authenticate } from "../../shared";
-import {
-  validateAddItemsToTransaction,
-  validateCreateTransaction,
-} from "./validation";
-import {
-  handleAddItemsToTransaction,
-  handleCreateTransaction,
-  handleGetAllTransactions,
-  handleGetTransactionById,
-  handleUpdateOrderStatus,
-} from "./controller";
-import { UserRole } from "../../generated/prisma";
-import { cathcAsync } from "../../utils";
+import { checkout, voidTransaction } from "./controller";
+
+import { Role } from "@prisma/client";
+import { catchAsync } from "../../utils";
+import { authenticateBusiness, authorizeBusiness } from "../../shared";
 
 const router = Router();
 
-router.use(
-  authenticate(
-    UserRole.OWNER,
-    UserRole.MANAGER,
-    UserRole.CASHIER,
-    UserRole.WAITER,
-    UserRole.KITCHEN
-  )
+router.post(
+  "/checkout",
+  authenticateBusiness,
+  authorizeBusiness(Role.CASHIER, Role.MANAGER, Role.OWNER),
+  catchAsync(checkout)
 );
 
 router.post(
-  "/",
-  validateCreateTransaction,
-  cathcAsync(handleCreateTransaction)
+  "/transactions/:transactionId/void",
+  authenticateBusiness,
+  authorizeBusiness(Role.OWNER, Role.MANAGER),
+  catchAsync(voidTransaction)
 );
-router.post(
-  "/items",
-  validateAddItemsToTransaction,
-  cathcAsync(handleAddItemsToTransaction)
-);
-
-router.patch("/:id/status", cathcAsync(handleUpdateOrderStatus));
-
-router.get("/", cathcAsync(handleGetAllTransactions));
-
-router.get("/:id", cathcAsync(handleGetTransactionById));
 
 export default router;

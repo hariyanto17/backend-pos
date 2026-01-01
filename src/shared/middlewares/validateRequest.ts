@@ -6,7 +6,7 @@ type validateRequestType = "body" | "query";
 
 export const validateRequest =
   (shema: Joi.ObjectSchema, type: validateRequestType = "body") =>
-  (request: Request, response: Response, next: NextFunction) => {
+  (request: Request, _: Response, next: NextFunction) => {
     const value = type === "body" ? request.body : request.query;
     const { error } = shema.validate(value);
     if (error) {

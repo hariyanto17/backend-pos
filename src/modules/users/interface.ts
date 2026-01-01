@@ -1,13 +1,14 @@
+import { User } from "@prisma/client";
 import { Request } from "express";
-import { UserRole } from "../../generated/prisma";
-
-interface User {
-  name: string;
-  email: string;
-  password: string;
-  role: UserRole;
-}
 
 export interface RegisterRequest extends Request {
-  body: User;
+  body: Pick<User, "email" | "password" | "name" | "role">;
+}
+
+export interface UpdateUserStatus extends Request {
+  body: Pick<User, "isActive">;
+}
+
+export interface UpdateUserRole extends Request {
+  body: Pick<User, "role">;
 }

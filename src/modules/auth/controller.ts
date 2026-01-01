@@ -1,36 +1,40 @@
-import { NextFunction, Response, Request } from "express";
-import { AppError, responseHandler } from "../../utils";
-import { LoginRequest, RegisterRequest } from "./interface";
-import { loginUser, me, refreshAccessToken, registerUser } from "./service";
-
-export const register = async (
-  request: RegisterRequest,
-  response: Response,
-  next: NextFunction
-) => {
-  const resault = await registerUser(request.body);
-
-  if (resault instanceof AppError) {
-    next(resault);
-    return;
-  }
-
-  responseHandler.created(response, resault, "Berhasil mendaftarkan user baru");
-};
+import { NextFunction, Request, Response } from "express";
+import { AppError, ERROR_CODE, responseHandler } from "../../utils";
+import { LoginRequest } from "./interface";
+import {
+  loginBusiness,
+  loginGlobal,
+  logoutUser,
+  refreshAccessTokenHybrid,
+} from "./service";
 
 export const login = async (
   request: LoginRequest,
   response: Response,
   next: NextFunction
 ) => {
-  const resault = await loginUser(request.body);
+  const { email, password, companyCode } = request.body;
 
-  if (resault instanceof AppError) {
-    next(resault);
-    return;
+  // 1️⃣ coba login sebagai GLOBAL USER
+  const globalResult = await loginGlobal(email, password);
+  if (globalResult && !(globalResult instanceof AppError)) {
+    return responseHandler.ok(response, globalResult, "Login global berhasil");
   }
 
-  responseHandler.ok(response, resault, "Login berhasil");
+  // 2️⃣ kalau bukan global → BUSINESS LOGIN
+  if (!companyCode) {
+    return next(
+      new AppError(
+        ERROR_CODE.BAD_REQUEST.code,
+        "companyCode wajib untuk business user"
+      )
+    );
+  }
+
+  const businessResult = await loginBusiness(email, password, companyCode);
+  if (businessResult instanceof AppError) {
+    return next(businessResult);
+  }
 };
 
 export const refreshToken = async (
@@ -38,7 +42,7 @@ export const refreshToken = async (
   response: Response,
   next: NextFunction
 ) => {
-  const resault = await refreshAccessToken(request.body.refreshToken);
+  const resault = await refreshAccessTokenHybrid(request.body.refreshToken);
 
   if (resault instanceof AppError) {
     next(resault);
@@ -48,18 +52,7 @@ export const refreshToken = async (
   responseHandler.created(response, resault);
 };
 
-export const getMe = async (
-  request: Request,
-  response: Response,
-  next: NextFunction
-) => {
-  const userId = request.user?.userId;
-  const resault = await me(userId);
-
-  if (resault instanceof AppError) {
-    next(resault);
-    return;
-  }
-
-  responseHandler.ok(response, resault, "berhasil mendapatkan data user");
+export const logout = async (request: Request, response: Response) => {
+  await logoutUser(request.body.refreshToken);
+  responseHandler.ok(response, null, "Logout berhasil");
 };

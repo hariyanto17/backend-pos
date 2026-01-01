@@ -2,13 +2,13 @@ import Joi from "joi";
 import { generalJoiMessage } from "../../utils";
 import { validateRequest } from "../../shared";
 
-const createCategory = Joi.object({
-  name: Joi.string().required().messages(generalJoiMessage),
+export const CreateCategorySchema = Joi.object({
+  name: Joi.string().min(2).required().messages(generalJoiMessage),
 });
 
-const updateCategory = Joi.object({
-  name: Joi.string().messages(generalJoiMessage),
+export const UpdateCategorySchema = Joi.object({
+  name: Joi.string().min(2).required().messages(generalJoiMessage),
 });
 
-export const validateCreateCategory = validateRequest(createCategory);
-export const validateUpdateCategory = validateRequest(updateCategory);
+export const validateCreateCategory = validateRequest(CreateCategorySchema);
+export const validateUpdateCategory = validateRequest(UpdateCategorySchema);

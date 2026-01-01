@@ -1,59 +1,39 @@
 import { Router } from "express";
-import { authenticate } from "../../shared";
-import { cathcAsync } from "../../utils";
-
-import { validateCreateCategory, validateUpdateCategory } from "./validation";
+import { catchAsync } from "../../utils";
 import {
   createCategory,
-  deleteCategory,
-  getCategoryById,
-  getCategorys,
+  getCategoryList,
   updateCategory,
+  deleteCategory,
 } from "./controller";
-import { UserRole } from "../../generated/prisma";
+import { validateCreateCategory, validateUpdateCategory } from "./validation";
+import { Role } from "@prisma/client";
+import { authenticateBusiness, authorizeBusiness } from "../../shared";
 
 const router = Router();
 
+router.use(authenticateBusiness);
+
 router.post(
   "/",
-  authenticate(UserRole.DEVELOPER, UserRole.OWNER, UserRole.MANAGER),
+  authorizeBusiness(Role.OWNER, Role.MANAGER),
   validateCreateCategory,
-  cathcAsync(createCategory)
+  catchAsync(createCategory)
 );
-router.get(
-  "/",
-  authenticate(
-    UserRole.DEVELOPER,
-    UserRole.OWNER,
-    UserRole.MANAGER,
-    UserRole.CASHIER,
-    UserRole.WAITER,
-    UserRole.KITCHEN
-  ),
-  cathcAsync(getCategorys)
-);
-router.get(
-  "/:categoryId",
-  authenticate(
-    UserRole.DEVELOPER,
-    UserRole.OWNER,
-    UserRole.MANAGER,
-    UserRole.CASHIER,
-    UserRole.WAITER,
-    UserRole.KITCHEN
-  ),
-  cathcAsync(getCategoryById)
-);
+
+router.get("/", catchAsync(getCategoryList));
+
 router.patch(
   "/:categoryId",
-  authenticate(UserRole.DEVELOPER, UserRole.OWNER, UserRole.MANAGER),
+  authorizeBusiness(Role.OWNER, Role.MANAGER),
   validateUpdateCategory,
-  cathcAsync(updateCategory)
+  catchAsync(updateCategory)
 );
+
 router.delete(
   "/:categoryId",
-  authenticate(UserRole.DEVELOPER, UserRole.OWNER, UserRole.MANAGER),
-  cathcAsync(deleteCategory)
+  authorizeBusiness(Role.OWNER),
+  catchAsync(deleteCategory)
 );
 
 export default router;
